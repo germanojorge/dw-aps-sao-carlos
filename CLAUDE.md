@@ -112,3 +112,33 @@ Pendências antes da entrega:
 - [ ] Confirmar se a **notação dos diagramas** (estilo Kimball) é a da aula; se não for, refazer em `esquemas/fontes/gen.py`.
 - [x] Relatório atualizado (28/10/2026): resultados reais e captura do notebook em cada consulta, carga e validação na Seção 1.5, achado do SISAB na 1.6. As edições manuais da capa (título "Atenção Primária a Saúde", data 29/10/2026, sem a linha "Curso") foram levadas para o `gerar.js`.
 - [x] Apresentação: estilo escolhido = cobalto (o território foi removido em 28/10/2026; está no histórico do git). Nomes já em `PARTES` (`apresentacao/gerador/deck.js`): Ivan Sardon, Vinícius Morotti, Germano Jorge, Matheus Rodrigues; por decisão do grupo, os nomes aparecem só na capa. Notas do apresentador: tecla N. Em 29/10/2026: 24 slides (saíram o semiaditivo e o de limites); o slide 4 virou a rede de atenção primária (23 USF, 11 UBS, 2 sem equipe, sem mapa de coordenadas); a Consulta 5 mostra cobertura só eSF e eSF + eAP (teto) e não tem mais o painel de produção APS.
+
+## Trabalho Prático 2 – situação atual (01/12/2026, branch `tp2`)
+
+Enunciado em `projeto2.pdf` (pasta da entrega) + orientações extras: pitch de 15 min para gestores (sem falar de
+roll-up/drill-down), relatório de até 7 páginas (motivação, estrelas e constelação com mudanças feitas/não feitas,
+ETL, pipeline C4, consultas), PDF único com slides + scripts SQL. Slides: skill `frontend-slides`, padrão cobalto do TP1.
+
+Pipeline novo (Python só extrai; SQL transforma e carrega):
+- `etl/01_extrair_datasus.py`: FTP do DATASUS → SIH-RD 2023-01 a **2025-03** (AIHs apresentadas com atraso) em
+  `notebook/dados/privado/` e CNES-EP/ST em `notebook/dados/staging_tp2/`. O SIA do TP1 é reaproveitado.
+- `etl/02_extrair_referencias.py`: IBGE (meso/micro, população), CID-10, CBO, SIGTAP 12/2024, TAB_CNES, API do CNES,
+  ViaCEP. Gera o SIH publicável: CEP → bairro, nº da AIH → número sorteado, sem data de nascimento; bairros com menos
+  de 20 internações viram "Outros bairros". Recusa gerar se faltar CEP no cache.
+- `etl/03_carregar_dw.py [pasta]` executa `sql/01..05` e gera `dw_aps_sao_carlos_tp2.duckdb`; sai com erro se a
+  validação falhar.
+
+Privacidade: o repositório é público. `notebook/dados/privado/` (CEP, nascimento, mapa da AIH) está no `.gitignore`
+e nunca deve ser versionado. Nº USP dos integrantes também não.
+
+Decisões já tomadas com o Germano: bairro via ViaCEP (sim); janela do SIH até 2025-03 (sim); área da equipe
+(NOMEAREA) fica fora (o mesmo nome em 36 de 78 equipes); segmento (valor único), NIV_HIER, MICR_REG e DISTRSAN
+(vazios) ficam fora; região de saúde vem do município (TAB_CNES), não do REGSAUDE; taxa por bairro não existe (o IBGE
+não publica população por bairro para São Carlos) → só contagem.
+
+Achados: internações de residentes pela data de internação = 15.905 (2023) e 17.031 (2024), contra 16.119 e 16.680
+por processamento no TP1. SIA com residência 999999 (ignorada, ~101 mil linhas) vai para o membro 0. Uma linha do SIA
+com idade 123 passa a "Ignorada" (dimensão vai de 0 a 120). 10 procedimentos não estão na SIGTAP 12/2024.
+
+Pendente: ViaCEP bloqueou depois de 1.300 de 1.733 CEPs (rodar `etl/02` de novo completa o cache); depois, carga
+final, consultas, diagramas (precisa `pacman -S graphviz`), relatório, slides e PDF único.

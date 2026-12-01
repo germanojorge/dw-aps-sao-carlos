@@ -1,0 +1,410 @@
+codigo,nome
+090401,Ofertas de Cuidados Integrados em Otorrinolaringologia.
+090501,Ofertas de Cuidados Integrados em Oftalmologia.
+090601,Consultas e Teleatendimentos em Ofertas de Cuidados Integrados.
+010101,Educação em saúde
+010201,Vigilancia sanitária
+020101,Coleta de material por meio de punção/biópsia
+020201,Exames bioquimicos
+020301,Exames citopatológicos
+020401,Exames radiológicos da cabeça e pescoço
+020501,Ultra-sonografias do sistema circulatório (qualquer região anatômica)
+020601,"Tomografia da cabeça, pescoço e coluna vertebral"
+020701,"RM da cabeça, pescoço e coluna vertebral"
+020801,Aparelho cardiovascular
+020901,Aparelho digestivo
+021001,Exames radiológicos de vasos sangüíneos e linfáticos
+021101,Diagnóstico em angiologia
+021201,Exames do doador/receptor
+021301,Exames relacionados a doenças e agravos de notificação compulsória
+021401,Teste realizado fora da estrutura de laboratório
+030101,Consultas médicas/outros profissionais  de nivel superior
+030201,"Assistência fisioterapêutica em alterações obstétricas, neonatais e uroginecológicas"
+030301,Tratamento de doenças infecciosas e parasitárias
+030401,Radioterapia
+030501,Tratamento dialítico
+030601,Procedimentos destinados a obtenção do sangue para fins de assistência hemoterapica
+030701,Dentística
+030801,Traumatismos
+030901,Terapia nutricional
+031001,Parto e nascimento
+031101,Ações Assistenciais
+040101,Pequenas cirurgias
+040201,Cirurgia de tireóide e paratireóide
+040301,Trauma e anomalias do desenvolvimento
+040401,Cirurgia das vias aéreas superiores e do pescoço
+040501,Palpebras e vias lacrimais
+040601,Cirurgia cardiovascular
+040701,"Esôfago, estômago e duodeno"
+040801,Cintura escapular
+040901,"Rim, ureter e bexiga"
+041001,Mama
+041101,Parto
+041201,Traqueia e brônquios
+041301,Tratamento de queimados
+041401,Buco-maxilo-facial
+041501,Múltiplas
+041601,Urologia
+041701,Anestesias
+041801,Acessos para dialise
+050101,Coleta e exames para identificação de doador de células-tronco hematopoéticas (busca nacional)
+050201,Avaliação clínica de morte encefálica
+050301,Ações relacionadas a doação de orgãos e tecidos para transpalnte
+050401,Processamento de córnea/esclera
+050501,Transplante de tecidos e células
+050601,Acompanhamento de paciente no pré e pós-transplante
+060101,Agentes anticitocinas
+060201,Procoagulantes em coagulopatias hereditárias
+060301,Antiinflamatórios
+060401,Acido Aminosalicilico e Similares
+070101,OPM auxiliares da locomoção
+070201,OPM em neurocirurgia
+080101,Incentivos
+080201,Diárias
+080301,Deslocamento/Ajuda de custo
+080401,Ações de Telessaúde entre Profissionais de Saúde
+090101,Ofertas de Cuidados Integrados em Oncologia
+090201,Ofertas de Cuidados Integrados em Cardiologia
+090301,Ofertas de Cuidados Integrados em Ortopedia
+010102,Saúde bucal
+080402,Atendimentos em Saúde Mediados por Tecnologias Digitais
+020102,Outras formas de coleta de material
+020202,Exames hematológicos e hemostasia
+020302,Exames anatomopatológicos
+020402,Exames radiológicos da coluna vertebral
+020502,Ultra-sonografias dos demais sistemas
+020602,Tomografia do torax e membros superiores
+020702,RM do torax e membros superiores
+020802,Aparelho digestivo
+020902,Aparelho urinário
+021002,Vias biliares
+021102,Diagnóstico em cardiologia
+021202,Procedimentos especiais em hemoterápica
+021302,Exames relacionados ao meio ambiente
+030102,Atendimento/Acompanhamento em saúde do trabalhador
+030202,Assistência fisioterapêutica em alterações oncológicas
+030302,"Tratamento de doenças do sangue, orgãos hematopoéticos e alguns transtornos imunitários"
+030402,Quimioterapia paliativa - adulto
+030502,Tratamento em nefrologia em geral
+030602,Medicina transfusional
+030702,Endodontia
+030802,Intoxicações e envenenamentos
+030902,Terapias em doenças alérgicas
+031102,Ações Matriciais
+040102,"Cirurgias de pele, tecido subcutâneo e mucosa"
+040202,Cirurgia da suprarrenal
+040302,Coluna e nervos periféricos
+040402,Cirurgia da face e do sistema estomatognático
+040502,Músculos oculomotores
+040602,Cirurgia vascular
+040702,"Intestinos , reto e anus"
+040802,Membros superiores
+040902,Uretra
+041102,Outras cirurgias relacionadas com o estado gestacional
+041202,Mediastino
+041302,Reparadora em oncológica
+041402,Cirurgia oral
+041502,Sequenciais
+041602,Sistema linfático
+041802,Intervençõess cirúrgicas em acessos para diálise
+050102,Exames de histocompatibilidade para identificação de receptor de células-tronco hematopoéticas
+050302,Cirurgias para transplante - doador vivo
+050402,Processamento de tecido ósteo-fascio-condro-ligamentoso humano
+050502,Transplante de orgãos
+050602,Intercorrência pós transplante
+060102,Antagonista do glutamato
+060302,Imunossupressores
+060402,Agentes Quelantes de Ferro
+070102,OPM ortopédicas
+070202,OPM em cirurgia buco-maxilo-facial
+080202,Outras ações
+010202,Vigilância em saúde do trabalhador
+010103,Visita domiciliar
+080403,Ações de Vigilância em Saúde Mediadas por Tecnologias Digitais
+020203,Exames sorológicos e imunológicos
+020403,Exames radiológicos do torax e mediastino
+020603,"Tomografia do abdomen, pelve e membros inferiores"
+020703,"RM do abdomen, pelve e membros inferiores"
+020803,Aparelho endócrino
+020903,Aparelho ginecológico
+021103,Diagnóstico cinético funcional
+030103,Atendimento pré-hospitalar de urgência
+030203,Assistência fisioterapêutica em oftalmologia
+030303,"Tratamento de doenças endocrinas, metabólicas e nutricionais"
+030403,Quimioterapia para controle temporário de doença - adulto
+030703,Periodontia clínica
+030803,Outras consequências de causas externas
+030903,Terapias do aparelho geniturinário
+040303,Tumores do sistema nervoso
+040403,Anomalia Crânio e bucomaxilo facial
+040503,"Corpo vítreo, retina, coróide e esclera"
+040603,Cardiologia intervencionista
+040703,"Pancreas, baco, figado e vias biliares"
+040803,Coluna vertebral e caixa torácica
+040903,Próstata e vesicula seminal
+041203,Pleura
+041303,Reparadora para lipodistrofia
+041503,Politraumatizados
+041603,Cabeça e pescoço
+050103,Coleta e exames para ident. de doador de célula-tronco hematopoéticas (busca internacional/nacional)
+050303,Manutenção e retirada de orgãos e tecidos para transplante
+050403,Processamento de válvula/tubo valvado cardíaco humano
+060103,Antianêmicos não hormonais
+060303,Imunoterápicos
+060403,Agonistas da Dopamina/inibidor da prolactina
+070103,OPM em Otorrinolaringologia.
+070203,OPM em ortopedia
+010203,Vigilância epidemiológica - vacinas
+010104,Alimentação e nutrição
+070204,OPM em assistência cardiovascular
+020404,Exames radiológicos da cintura escapular e dos membros superiores
+020804,Aparelho geniturinário
+020904,Aparelho respiratório
+021104,Diagnóstico em ginecologia-obstetrícia
+030104,Outros atendimentos realizados por profissionais de níveis superior
+030204,Assistência fisioterapêutica cardiovasculares e pneumo-funcionais
+030304,Tratamento de doenças do sistema nervoso central e periférico
+030404,Quimioterapia prévia (neoadjuvante/citorredutora)- adulto
+030704,Moldagem/Manutenção
+030804,Complicações consequentes a procedimentos em saúde
+030904,Terapias do aparelho cardiovascular
+040304,Neurocirurgias vasculares
+040504,Cavidade orbitária e globo ocular
+040604,Cirurgia endovascular
+040704,Parede e cavidade abdominal
+040804,Cintura pélvica
+040904,"Bolsa escrotal, testículos e cordão espermático"
+041204,Parede torácica
+041304,Outras cirurgias plásticas/reparadoras
+041504,Procedimentos cirúrgicos gerais
+041604,Esôfago-gastro duodenal e vísceras anexas e outros orgãos intra-abdominais
+050104,Exames imunogenéticos/histocompatibilidade para identificação de doador de orgãos
+050304,"Açõess complementares destinadas a doação de orgãos, tecidos e células."
+050404,Processamento de pele humana
+060104,Antianêmicos hormonais
+060304,Reguladores de atividade hormonal - inibidores da prolactina
+060404,Agonistas seletivos dos receptores beta 2 adrenérgicos
+070104,OPM oftalmológicas
+020204,Exames coprológicos
+010105,Praticas integrativas/complementares
+070205,OPM comuns
+020405,Exames radiológicos do abdomen e pelve
+020805,Aparelho esquelético
+021105,Diagnóstico em neurologia
+030105,Atenção domiciliar
+030205,Assistência fisioterapêutica nas disfunções musculo esqueleticas (todas as origens)
+030305,Tratamento de doenças do aparelho da visão
+030405,Quimioterapia adjuvante (profilática) - adulto
+030905,Práticas integrativas e complementares
+040305,Tratamento neurocirúrgico da dor funcional
+040505,"Conjuntiva, córnea, câmara anterior, íris, corpo ciliar e cristalino"
+040605,Eletrofisiologia
+040805,Membros inferiores
+040905,Pênis
+041205,Pulmão
+041605,Colo-proctologia
+050105,Exames imunogenéticos/histocompatibilidade para identificação de receptor de orgãos
+060105,Antiasmáticos
+060305,Antitrombóticos
+060405,Alcalóides naturais do ópio
+070105,OPM em gastroenterologia
+020205,Exames de uroanálise
+020206,Exames hormonais
+020406,Exames radiológicos da cintura pélvica e dos membros inferiores
+020806,Aparelho nervoso
+021106,Diagnóstico em oftalmologia
+030106,Consulta/Atendimento ás urgências (em geral)
+030206,Assistência fisioterapêutica nas alterações em neurologia
+030306,Tratamento de doenças cardiovasculares
+030406,Quimioterapia curativa - adulto
+030906,Acessos venosos
+040306,Investigação e cirurgia da epilepsia
+040806,Gerais
+040906,Útero e anexos
+041606,Ginecologia
+050106,Exames gráficos ou por imagem para diagnóstico de morte encefálica
+060106,Antibióticos
+060306,Tensiolítico alveolar
+060406,Alimentos dietéticos isentos de fenilalanina
+070106,OPM em urologia
+070206,OPM em urologia
+021107,Diagnóstico em otorrinolaringologia/fonoaudiologia
+030407,Quimioterapia de tumores de crianca e adolescente
+060407,Aminas Terciárias
+040307,Tratamento neuro-endovascular
+030907,Angiologia
+041607,Oftalmologia
+020207,Exames toxicológicos ou de monitorização terapêutica
+070207,OPM em cirurgias oftálmicas
+060307,Hemoderivados
+030107,"Atendimento/acompanhamento em reabilitação física, mental, visual e múltiplas deficiências"
+070107,OPM em odontologia
+060107,Antiepiléticos
+030207,Assistência fisioterapêutica em queimados
+030307,Tratamento de doenças do aparelho digestivo
+020807,Aparelho respiratório
+050107,"Outros exames complementares para doação de orgãos, tecidos e células"
+040907,"Vagina, vulva e períneo"
+040908,Atenção Especializada à Saúde da População Trans.
+040308,Neurocirurgia funcional estereotáxica
+030408,Quimioterapia - procedimentos especiais
+030308,Tratamento de doenças da pele e do tecido  subcutâneo
+030108,Atendimento/Acompanhamento psicossocial
+021108,Diagnóstico em pneumologia
+020808,Aparelho hematológico
+020208,Exames microbiológicos
+070208,OPM em cirurgia plástica/reparadora
+070108,OPM de anomalias buco-maxilo-facial
+060408,Aminoquinolinas
+060308,Medicamentos para transplante
+060108,Antiinflamatórios
+050108,Exames complementares para pacientes transplantados
+041608,Pele e cirurgia plástica
+021109,Diagnóstico em urologia
+070209,OPM em cirurgia de otorrinolaringologia
+020809,Outros métodos de diagnóstico em medicina nuclear in vivo
+060109,Antiinflamatórios intestinais
+020209,Exames em outros líquidos biológicos
+030409,Medicina nuclear - terapêutica oncológica
+060409,Análogos da mostarda nitrogenada
+030309,Tratamento de doenças do sistema osteomuscular e do tecido conjuntivo
+041609,Ossos e partes moles
+070109,Substituição/Troca em órteses/próteses
+030109,Atendimento/Acompanhamento em saúde do idoso
+030310,"Tratamento durante a gestação, parto e puerpério"
+030410,Gerais em oncologia
+070110,OPM em queimados
+021110,Diagnóstico em psicologia-psiquiatria
+041610,Neurocirurgia
+060410,Vasopressina e Análogos
+030110,Atendimentos de enfermagem (em geral)
+070210,OPM em nefrologia
+060110,Antiparkinsonianos
+020210,Exames de genética
+030111,Atendimento/Acompanhamento queimados
+021111,Diagnóstico em cardiologia intervencionista
+020211,Exames para triagem neonatal
+070211,OPM em queimados
+060411,Análogos do hormônio liberador de gonadotrofina
+060111,Antipsicóticos
+041611,Cirurgia torácica
+030311,"Tratamento de malformações congênitas, deformidades e anomalias cromossômicas"
+060412,Antiandrogênios
+021112,Diagnóstico em traumato-ortopedia
+070212,OPM para transplantes
+060112,Antivirais
+020212,Exames imunohematológicos
+030112,Atendimento/acompanhamento de diagnóstico de doenças endocrinas/metabolicas e nutricionais
+041612,Mastologia
+030312,Tratamentos por medicina nuclear in vivo
+060113,Bloqueadores neuromusculares
+041613,Otorrinolaringologia
+030113,Acompanhamento em outras especialidades
+030313,Tratamento de pacientes sob cuidados prolongados
+060413,Anticolinesterases
+060414,Antigonadotrofinas e agentes similares
+060114,Ceratolíticos sistêmicos
+030114,Cuidados Paliativos
+030314,Tratamento de doenças do ouvido/apófise mastóide e vias aéreas
+060115,Complementos alimentares para fenilcetonúricos
+060415,Barbitúricos e derivados
+030315,Tratamento das doenças do aparelho geniturinário
+030115,Atenção Especializada à Saúde da População Trans.
+060116,Fatores de crescimento mielóides
+030116,Atenção Especializada à Pessoa com Falência Intestinal
+030316,Tratamento de algumas afecçõess originadas no período neonatal
+060416,Bisfosfonados
+060417,Compostos de Alumínio
+060117,Hipnoanalgésicos
+030317,Tratamento dos transtornos mentais e comportamentais
+060118,Hipolipemiantes
+060418,Derivados da benzodiazepina
+030318,Tratamento HIV/Aids
+060119,Imunomoduladores
+060419,Derivados de ácidos graxos
+030319,Reabilitação
+060120,Imunossupressores
+060420,Derivados do adamantano
+060121,Imunoterapicos
+060421,Derivados do indol
+060122,Inibidores da acetilcolinesterase
+060422,Derivados da succinimida
+060123,Mucolíticos
+060423,"Diazepinas, oxazepinas e tiazepinas"
+060124,Quelantes do ferro
+060424,Enzimas
+060125,Outros quelantes
+060425,Fatores de estimulação de colônias
+060126,Reguladores da atividade hormonal-agonistas da vasopressina
+060426,"Ferro trivalente, preparações parenterais"
+060127,Reguladores da atividade hormonal-analogos do GNRH
+060427,"Fibratos, Acido Nicotínico e seus derivados"
+060128,Reguladores da atividade hormonal-antiandrogênicos
+060428,Glicocorticóides
+060429,Somatostatina e Análogos
+060129,Reguladores da atividade hormonal-inibidores das gonadotrofinas
+060130,Reguladores da atividade hormonal-inibidores do hormônio do crescimento
+060430,Imunoglobulinas específicas
+060131,Reguladores da atividade hormonal-inibidores de prolactina
+060431,"Imunoglobulinas, humana normal"
+060132,Reguladores da atividade hormonal-hormonios de crescimento
+060432,Imunossupressores seletivos
+060433,"Inibidores da agregação plaquetária, excluindo heparina"
+060133,Reguladores da atividade hormonal-hormonios tireoidianos
+060134,Reguladores da atividade hormonal-mineralocorticóides
+060434,Inibidores da calcineurina
+060135,Reguladores da homeostase do cálcio
+060435,Inibidores da fosfodiesterase
+060136,Repositores enzimáticos
+060436,Inibidores da HMG-CoA redutase
+060437,Inibidores da monoamino oxidase tipo b
+060438,Inibidores do fator de necrose tumoral alfa (TNF-a)
+060439,Interferonas
+060440,Medicamentos para tratamento da hipercalemia e hiperfosfatemia
+060441,Medicamentos utilizados na dependência de opióides
+060442,Mineralocorticóides
+060443,Modulador seletivo de receptor de estrogênio
+060444,Mucolíticos
+060445,Nucleosídeo e nucleotídeo (excl. inibidores da transcriptase reversa)
+060446,"Nucleosídeo e nucleotídeo, Inibidor da transcriptase reversa"
+060447,Outras preparações antianêmicas
+060448,Outros agentes citotóxicos
+060449,Outros agentes dopaminérgicos
+060450,Outros antiepilépticos
+060451,Outros antipsicóticos
+060452,Outros imunoestimulantes
+060453,Outros imunossupressores
+060454,Outros medicamentos do sistema nervoso
+060455,Outros relaxantes musculares de ação periférica
+060456,Penicilamina e agentes similares
+060457,Preparações de calcitonina
+060458,Preparações de enzimas
+060459,Retinóides para tratamento da acne
+060460,Retinóides para tratamento da psoríase
+060461,Somatropina e agonistas da somatropina
+060462,"Vitamina D e análogos, incluido combinação dos dois"
+060463,Produtos diversos para o trato alimentar ou metabolismo
+060464,Inibidores de Protease
+060465,Análogos das Prostaglandinas
+060466,Inibidores da Anidrase Carbonica
+060467,Simpatomiméticos na Terapia de Glaucoma
+060468,Anticorpos Monoclonais
+060469,Inibidores de Interleucinas
+060470,Outros Antipsoriaticos de Uso Tópico
+060471,Corticoesteróides de Potência Muito Alta (Grupo IV)
+060472,Derivados do Ácido Propriônico
+060473,Parassimpaticomiméticos
+060474,Agentes Beta Bloqueadores
+060475,Outros Anti-hipertensivos
+060476,Outros Antivirais
+060477,Outros Agentes Antiparatireoide
+060478,Insulinas  e análogas
+060479,Outras Drogas para Desordem do Sistema Músculo Esquelético
+060480,Agentes antitrombóticos
+060481,Outros Aminoglicosídeos
+060482,Inibidores do co-transportador 2 de sódio-glicose (SGLT2)
+060483,Agentes que atuam no sistema renina- angiotensina
+060484,Outras drogas sistêmicas para doenças respiratórias obstrutivas
+060485,"Adrenérgicos em combinação com anticolinérgicos, incluídas combinações triplas com corticosteroides"
+060486,Outros Produtos para o Sistema Respiratório.
+060487,Outros medicamentos afetando a estrutura e a mineralização óssea

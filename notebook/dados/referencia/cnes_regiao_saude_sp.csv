@@ -1,0 +1,648 @@
+codigo,nome
+350390,35011 Alto do Tietê
+350660,35011 Alto do Tietê
+351570,35011 Alto do Tietê
+351830,35011 Alto do Tietê
+351880,35011 Alto do Tietê
+352310,35011 Alto do Tietê
+353060,35011 Alto do Tietê
+353980,35011 Alto do Tietê
+354500,35011 Alto do Tietê
+354680,35011 Alto do Tietê
+355250,35011 Alto do Tietê
+350900,35012 Franco da Rocha
+350920,35012 Franco da Rocha
+351630,35012 Franco da Rocha
+351640,35012 Franco da Rocha
+352850,35012 Franco da Rocha
+351300,35013 Mananciais
+351500,35013 Mananciais
+351510,35013 Mananciais
+352220,35013 Mananciais
+352620,35013 Mananciais
+354995,35013 Mananciais
+355280,35013 Mananciais
+355645,35013 Mananciais
+350570,35014 Rota dos Bandeirantes
+351060,35014 Rota dos Bandeirantes
+352250,35014 Rota dos Bandeirantes
+352500,35014 Rota dos Bandeirantes
+353440,35014 Rota dos Bandeirantes
+353910,35014 Rota dos Bandeirantes
+354730,35014 Rota dos Bandeirantes
+351380,35015 Grande ABC
+352940,35015 Grande ABC
+354330,35015 Grande ABC
+354410,35015 Grande ABC
+354780,35015 Grande ABC
+354870,35015 Grande ABC
+354880,35015 Grande ABC
+355030,35016 São Paulo
+350280,35021 Central do DRS II
+350420,35021 Central do DRS II
+350620,35021 Central do DRS II
+350640,35021 Central do DRS II
+351820,35021 Central do DRS II
+351890,35021 Central do DRS II
+353286,35021 Central do DRS II
+353330,35021 Central do DRS II
+354440,35021 Central do DRS II
+354805,35021 Central do DRS II
+355630,35021 Central do DRS II
+350210,35022 Lagos do DRS II
+351100,35022 Lagos do DRS II
+351780,35022 Lagos do DRS II
+352044,35022 Lagos do DRS II
+352300,35022 Lagos do DRS II
+352650,35022 Lagos do DRS II
+353010,35022 Lagos do DRS II
+353210,35022 Lagos do DRS II
+353320,35022 Lagos do DRS II
+353740,35022 Lagos do DRS II
+355230,35022 Lagos do DRS II
+355255,35022 Lagos do DRS II
+350110,35023 Consórcios do DRS II
+350440,35023 Consórcios do DRS II
+350510,35023 Consórcios do DRS II
+350650,35023 Consórcios do DRS II
+350770,35023 Consórcios do DRS II
+350775,35023 Consórcios do DRS II
+350810,35023 Consórcios do DRS II
+351190,35023 Consórcios do DRS II
+351250,35023 Consórcios do DRS II
+351650,35023 Consórcios do DRS II
+351710,35023 Consórcios do DRS II
+352725,35023 Consórcios do DRS II
+352770,35023 Consórcios do DRS II
+353730,35023 Consórcios do DRS II
+353770,35023 Consórcios do DRS II
+354840,35023 Consórcios do DRS II
+355520,35023 Consórcios do DRS II
+350170,35031 Central do DRS III
+350320,35031 Central do DRS III
+350670,35031 Central do DRS III
+351685,35031 Central do DRS III
+353205,35031 Central do DRS III
+354370,35031 Central do DRS III
+354690,35031 Central do DRS III
+355475,35031 Central do DRS III
+351370,35032 Coração do DRS III
+351430,35032 Coração do DRS III
+351930,35032 Coração do DRS III
+354070,35032 Coração do DRS III
+354290,35032 Coração do DRS III
+354890,35032 Coração do DRS III
+350740,35033 Noroeste do DRS III
+351010,35033 Noroeste do DRS III
+351400,35033 Noroeste do DRS III
+351960,35033 Noroeste do DRS III
+352270,35033 Noroeste do DRS III
+352930,35033 Noroeste do DRS III
+353290,35033 Noroeste do DRS III
+354650,35033 Noroeste do DRS III
+355270,35033 Noroeste do DRS III
+355370,35033 Noroeste do DRS III
+350635,35041 Baixada Santista
+351350,35041 Baixada Santista
+351870,35041 Baixada Santista
+352210,35041 Baixada Santista
+353110,35041 Baixada Santista
+353760,35041 Baixada Santista
+354100,35041 Baixada Santista
+354850,35041 Baixada Santista
+355100,35041 Baixada Santista
+350090,35051 Norte - Barretos
+350550,35051 Norte - Barretos
+350930,35051 Norte - Barretos
+351200,35051 Norte - Barretos
+351210,35051 Norte - Barretos
+351740,35051 Norte - Barretos
+351790,35051 Norte - Barretos
+352420,35051 Norte - Barretos
+353390,35051 Norte - Barretos
+355190,35051 Norte - Barretos
+350610,35052 Sul - Barretos
+353150,35052 Sul - Barretos
+355310,35052 Sul - Barretos
+355320,35052 Sul - Barretos
+355365,35052 Sul - Barretos
+355440,35052 Sul - Barretos
+355680,35052 Sul - Barretos
+355690,35052 Sul - Barretos
+350055,35061 Vale do Jurumirim
+350310,35061 Vale do Jurumirim
+350450,35061 Vale do Jurumirim
+350500,35061 Vale do Jurumirim
+351140,35061 Vale do Jurumirim
+351260,35061 Vale do Jurumirim
+351540,35061 Vale do Jurumirim
+351925,35061 Vale do Jurumirim
+352180,35061 Vale do Jurumirim
+352280,35061 Vale do Jurumirim
+352860,35061 Vale do Jurumirim
+353580,35061 Vale do Jurumirim
+353880,35061 Vale do Jurumirim
+355120,35061 Vale do Jurumirim
+355300,35061 Vale do Jurumirim
+355380,35061 Vale do Jurumirim
+355420,35061 Vale do Jurumirim
+350070,35062 Bauru
+350340,35062 Bauru
+350430,35062 Bauru
+350470,35062 Bauru
+350600,35062 Bauru
+350745,35062 Bauru
+350830,35062 Bauru
+351450,35062 Bauru
+351910,35062 Bauru
+352680,35062 Bauru
+352750,35062 Bauru
+352800,35062 Bauru
+353657,35062 Bauru
+353670,35062 Bauru
+353890,35062 Bauru
+353940,35062 Bauru
+354110,35062 Bauru
+354250,35062 Bauru
+350230,35063 Polo Cuesta
+350360,35063 Polo Cuesta
+350690,35063 Polo Cuesta
+350750,35063 Polo Cuesta
+351230,35063 Polo Cuesta
+352350,35063 Polo Cuesta
+352640,35063 Polo Cuesta
+353610,35063 Polo Cuesta
+353750,35063 Polo Cuesta
+354050,35063 Polo Cuesta
+354105,35063 Polo Cuesta
+355010,35063 Polo Cuesta
+355465,35063 Polo Cuesta
+350520,35064 Jaú
+350530,35064 Jaú
+350680,35064 Jaú
+350730,35064 Jaú
+350790,35064 Jaú
+351410,35064 Jaú
+352000,35064 Jaú
+352200,35064 Jaú
+352290,35064 Jaú
+352530,35064 Jaú
+352980,35064 Jaú
+355470,35064 Jaú
+350880,35065 Lins
+351700,35065 Lins
+351720,35065 Lins
+352710,35065 Lins
+354010,35065 Lins
+354160,35065 Lins
+354460,35065 Lins
+355590,35065 Lins
+350410,35071 Bragança
+350710,35071 Bragança
+350760,35071 Bragança
+352550,35071 Bragança
+353240,35071 Bragança
+353680,35071 Bragança
+353820,35071 Bragança
+353860,35071 Bragança
+355210,35071 Bragança
+355495,35071 Bragança
+355635,35071 Bragança
+350160,35072 Região Metropolitana de Campinas
+350380,35072 Região Metropolitana de Campinas
+350950,35072 Região Metropolitana de Campinas
+351280,35072 Região Metropolitana de Campinas
+351905,35072 Região Metropolitana de Campinas
+351907,35072 Região Metropolitana de Campinas
+352050,35072 Região Metropolitana de Campinas
+352340,35072 Região Metropolitana de Campinas
+352470,35072 Região Metropolitana de Campinas
+353180,35072 Região Metropolitana de Campinas
+353200,35072 Região Metropolitana de Campinas
+353340,35072 Região Metropolitana de Campinas
+353650,35072 Região Metropolitana de Campinas
+353710,35072 Região Metropolitana de Campinas
+354580,35072 Região Metropolitana de Campinas
+354800,35072 Região Metropolitana de Campinas
+355240,35072 Região Metropolitana de Campinas
+355620,35072 Região Metropolitana de Campinas
+355670,35072 Região Metropolitana de Campinas
+350840,35073 Jundiaí
+350960,35073 Jundiaí
+352400,35073 Jundiaí
+352520,35073 Jundiaí
+352590,35073 Jundiaí
+352730,35073 Jundiaí
+355650,35073 Jundiaí
+350050,35074 Circuito das Águas
+350190,35074 Circuito das Águas
+352700,35074 Circuito das Águas
+353120,35074 Circuito das Águas
+355160,35074 Circuito das Águas
+351320,35081 Três Colinas
+351620,35081 Três Colinas
+352370,35081 Três Colinas
+352540,35081 Três Colinas
+353630,35081 Três Colinas
+353700,35081 Três Colinas
+354270,35081 Três Colinas
+354310,35081 Três Colinas
+354360,35081 Três Colinas
+354950,35081 Três Colinas
+352130,35082 Alta Anhanguera
+353190,35082 Alta Anhanguera
+353360,35082 Alta Anhanguera
+353430,35082 Alta Anhanguera
+354490,35082 Alta Anhanguera
+354940,35082 Alta Anhanguera
+350300,35083 Alta Mogiana
+350820,35083 Alta Mogiana
+351770,35083 Alta Mogiana
+352010,35083 Alta Mogiana
+352410,35083 Alta Mogiana
+352970,35083 Alta Mogiana
+350010,35091 Adamantina
+351600,35091 Adamantina
+352080,35091 Adamantina
+352740,35091 Adamantina
+352890,35091 Adamantina
+353460,35091 Adamantina
+353490,35091 Adamantina
+354085,35091 Adamantina
+354470,35091 Adamantina
+354510,35091 Adamantina
+350400,35092 Assis
+350720,35092 Assis
+351000,35092 Assis
+351330,35092 Assis
+351610,35092 Assis
+352790,35092 Assis
+352880,35092 Assis
+353530,35092 Assis
+353550,35092 Assis
+353715,35092 Assis
+353970,35092 Assis
+355395,35092 Assis
+350140,35093 Marília
+350150,35093 Marília
+350980,35093 Marília
+351470,35093 Marília
+351565,35093 Marília
+351660,35093 Marília
+351670,35093 Marília
+351730,35093 Marília
+351810,35093 Marília
+352580,35093 Marília
+352780,35093 Marília
+352900,35093 Marília
+353370,35093 Marília
+353410,35093 Marília
+353450,35093 Marília
+354000,35093 Marília
+354200,35093 Marília
+355550,35093 Marília
+355660,35093 Marília
+350630,35094 Ourinhos
+351015,35094 Ourinhos
+351519,35094 Ourinhos
+351950,35094 Ourinhos
+352090,35094 Ourinhos
+353380,35094 Ourinhos
+353470,35094 Ourinhos
+354320,35094 Ourinhos
+354540,35094 Ourinhos
+354640,35094 Ourinhos
+355050,35094 Ourinhos
+355460,35094 Ourinhos
+355720,35094 Ourinhos
+350335,35095 Tupã
+350580,35095 Tupã
+351900,35095 Tupã
+351920,35095 Tupã
+353600,35095 Tupã
+354180,35095 Tupã
+354380,35095 Tupã
+355500,35095 Tupã
+350330,35101 Araras
+351220,35101 Araras
+352670,35101 Araras
+353930,35101 Araras
+354620,35101 Araras
+351240,35102 Limeira
+351515,35102 Limeira
+352140,35102 Limeira
+352690,35102 Limeira
+350060,35103 Piracicaba
+351040,35103 Piracicaba
+351170,35103 Piracicaba
+351490,35103 Piracicaba
+353090,35103 Piracicaba
+353870,35103 Piracicaba
+354210,35103 Piracicaba
+354400,35103 Piracicaba
+354515,35103 Piracicaba
+354700,35103 Piracicaba
+355040,35103 Piracicaba
+350200,35104 Rio Claro
+351270,35104 Rio Claro
+352110,35104 Rio Claro
+352360,35104 Rio Claro
+354390,35104 Rio Claro
+354670,35104 Rio Claro
+351440,35111 Alta Paulista
+351580,35111 Alta Paulista
+352160,35111 Alta Paulista
+352600,35111 Alta Paulista
+353160,35111 Alta Paulista
+353310,35111 Alta Paulista
+353480,35111 Alta Paulista
+353540,35111 Alta Paulista
+353640,35111 Alta Paulista
+354710,35111 Alta Paulista
+354930,35111 Alta Paulista
+355510,35111 Alta Paulista
+350080,35112 Alta Sorocabana
+350130,35112 Alta Sorocabana
+350240,35112 Alta Sorocabana
+350890,35112 Alta Sorocabana
+351512,35112 Alta Sorocabana
+351530,35112 Alta Sorocabana
+352060,35112 Alta Sorocabana
+352920,35112 Alta Sorocabana
+353220,35112 Alta Sorocabana
+353920,35112 Alta Sorocabana
+354120,35112 Alta Sorocabana
+354140,35112 Alta Sorocabana
+354240,35112 Alta Sorocabana
+354323,35112 Alta Sorocabana
+354550,35112 Alta Sorocabana
+354770,35112 Alta Sorocabana
+354830,35112 Alta Sorocabana
+355290,35112 Alta Sorocabana
+355390,35112 Alta Sorocabana
+351990,35113 Alto Capivari
+352560,35113 Alto Capivari
+353215,35113 Alto Capivari
+354170,35113 Alto Capivari
+354220,35113 Alto Capivari
+350910,35114 Extremo Oeste Paulista
+352870,35114 Extremo Oeste Paulista
+353830,35114 Extremo Oeste Paulista
+354130,35114 Extremo Oeste Paulista
+354150,35114 Extremo Oeste Paulista
+351535,35115 Pontal do Paranapanema
+353020,35115 Pontal do Paranapanema
+354425,35115 Pontal do Paranapanema
+355430,35115 Pontal do Paranapanema
+350540,35121 Vale do Ribeira
+350925,35121 Vale do Ribeira
+350990,35121 Vale do Ribeira
+351480,35121 Vale do Ribeira
+352030,35121 Vale do Ribeira
+352042,35121 Vale do Ribeira
+352120,35121 Vale do Ribeira
+352330,35121 Vale do Ribeira
+352460,35121 Vale do Ribeira
+352610,35121 Vale do Ribeira
+352990,35121 Vale do Ribeira
+353620,35121 Vale do Ribeira
+353720,35121 Vale do Ribeira
+354260,35121 Vale do Ribeira
+355180,35121 Vale do Ribeira
+350560,35131 Horizonte Verde
+351460,35131 Horizonte Verde
+351860,35131 Horizonte Verde
+352430,35131 Horizonte Verde
+353130,35131 Horizonte Verde
+353950,35131 Horizonte Verde
+354020,35131 Horizonte Verde
+354090,35131 Horizonte Verde
+355170,35131 Horizonte Verde
+351310,35132 Aquífero Guarani
+351885,35132 Aquífero Guarani
+352510,35132 Aquífero Guarani
+352760,35132 Aquífero Guarani
+354340,35132 Aquífero Guarani
+354750,35132 Aquífero Guarani
+354760,35132 Aquífero Guarani
+355090,35132 Aquífero Guarani
+355140,35132 Aquífero Guarani
+355150,35132 Aquífero Guarani
+350100,35133 Vale das Cachoeiras
+350590,35133 Vale das Cachoeiras
+350780,35133 Vale das Cachoeiras
+350940,35133 Vale das Cachoeiras
+351090,35133 Vale das Cachoeiras
+354625,35133 Vale das Cachoeiras
+354790,35133 Vale das Cachoeiras
+352260,35141 Baixa Mogiana
+353070,35141 Baixa Mogiana
+353080,35141 Baixa Mogiana
+355730,35141 Baixa Mogiana
+350030,35142 Mantiqueira
+350040,35142 Mantiqueira
+351518,35142 Mantiqueira
+354630,35142 Mantiqueira
+354810,35142 Mantiqueira
+354910,35142 Mantiqueira
+355330,35142 Mantiqueira
+355640,35142 Mantiqueira
+350870,35143 Rio Pardo
+351080,35143 Rio Pardo
+351390,35143 Rio Pardo
+352380,35143 Rio Pardo
+353050,35143 Rio Pardo
+354970,35143 Rio Pardo
+355080,35143 Rio Pardo
+355360,35143 Rio Pardo
+350370,35151 Catanduva
+351110,35151 Catanduva
+351120,35151 Catanduva
+351492,35151 Catanduva
+351495,35151 Catanduva
+351560,35151 Catanduva
+352150,35151 Catanduva
+352190,35151 Catanduva
+352885,35151 Catanduva
+353325,35151 Catanduva
+353350,35151 Catanduva
+353510,35151 Catanduva
+353570,35151 Catanduva
+353810,35151 Catanduva
+353900,35151 Catanduva
+354480,35151 Catanduva
+354560,35151 Catanduva
+355260,35151 Catanduva
+355600,35151 Catanduva
+353284,35152 Santa Fé do Sul
+354450,35152 Santa Fé do Sul
+354610,35152 Santa Fé do Sul
+354660,35152 Santa Fé do Sul
+354740,35152 Santa Fé do Sul
+355490,35152 Santa Fé do Sul
+350260,35153 Jales
+350395,35153 Jales
+351385,35153 Jales
+351420,35153 Jales
+352480,35153 Jales
+352910,35153 Jales
+352965,35153 Jales
+353520,35153 Jales
+353590,35153 Jales
+354025,35153 Jales
+354570,35153 Jales
+354720,35153 Jales
+354765,35153 Jales
+354900,35153 Jales
+355580,35153 Jales
+355695,35153 Jales
+351520,35154 Fernandópolis
+351550,35154 Fernandópolis
+351800,35154 Fernandópolis
+352070,35154 Fernandópolis
+352820,35154 Fernandópolis
+352960,35154 Fernandópolis
+353000,35154 Fernandópolis
+353475,35154 Fernandópolis
+353690,35154 Fernandópolis
+354040,35154 Fernandópolis
+354920,35154 Fernandópolis
+354925,35154 Fernandópolis
+355530,35154 Fernandópolis
+350460,35155 São José do Rio Preto
+350480,35155 São José do Rio Preto
+351130,35155 São José do Rio Preto
+351750,35155 São José do Rio Preto
+351940,35155 São José do Rio Preto
+351980,35155 São José do Rio Preto
+352115,35155 São José do Rio Preto
+353030,35155 São José do Rio Preto
+353040,35155 São José do Rio Preto
+353250,35155 São José do Rio Preto
+353280,35155 São José do Rio Preto
+353300,35155 São José do Rio Preto
+353400,35155 São José do Rio Preto
+353420,35155 São José do Rio Preto
+353500,35155 São José do Rio Preto
+353660,35155 São José do Rio Preto
+354080,35155 São José do Rio Preto
+354980,35155 São José do Rio Preto
+355340,35155 São José do Rio Preto
+355560,35155 São José do Rio Preto
+350020,35156 José Bonifácio
+352450,35156 José Bonifácio
+352570,35156 José Bonifácio
+352950,35156 José Bonifácio
+353140,35156 José Bonifácio
+353270,35156 José Bonifácio
+353960,35156 José Bonifácio
+353990,35156 José Bonifácio
+355535,35156 José Bonifácio
+355570,35156 José Bonifácio
+355715,35156 José Bonifácio
+350120,35157 Votuporanga
+350180,35157 Votuporanga
+351070,35157 Votuporanga
+351290,35157 Votuporanga
+351590,35157 Votuporanga
+351680,35157 Votuporanga
+351690,35157 Votuporanga
+352810,35157 Votuporanga
+352830,35157 Votuporanga
+353100,35157 Votuporanga
+353260,35157 Votuporanga
+353625,35157 Votuporanga
+354030,35157 Votuporanga
+354420,35157 Votuporanga
+355130,35157 Votuporanga
+355610,35157 Votuporanga
+355710,35157 Votuporanga
+350075,35161 Itapetininga
+350220,35161 Itapetininga
+350945,35161 Itapetininga
+351020,35161 Itapetininga
+351150,35161 Itapetininga
+351160,35161 Itapetininga
+351850,35161 Itapetininga
+352230,35161 Itapetininga
+354165,35161 Itapetininga
+354325,35161 Itapetininga
+355020,35161 Itapetininga
+355110,35161 Itapetininga
+355400,35161 Itapetininga
+350270,35162 Itapeva
+350535,35162 Itapeva
+350715,35162 Itapeva
+350800,35162 Itapeva
+351760,35162 Itapeva
+352170,35162 Itapeva
+352215,35162 Itapeva
+352240,35162 Itapeva
+352265,35162 Itapeva
+352320,35162 Itapeva
+353282,35162 Itapeva
+354280,35162 Itapeva
+354300,35162 Itapeva
+354350,35162 Itapeva
+355385,35162 Itapeva
+350115,35163 Sorocaba
+350275,35163 Sorocaba
+350290,35163 Sorocaba
+350700,35163 Sorocaba
+351030,35163 Sorocaba
+351970,35163 Sorocaba
+352100,35163 Sorocaba
+352390,35163 Sorocaba
+352585,35163 Sorocaba
+352840,35163 Sorocaba
+353780,35163 Sorocaba
+353790,35163 Sorocaba
+354060,35163 Sorocaba
+354520,35163 Sorocaba
+354530,35163 Sorocaba
+355060,35163 Sorocaba
+355220,35163 Sorocaba
+355350,35163 Sorocaba
+355450,35163 Sorocaba
+355700,35163 Sorocaba
+350850,35171 Alto Vale do Paraíba
+352020,35171 Alto Vale do Paraíba
+352440,35171 Alto Vale do Paraíba
+352490,35171 Alto Vale do Paraíba
+353170,35171 Alto Vale do Paraíba
+353560,35171 Alto Vale do Paraíba
+354600,35171 Alto Vale do Paraíba
+354990,35171 Alto Vale do Paraíba
+350250,35172 Circuito da Fé e Vale Histórico
+350315,35172 Circuito da Fé e Vale Histórico
+350350,35172 Circuito da Fé e Vale Histórico
+350490,35172 Circuito da Fé e Vale Histórico
+350860,35172 Circuito da Fé e Vale Histórico
+350995,35172 Circuito da Fé e Vale Histórico
+351340,35172 Circuito da Fé e Vale Histórico
+351360,35172 Circuito da Fé e Vale Histórico
+351840,35172 Circuito da Fé e Vale Histórico
+352660,35172 Circuito da Fé e Vale Histórico
+352720,35172 Circuito da Fé e Vale Histórico
+353850,35172 Circuito da Fé e Vale Histórico
+354075,35172 Circuito da Fé e Vale Histórico
+354190,35172 Circuito da Fé e Vale Histórico
+354430,35172 Circuito da Fé e Vale Histórico
+354960,35172 Circuito da Fé e Vale Histórico
+355200,35172 Circuito da Fé e Vale Histórico
+351050,35173 Litoral Norte
+352040,35173 Litoral Norte
+355070,35173 Litoral Norte
+355540,35173 Litoral Norte
+350970,35174 Vale do Paraíba/Região Serrana
+352630,35174 Vale do Paraíba/Região Serrana
+353230,35174 Vale do Paraíba/Região Serrana
+353800,35174 Vale do Paraíba/Região Serrana
+354230,35174 Vale do Paraíba/Região Serrana
+354820,35174 Vale do Paraíba/Região Serrana
+354860,35174 Vale do Paraíba/Região Serrana
+355000,35174 Vale do Paraíba/Região Serrana
+355410,35174 Vale do Paraíba/Região Serrana
+355480,35174 Vale do Paraíba/Região Serrana
+350000,Ignorado - SP
+359999,Ignorado - SP

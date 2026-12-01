@@ -1,0 +1,98 @@
+codigo,nome
+1015,02  101-5 Orgao Publico do Poder Executivo Federal
+1023,03  102-3 Orgao Publico do Poder Executivo Estadual ou do Distrito Federal
+1031,04  103-1 Orgao Publico do Poder Executivo Municipal
+1040,05  104-0 Orgao Publico do Poder Legislativo Federal
+1058,06  105-8 Orgao Publico do Poder Legislativo Estadual ou do Distrito Federal
+1066,07  106-6 Orgao Publico do Poder Legislativo Municipal
+1074,08  107-4 Orgao Publico do Poder Judiciario Federal
+1082,09  108-2 Orgao Publico do Poder Judiciario Estadual
+1104,10  110-4 Autarquia Federal
+1112,11  111-2 Autarquia Estadual ou do Distrito Federal
+1120,12  112-0 Autarquia Municipal
+1139,13  113-9 Fundacao Publica de Direito Publico Federal
+1147,14  114-7 Fundacao Publica de Direito Publico Estadual ou do Distrito Federal
+1155,15  115-5 Fundacao Publica de Direito Publico Municipal
+1163,16  116-3 Orgao Publico Autonomo Federal
+1171,17  117-1 Orgao Publico Autonomo Estadual ou do Distrito Federal
+1180,18  118-0 Orgao Publico Autonomo Municipal
+1198,19  119-8 Comissao Polinacional
+1201,20  (exc) 120-1 Fundo Publico
+1210,21  121-0 Consorcio Publico de Direito Publico (Associacao Publica)
+1228,22  122-8 Consorcio Publico de Direito Privado
+1236,23  123-6 Estado ou Distrito Federal
+1244,24  124-4 Municipio
+1252,25  125-2 Fundacao Publica de Direito Privado Federal
+1260,26  126-0 Fundacao Publica de Direito Privado Estadual ou do Distrito Federal
+1279,27  127-9 Fundacao Publica de Direito Privado Municipal
+1287,28  128-7 - Fundo Publico da Administracao Indireta Federal
+1295,29  129-5 - Fundo Publico da Administracao Indireta Estadual ou do Distrito Federal
+1309,30  130-9 - Fundo Publico da Administracao Indireta Municipal
+1317,31  131-7 - Fundo Publico da Administracao Direta Federal
+1325,32  132-5 - Fundo Publico da Administracao Direta Estadual ou do Distrito Federal
+1333,33  133-3 - Fundo Publico da Administracao Direta Municipal
+1341,34  134-1 - Uniao
+2011,36  201-1 Empresa Publica
+2038,37  203-8 Sociedade de Economia Mista
+2046,38  204-6 Sociedade Anonima Aberta
+2054,39  205-4 Sociedade Anonima Fechada
+2062,40  206-2 Sociedade Empresaria Limitada
+2070,41  207-0 Sociedade Empresaria em Nome Coletivo
+2089,42  208-9 Sociedade Empresaria em Comandita Simples
+2097,43  209-7 Sociedade Empresaria em Comandita por Acoes
+2100,44  (exc) 210-0 Sociedade Mercantil de Capital e Industria
+2127,45  212-7 Sociedade em Conta de Participacao
+2135,46  213-5 Empresario (Individual)
+2143,47  214-3 Cooperativa
+2151,48  215-1 Consorcio de Sociedades
+2160,49  216-0 Grupo de Sociedades
+2178,"50  217-8 Estabelecimento, no Brasil, de Sociedade Estrangeira"
+2194,"51  219-4 Estabelecimento, no Brasil, de Empresa Binacional Argentino-Brasileira"
+2216,52  221-6 Empresa Domiciliada no Exterior
+2224,53  222-4 Clube/Fundo de Investimento
+2232,54  223-2 Sociedade Simples Pura
+2240,55  224-0 Sociedade Simples Limitada
+2259,56  225-9 Sociedade Simples em Nome Coletivo
+2267,57  226-7 Sociedade Simples em Comandita Simples
+2275,58  227-5 Empresa Binacional
+2283,59  228-3 Consorcio de Empregadores
+2291,60  229-1 Consorcio Simples
+2305,61  230-5 Empresa Individual de Responsabilidade Limitada (de Natureza Empresaria)
+2313,62  231-3 Empresa Individual de Responsabilidade Limitada (de Natureza Simples)
+2321,63  232-1 Sociedade Unipessoal de Advogados
+2330,64  233-0 Cooperativas de Consumo
+2348,65  234-8   Empresa Simples de Inovacao - Inova Simples
+2356,66  235-6   Investidor Nao Residente
+3034,68  303-4 Servico Notarial e Registral (Cartorio)
+3069,69  306-9 Fundacao Privada
+3077,70  307-7 Servico Social Autonomo
+3085,71  308-5 Condominio Edilicio
+3107,72  310-7 Comissao de Conciliacao Previa
+3115,73  311-5 Entidade de Mediacao e Arbitragem
+3123,74  (exc) 312-3 Partido Politico
+3131,75  313-1 Entidade Sindical
+3204,"76  320-4 Estabelecimento, no Brasil, de Fundacao ou Associacao Estrangeiras"
+3212,77  321-2 Fundacao ou Associacao Domiciliada no Exterior
+3220,78  322-0 Organizacao Religiosa
+3239,79  323-9 Comunidade Indigena
+3247,80  324-7 Fundo Privado
+3255,81  325-5 Orgao de Direcao Nacional de Partido Politico
+3263,82  326-3 Orgao de Direcao Regional de Partido Politico
+3271,83  327-1 Orgao de Direcao Local de Partido Politico
+3280,84  328-0 Comite Financeiro de Partido Politico
+3298,85  329-8 Frente Plebiscitaria ou Referendaria
+3301,86  330-1 - Organizacao Social (OS)
+3310,87  331-0 Demais Condominios
+3328,88  332-8 - Plano de Beneficios de Previdencia Complementar Fechada
+3999,89  399-9 Associacao Privada
+4000,91  4000 Pessoa Fisica (registrada no CNES)
+4014,92  401-4 Empresa Individual Imobiliaria
+4022,93  402-2 Segurado Especial
+4081,94  408-1 Contribuinte individual
+4090,95  409-0 Candidato a Cargo Politico Eletivo
+4111,96  411-1 Leiloeiro
+4120,97  412-0 - Produtor Rural (Pessoa Fisica)
+4124,98  (exc) 412-4 Produtor Rural (Pessoa Fisica)
+5010,100  501-0 Organizacao Internacional
+5029,101  502-9 Representacao Diplomatica Estrangeira
+5037,102  503-7 Outras Instituicoes Extraterritoriais
