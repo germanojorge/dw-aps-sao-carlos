@@ -16,3 +16,6 @@ relatorio/gerador/latex/relatorio.pdf
 
 # TP2: dados com CEP e data de nascimento de pacientes NUNCA vão para o repositório (público)
 notebook/dados/privado/
+# nº USP dos integrantes: só local
+relatorio/tp2/integrantes.local.tex
+relatorio/tp2/latex/

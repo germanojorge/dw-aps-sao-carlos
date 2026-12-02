@@ -1,0 +1,24 @@
+% Apêndice: só figuras, todas referenciadas no corpo.
+\section*{Apêndice – Figuras}\addcontentsline{toc}{section}{Apêndice – Figuras}
+
+\IfFileExists{figuras/estrela_1_equipe.png}{\figuraalt[0.8]{estrela_1_equipe}{Esquema estrela 1 – equipes ativas (CNES).}}{\begin{figure}[!htbp]\centering\fbox{Diagrama pendente}\caption{Esquema estrela 1 – equipes ativas (CNES).}\label{fig:estrela_1_equipe}\end{figure}}
+\IfFileExists{figuras/estrela_2_internacao.png}{\figuraalt[0.8]{estrela_2_internacao}{Esquema estrela 2 – internações (SIH-SUS).}}{\begin{figure}[!htbp]\centering\fbox{Diagrama pendente}\caption{Esquema estrela 2 – internações (SIH-SUS).}\label{fig:estrela_2_internacao}\end{figure}}
+\IfFileExists{figuras/estrela_3_producao.png}{\figuraalt[0.8]{estrela_3_producao}{Esquema estrela 3 – produção ambulatorial (SIA-SUS).}}{\begin{figure}[!htbp]\centering\fbox{Diagrama pendente}\caption{Esquema estrela 3 – produção ambulatorial (SIA-SUS).}\label{fig:estrela_3_producao}\end{figure}}
+\IfFileExists{figuras/constelacao.png}{\figuraalt[0.85]{constelacao}{Constelação de fatos (TP2).}}{\begin{figure}[!htbp]\centering\fbox{Diagrama pendente}\caption{Constelação de fatos (TP2).}\label{fig:constelacao}\end{figure}}
+\IfFileExists{figuras/constelacao_antes_depois.png}{\figuraalt[0.85]{constelacao_antes_depois}{Constelação: TP1 × TP2.}}{\begin{figure}[!htbp]\centering\fbox{Diagrama pendente}\caption{Constelação: TP1 × TP2.}\label{fig:constelacao_antes_depois}\end{figure}}
+
+\figura[0.95]{c4_1_contexto}{C4, nível 1 – Contexto.}
+\figuraalt[0.85]{c4_2_containers}{C4, nível 2 – Containers (pipeline de implementação).}
+
+\figura{c1_icsap_mensal}{Consulta 1 – ICSAP de residentes por mês, com a média mensal de cada trimestre.}
+\figura[0.8]{c2a_icsap_grupos}{Consulta 2, nível 1 – ICSAP por grupo de causas.}
+\figura[0.8]{c2b_icsap_categorias}{Consulta 2, nível 2 – categorias CID-10 no grupo principal.}
+\figura[0.75]{c3_nivel1}{Consulta 3, nível 1 – grupos de procedimentos ambulatoriais.}
+\figura[0.75]{c3_nivel2}{Consulta 3, nível 2 – subgrupos do grupo principal.}
+\figura[0.75]{c3_nivel3}{Consulta 3, nível 3 – formas de organização do subgrupo principal.}
+\figura[0.75]{c3_nivel4}{Consulta 3, nível 4 – procedimentos da forma de organização principal.}
+\figura[0.85]{c4_idosos_2024_sexo}{Consulta 4 – ICSAP de idosos em 2024 por diagnóstico e sexo.}
+\figura{c5a_heatmap_doenca_faixa}{Consulta 5 – pivot: doença × faixa etária.}
+\figura{c5b_heatmap_faixa_doenca}{Consulta 5 – pivot com os eixos trocados: faixa etária × doença.}
+\figura{c6_equipes_icsap}{Consulta 6 – cobertura estimada de equipes e taxa de ICSAP por mês (drill-across).}
+\figura{c7_bairros}{Consulta 7 – bairros de residência com mais ICSAP.}

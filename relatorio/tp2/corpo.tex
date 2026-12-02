@@ -1,0 +1,199 @@
+% Corpo do relatório do TP2. Números: macros \N... geradas por montar.py a partir do DW (latex/numeros.tex).
+\section*{1. Motivação}\addcontentsline{toc}{section}{1. Motivação}
+
+A atenção primária à saúde (APS) é a porta de entrada do SUS: unidades básicas e equipes de Saúde da Família
+acompanham hipertensos, diabéticos, gestantes e crianças. Quando ela funciona, parte das internações nem acontece.
+O Ministério da Saúde lista essas \emph{internações por condições sensíveis à atenção primária} (ICSAP) na
+Portaria SAS/MS nº 221/2008, e a taxa de ICSAP é um indicador clássico da efetividade da APS.
+
+O trabalho constrói um data warehouse (DW) com dados públicos e oficiais (DATASUS, IBGE, Ministério da Saúde) para
+responder, para o gestor municipal de São Carlos, três perguntas: \textbf{quanto} a população residente é internada
+por condições evitáveis, \textbf{por quê} (diagnóstico principal da AIH, CID-10) e \textbf{em quem} (idade, sexo,
+bairro), e se essas internações acompanham a \textbf{oferta de equipes} da APS. Em todas as consultas, a população é a
+residente em São Carlos, o período é 2023--2024 pela \textbf{data de internação}, ``idoso'' é quem tem 60 anos ou mais
+(Estatuto da Pessoa Idosa) e ``causa'' é o diagnóstico principal registrado na AIH.
+
+\section*{2. Esquemas estrela e constelação de fatos}\addcontentsline{toc}{section}{2. Esquemas estrela e constelação de fatos}
+
+O DW tem três processos de negócio, cada um com sua estrela, e as três formam uma constelação. Os desenhos estão no
+apêndice: estrelas nas \fig{fig:estrela_1_equipe}, \fig{fig:estrela_2_internacao} e \fig{fig:estrela_3_producao};
+constelação na \fig{fig:constelacao}; comparação com o TP1 na \fig{fig:constelacao_antes_depois}.
+
+\begin{itemize}
+\item \textbf{\texttt{fato\_equipe\_ativa\_mensal}} (CNES-EP): uma linha = uma equipe ativa em um estabelecimento em
+um mês. É um snapshot periódico sem medidas (fato sem fato): o nº de equipes é \texttt{COUNT(*)}, que soma entre
+equipes e estabelecimentos, mas não ao longo dos meses (semiaditivo). \NlinhasEquipe{} linhas.
+\item \textbf{\texttt{fato\_internacao}} (SIH-RD): uma linha = uma internação (AIH, sem as de continuação). Medidas
+aditivas: \texttt{qtd\_internacoes}, \texttt{dias\_permanencia}, \texttt{valor\_total}; a média de permanência é
+derivada e não aditiva. \NlinhasInternacao{} linhas.
+\item \textbf{\texttt{fato\_producao\_ambulatorial}} (SIA-PA): estabelecimento × procedimento × mês × perfil ×
+residência × CBO, com quantidades e valores apresentados e aprovados (aditivos). \NlinhasProducao{} linhas.
+\end{itemize}
+
+\subsection*{2.1 Mudanças realizadas}\addcontentsline{toc}{subsection}{2.1 Mudanças realizadas}
+
+A \tab{tab:mudancas} liga cada observação da correção do TP1 à mudança feita no modelo.
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{Observações da correção do TP1 e mudanças realizadas.}\label{tab:mudancas}
+\begin{tabular}{|p{0.30\linewidth}|p{0.62\linewidth}|}\hline
+\rowcolor{azul}\color{white}\bfseries Observação & \color{white}\bfseries O que mudou \\ \hline
+Nome de \texttt{fato\_equipe} não reflete a semântica & Renomeada para \texttt{fato\_equipe\_ativa\_mensal}; grão e
+semiaditividade explícitos. \\ \hline
+Colocar a dimensão equipe & \texttt{id\_equipe} deixou de ser dimensão degenerada: nova \texttt{dim\_equipe} (nome, ativação,
+tipo, categoria; equipe ≤ tipo ≤ categoria), que absorve a antiga \texttt{dim\_tipo\_equipe}. SCD tipo 1: o tipo e o
+estabelecimento de cada uma das \NnEquipe{} equipes nunca mudaram em 2023--2024; só o nome mudou, e guardamos o mais recente. \\ \hline
+Tirar o \texttt{ano\_mes} & Nova \texttt{dim\_data} diária (dia, dia da semana, mês, trimestre, semestre, ano). A
+internação usa a \textbf{data real} em dois papéis (internação e saída). CNES e SIA, mensais por natureza, usam
+\texttt{dim\_mes}, dimensão reduzida derivada de \texttt{dim\_data}. Nenhuma tem \texttt{ano\_mes}. \\ \hline
+Mais atributos: CBO & \texttt{dim\_cbo} com a CBO 2002 oficial: ocupação ≤ família ≤ subgrupo ≤ subgrupo principal ≤
+grande grupo, todos com nome. \\ \hline
+Mais atributos: localidade e bairro & \texttt{dim\_localidade} passou ao grão \textbf{bairro de residência} (\NnBairros{}
+bairros de São Carlos), com micro e mesorregião, região de saúde e população do Censo 2022. Todo município tem a
+linha ``Bairro não informado''. \\ \hline
+Mais atributos: estabelecimento & Natureza jurídica, turno, vínculo SUS, atendimento ambulatorial e hospitalar,
+centro cirúrgico, CEP e região de saúde. \\ \hline
+Preservar a idade; mais detalhe & \texttt{dim\_perfil\_paciente} com grão sexo × \textbf{idade em anos} (0 a 120 e
+ignorada): idade ≤ faixa etária ≤ ciclo de vida. \\ \hline
+``Do que os idosos são internados?'' está ambíguo; usar a CID & Toda pergunta explicita população, período, recorte e
+medida, e ``causa'' é o diagnóstico principal. \texttt{dim\_diagnostico} tem as descrições oficiais da CID-10:
+subcategoria ≤ categoria ≤ grupo ≤ capítulo, além do grupo ICSAP. Procedimentos ganharam os nomes da SIGTAP
+(procedimento ≤ forma de organização ≤ subgrupo ≤ grupo). \\ \hline
+\end{tabular}\end{table}
+
+\subsection*{2.2 Mudanças não realizadas}\addcontentsline{toc}{subsection}{2.2 Mudanças não realizadas}
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{Mudanças avaliadas e não realizadas.}\label{tab:naofeitas}
+\begin{tabular}{|p{0.30\linewidth}|p{0.62\linewidth}|}\hline
+\rowcolor{azul}\color{white}\bfseries Mudança & \color{white}\bfseries Por que não foi feita \\ \hline
+Área e segmento da equipe & A área tem o mesmo nome em 36 das 78 equipes de jun/2024 e o segmento tem um único valor em
+todo o período: não acrescentam informação confiável. \\ \hline
+Nível de hierarquia, microrregião e distrito sanitário do CNES & Os campos vêm vazios no CNES-ST de São Carlos. A região
+de saúde vem da tabela do TabWin pelo município, porque o código \texttt{REGSAUDE} não tem nome correspondente. \\ \hline
+Taxa por bairro & O IBGE não publica população por bairro para São Carlos (a tabela de agregados do Censo 2022 não traz
+bairros do município). A consulta por bairro usa contagem e a fração de internações evitáveis. \\ \hline
+Bairro em todos os fatos & O SIA só informa o município de residência; seus fatos apontam para ``Bairro não informado''. \\ \hline
+Bairro de todos os residentes & A ViaCEP limitou as consultas: \NpctBairro\% das internações de residentes têm bairro
+identificado. Bairros com menos de 20 internações viram ``Outros bairros'', para não expor pacientes. \\ \hline
+Produção da APS & Desde o e-SUS APS ela é registrada no SISAB, sem microdados públicos por estabelecimento; no SIA, as
+UBS/USF de São Carlos têm produção zero. Por isso a estrela do SIA não entra no drill-across. \\ \hline
+\end{tabular}\end{table}
+
+\subsection*{2.3 Constelação de fatos}\addcontentsline{toc}{subsection}{2.3 Constelação de fatos}
+
+As três estrelas compartilham dimensões \textbf{conformes}: mesmas chaves, atributos e valores em todos os fatos.
+\texttt{dim\_estabelecimento}, \texttt{dim\_procedimento}, \texttt{dim\_perfil\_paciente} e \texttt{dim\_localidade}
+são compartilhadas diretamente. O tempo mudou: a internação usa \texttt{dim\_data} (dia) e os fatos mensais usam
+\texttt{dim\_mes}, que é derivada de \texttt{dim\_data} e tem exatamente os mesmos valores de mês, trimestre, semestre
+e ano. A conformidade passa a ser pelos atributos comuns (ano, mês): é por eles que o drill-across da Consulta 6
+junta os fatos. As mudanças em relação ao TP1 são: \texttt{dim\_tempo} deu lugar a \texttt{dim\_data} e \texttt{dim\_mes};
+\texttt{dim\_tipo\_equipe} deu lugar a \texttt{dim\_equipe}; \texttt{dim\_localidade} ganhou o nível bairro
+(\fig{fig:constelacao_antes_depois}). Não mudou: a bugiganga \texttt{dim\_junk\_internacao} (caráter, óbito, UTI) e
+a ligação entre os fatos.
+
+\section*{3. Processo de ETL}\addcontentsline{toc}{section}{3. Processo de ETL}
+
+No TP1, as tabelas nasciam de DataFrames do pandas. No TP2, \textbf{Python só extrai}; criação, transformação, carga
+e validação são scripts SQL executados no DuckDB, entregues junto com este relatório.
+
+\textbf{Extração.} \texttt{etl/01\_extrair\_datasus.py} baixa do FTP do DATASUS os arquivos estaduais (.dbc) do
+SIH-RD e do CNES (EP e ST), lê cada um inteiro, confere o número de registros com o cabeçalho do arquivo e guarda só
+São Carlos, em parquet, tudo como texto. Para contar a internação pela data real, o SIH é baixado das competências
+de processamento 01/2023 a \textbf{03/2025}: \Natrasadas{} internações de residentes ocorridas em 2024 só foram
+apresentadas em 2025. O SIA é reaproveitado do TP1. \texttt{etl/02\_extrair\_referencias.py} obtém as referências:
+CID-10 e CBO (CSV no GitHub, fixados em um commit), SIGTAP 12/2024 e tabelas do TabWin (DATASUS), municípios e
+população (IBGE), cadastro dos estabelecimentos (API de Dados Abertos do MS) e CEP → bairro (ViaCEP, só os CEPs
+únicos, com cache e pausa entre chamadas).
+
+\textbf{Privacidade.} O SIH traz CEP e data de nascimento. Esses dados ficam numa pasta fora do repositório; a
+versão usada pelo DW troca o CEP pelo bairro, o nº da AIH por um número sorteado e descarta o nascimento.
+
+\textbf{Transformação e carga.} \texttt{sql/01\_criar\_tabelas.sql} cria as 13 tabelas com chaves primárias,
+chaves estrangeiras e restrições (ex.: idoso $\Leftrightarrow$ idade $\geq 60$; trimestre coerente com o mês).
+\texttt{02\_staging.sql} cria views sobre os arquivos e as tabelas de códigos (lista de ICSAP, tipos de equipe,
+faixas etárias). \texttt{03\_povoar\_dimensoes.sql} e \texttt{04\_povoar\_fatos.sql} fazem a integração e resolvem as
+chaves artificiais com \texttt{LEFT JOIN} e \texttt{COALESCE(sk, 0)}: um código desconhecido aponta para o membro 0
+(``Não informado'') e nenhum fato se perde. As integrações são: sexo (SIH 1/2/3 × SIA M/F → M, F, I); idade (SIH valor
++ unidade em dias, meses, anos ou centenas × SIA em anos → anos completos); município (6 dígitos no DATASUS × 7 no
+IBGE); CNES com zeros à esquerda; tipo de unidade (texto no CNES × inteiro na API); CID com 3 ou 4 caracteres
+(casa com a subcategoria e, se não houver, com a categoria). Continuam valendo os cuidados do TP1: AIH de
+continuação (\texttt{IDENT = 5}) descartada; equipe ativa no mês se \texttt{DT\_DESAT} é vazio, 900001 ou posterior;
+mês do SIA = processamento (\texttt{PA\_MVM}).
+
+\textbf{Validação.} \texttt{sql/05\_validacao.sql} roda \Nchecagens{} verificações e a carga falha se alguma não
+passar. Com o TP1, conferem exatamente: as AIHs processadas em 2023--2024, as internações de residentes por mês de
+processamento, a classificação ICSAP de cada CID, as equipes por mês e categoria, a produção aprovada do SIA por mês
+e a distribuição por sexo e faixa etária. A lista de ICSAP é testada com 52 códigos conferidos no texto da portaria,
+incluindo vizinhos que \emph{não} são ICSAP (I61, I68, J189, K923). Verificamos também que a validação detecta erros
+plantados de propósito numa cópia do banco. As diferenças esperadas são: pela data de internação, os residentes
+somam \NresidentesVinteTres{} internações em 2023 e \NresidentesVinteQuatro{} em 2024 (\NresidentesTPVinteTres{} e
+\NresidentesTPVinteQuatro{} pelo processamento, no TP1); a produção tem \NlinhasProducao{} linhas contra
+\NlinhasProducaoTP{}, efeito da idade em anos, com os mesmos totais; e as \NsiaIgnorado{} linhas do SIA com
+residência ignorada (999999) vão para o membro 0.
+
+\section*{4. Pipeline de implementação}\addcontentsline{toc}{section}{4. Pipeline de implementação}
+
+O pipeline está no modelo C4. O nível 1 (contexto, \fig{fig:c4_1_contexto}) mostra o DW entre as fontes externas
+(DATASUS, IBGE, API de Dados Abertos do MS, ViaCEP, GitHub), o grupo que o mantém e o gestor que usa os resultados.
+O nível 2 (containers, \fig{fig:c4_2_containers}) mostra o fluxo: extração (Python 3.12) → dados privados e staging
+(parquet e CSV) → carga (scripts SQL executados no DuckDB) → DW (DuckDB) → consultas e gráficos (Jupyter, SQL,
+matplotlib) → relatório (LaTeX) e slides (HTML e PPTX). Os diagramas usam a notação C4 (pessoa, sistema, sistema
+externo, container, banco; setas com o que trafega), desenhada como fluxograma do Mermaid.
+
+\section*{5. Consultas analíticas}\addcontentsline{toc}{section}{5. Consultas analíticas}
+
+Todas as consultas são SQL puro, executadas no DW; o notebook mostra, para cada uma, o SQL, a tabela e o gráfico.
+Resultados para os residentes de São Carlos, 2023--2024, salvo indicação.
+
+\textbf{Consulta 1 – Roll-up no tempo} (\fig{fig:c1_icsap_mensal}). \emph{Motivação:} saber se as internações
+evitáveis estão crescendo é a primeira pergunta do gestor. \emph{Operação:} roll-up na hierarquia de
+\texttt{dim\_data} (mês → trimestre → ano) com \texttt{GROUP BY ROLLUP}; cada nível agrega o anterior.
+\emph{Resultado:} \NicsapVinteTres{} ICSAP em 2023 e \NicsapVinteQuatro{} em 2024 (\NicsapPctTotal\% de todas as
+internações de residentes), entre \NicsapMesMin{} e \NicsapMesMax{} por mês, sem tendência clara.
+
+\textbf{Consulta 2 – Drill-down no diagnóstico} (\fig{fig:c2a_icsap_grupos} e \fig{fig:c2b_icsap_categorias}).
+\emph{Motivação:} para agir, o gestor precisa saber \emph{quais} condições pesam. \emph{Operação:} drill-down em
+\texttt{dim\_diagnostico}, do grupo ICSAP para a categoria CID-10 dentro do grupo principal (escolhido por
+subconsulta). \emph{Resultado:} doenças cerebrovasculares (\NpctCerebro\%), insuficiência cardíaca
+(\NpctCardiaca\%) e doenças pulmonares (\NpctPulmonar\%) lideram. No primeiro grupo, \NpctAVCnaoEsp\% são I64,
+``AVC não especificado como hemorrágico ou isquêmico''. Por isso o drill-down para no 2º nível: I64 não tem
+subcategorias. O achado também é um alerta sobre a qualidade do diagnóstico registrado.
+
+\textbf{Consulta 3 – Drill-down nos procedimentos} (\fig{fig:c3_nivel1} a \fig{fig:c3_nivel4}). \emph{Motivação:}
+entender o que a rede ambulatorial produz. \emph{Operação:} drill-down em \texttt{dim\_procedimento} (grupo →
+subgrupo → forma de organização → procedimento), sempre no item de maior quantidade. \emph{Resultado:} dos
+\NprocAprovados{} procedimentos aprovados nos estabelecimentos do município, \NpctDiagnostico\% são diagnósticos,
+liderados por exames bioquímicos (creatinina, glicose, ureia). A produção da APS não aparece: ela está no SISAB.
+
+\textbf{Consulta 4 – Slice and dice} (\fig{fig:c4_idosos_2024_sexo}). \emph{Motivação:} idosos concentram as
+doenças crônicas que a APS deveria controlar. \emph{Operação:} slice em ano = 2024 e dice em ciclo de vida = Idoso,
+ICSAP = Sim e sexo ∈ \{M, F\}, recortando um subcubo de \texttt{fato\_internacao}. \emph{Resultado:} AVC não
+especificado (\NidososAVCH{} homens, \NidososAVCM{} mulheres) e insuficiência cardíaca lideram. Homens com
+insuficiência cardíaca ficam mais tempo internados (\NdiasICH{} dias, contra \NdiasICM{} nas mulheres).
+
+\textbf{Consulta 5 – Pivot} (\fig{fig:c5a_heatmap_doenca_faixa} e \fig{fig:c5b_heatmap_faixa_doenca}).
+\emph{Motivação:} cada faixa etária pede ações diferentes da APS. \emph{Operação:} pivot (rotação) do agregado doença
+× faixa etária com o \texttt{PIVOT} do DuckDB, nas duas orientações. \emph{Resultado:} em crianças de 0 a 4 anos
+pesam bronquiolite (\Nbronquiolite{} internações) e asma; a partir dos 40 anos, angina, insuficiência cardíaca e AVC.
+
+\textbf{Consulta 6 – Drill-across} (\fig{fig:c6_equipes_icsap}). \emph{Motivação:} é a pergunta central: mais
+equipes de APS acompanham menos internações evitáveis? \emph{Operação:} drill-across entre
+\texttt{fato\_equipe\_ativa\_mensal} e \texttt{fato\_internacao}: cada fato é agregado separadamente por (ano, mês),
+atributos conformes de \texttt{dim\_mes} e \texttt{dim\_data}, e só depois os resultados são juntados. Cobertura
+estimada = equipes × 3.450 ÷ \Npopulacao{} habitantes. \emph{Resultado:} as equipes de Saúde da Família ficaram em
+\NeSF{} o período todo (as eAP caíram de \NeAPini{} para \NeAPfim{}), e a taxa de ICSAP oscilou sem acompanhar a
+oferta. Com a oferta constante, a consulta \textbf{não permite} afirmar relação entre oferta e internações; a série
+precisa ser estendida.
+
+\textbf{Consulta 7 – Bairros (extra)} (\fig{fig:c7_bairros}). \emph{Motivação:} o gestor decide por território.
+\emph{Operação:} slice em município = São Carlos, agregado no nível bairro de \texttt{dim\_localidade}.
+\emph{Resultado:} contagem de ICSAP e fração das internações do bairro que eram evitáveis, comparada com a média da
+cidade. Os limites estão na \tab{tab:naofeitas}: não há população por bairro e só \NpctBairro\% das internações têm
+bairro identificado.
+
+\section*{6. Documentos do trabalho}\addcontentsline{toc}{section}{6. Documentos do trabalho}
+
+Slides, scripts de criação e povoamento, scripts das consultas, notebook executado, diagramas e este relatório:
+\url{https://github.com/germanojorge/dw-aps-sao-carlos} (branch \texttt{tp2}). O PDF único da entrega reúne os slides
+e os scripts SQL.
