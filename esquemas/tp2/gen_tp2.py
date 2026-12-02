@@ -97,13 +97,20 @@ estrela("estrela_3_producao", "fato_producao_ambulatorial", "Esquema estrela 3 �
 
 corpo = ('label=<<B>Constelação de fatos – Atenção primária em São Carlos (TP2)</B><BR/>'
          '<FONT POINT-SIZE="10">dimensões compartilhadas com borda grossa; dim_mes é derivada de dim_data (conformes por ano e mês)</FONT>>; '
-         'labelloc=t; fontsize=16; K=2.4;')
+         'labelloc=t; fontsize=16; rankdir=LR; nodesep=0.3; ranksep=1.3;')
 dims = sorted({d for (f, _), d in fks.items() if f in FATOS})
 corpo += "".join(fact_node(f) for f in FATOS)
 corpo += "".join(dim_node(d, 3, "#1f3864") if d in COMPARTILHADAS else dim_node(d) for d in dims)
-corpo += "".join(a for f in FATOS for a in arestas(f))
-corpo += '"dim_data" -- "dim_mes" [style=dashed, color="#2f5597", label="deriva (rollup)", fontsize=9];'
-render("constelacao", corpo, "fdp")
+# dimensões usadas por um só fato ficam à esquerda; as compartilhadas, à direita (dot da esquerda para a direita)
+uso = {d: {f for (f, _), dd in fks.items() if dd == d and f in FATOS} for d in dims}
+for f in FATOS:
+    for c in cols(f):
+        if (f, c) in fks:
+            d = fks[(f, c)]
+            lab = f'label="{PAPEL[c]}", fontsize=9, ' if c in PAPEL else ""
+            corpo += (f'"{d}" -- "{f}" [{lab}];' if len(uso[d]) == 1 else f'"{f}" -- "{d}" [{lab}];')
+corpo += '"dim_data" -- "dim_mes" [style=dashed, color="#2f5597", label="deriva (rollup)", fontsize=9, constraint=false];'
+render("constelacao", corpo, "dot")
 
 # ---------- TP1 × TP2: só os nomes das tabelas, com o que mudou destacado ----------
 TP1 = {"fato_equipe": ["dim_tempo", "dim_estabelecimento", "dim_tipo_equipe"],
