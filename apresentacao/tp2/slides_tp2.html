@@ -45,7 +45,7 @@
     <li class="rv" style="--d:3">Quais doenças motivaram essas internações?</li>
     <li class="rv" style="--d:4">Entre as pessoas idosas, quais diagnósticos foram mais frequentes em homens e em mulheres?</li>
     <li class="rv" style="--d:5">Como as principais doenças se distribuem entre as faixas etárias?</li>
-    <li class="rv" style="--d:6">O número de equipes da APS acompanhou a variação dessas internações?</li>
+    <li class="rv" style="--d:6">A variação mensal dessas internações acompanhou a variação no número de equipes da APS?</li>
   </ol>
   <p class="perg-nota rv" style="--d:7">População: residentes de São Carlos · período: jan/2023 a dez/2024 · causa: diagnóstico principal · idoso: 60 anos ou mais</p>
 </section>
@@ -106,15 +106,15 @@
 <!-- ============================ PARTE 3 · RESULTADOS ============================ -->
 
 <!-- 07 · PERGUNTA 1 -->
-<section class="slide s-resp" data-part="3" data-notes="Foram {{N:icsapVinteTres}} internações sensíveis à APS em 2023 e {{N:icsapVinteQuatro}} em 2024, o que dá cerca de {{N:icsapPorDia}} por dia. O número mensal ficou entre {{N:icsapMesMin}} e {{N:icsapMesMax}}. A linha tracejada mostra a média de cada trimestre, que oscila sem uma tendência definida de aumento ou de queda.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="h-m">Cerca de {{N:icsapPorDia}} internações por dia, sem tendência definida</h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Foram {{N:icsapVinteTres}} internações sensíveis à APS em 2023 e {{N:icsapVinteQuatro}} em 2024, o que dá cerca de {{N:icsapPorDia}} por dia. O número mensal ficou entre {{N:icsapMesMin}} e {{N:icsapMesMax}}. De 2023 para 2024, a variação foi de {{N:icsapVariacaoAnual}}%. A linha tracejada mostra a média mensal de cada trimestre, que ficou entre {{N:icsapTriMediaMin}} e {{N:icsapTriMediaMax}}, sem aumento ou redução contínuos ao longo dos oito trimestres.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="h-m">Cerca de {{N:icsapPorDia}} internações por dia em 2023 e 2024</h2></div>
   <div class="graf-full rv" style="--d:2">{{G:TEMPO}}</div>
   <div class="r-fonte rv" style="--d:4">residentes de São Carlos · data da internação · SIH-SUS</div>
 </section>
 
 <!-- 08 · PERGUNTA 2 -->
-<section class="slide s-resp" data-part="3" data-notes="Os grupos mais frequentes são as doenças cerebrovasculares, isto é, o AVC ({{N:pctCerebro}}%), a insuficiência cardíaca ({{N:pctCardiaca}}%) e as doenças pulmonares crônicas ({{N:pctPulmonar}}%). Juntos, somam pouco mais de 40% das internações sensíveis à APS. São condições acompanhadas na atenção primária, como a hipertensão e a doença pulmonar obstrutiva crônica. Em {{N:pctAVCnaoEsp}}% das internações por AVC, o diagnóstico registrado não informa se o AVC foi hemorrágico ou isquêmico. Essa informação faz falta para planejar o cuidado.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">AVC e insuficiência cardíaca são as causas mais frequentes</h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Os grupos mais frequentes são as doenças cerebrovasculares, isto é, o AVC ({{N:pctCerebro}}%), a insuficiência cardíaca ({{N:pctCardiaca}}%) e as doenças pulmonares crônicas ({{N:pctPulmonar}}%). Juntos, somam {{N:pctTresGrupos}}% das internações sensíveis à APS. São condições acompanhadas na atenção primária, como a hipertensão e a doença pulmonar obstrutiva crônica. Em {{N:pctAVCnaoEsp}}% das internações por AVC, o diagnóstico registrado não informa se o AVC foi hemorrágico ou isquêmico. Essa informação faz falta para planejar o cuidado.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">Doenças cerebrovasculares e insuficiência cardíaca lideram</h2></div>
   <div class="graf-esq rv" style="--d:2">{{G:CAUSAS}}</div>
   <div class="alerta rv" style="--d:4"><span class="al-num">{{N:pctAVCnaoEsp0}}%</span><b>das internações por AVC sem o tipo registrado</b><span>O diagnóstico "AVC não especificado como hemorrágico ou isquêmico" não informa o tipo, dado necessário ao planejamento do cuidado.</span></div>
   <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da Portaria 221/2008 · diagnóstico principal (CID-10)</div>
@@ -131,28 +131,28 @@
 <!-- ============================ PARTE 4 · RESULTADOS E RECOMENDAÇÕES ============================ -->
 
 <!-- 10 · PERGUNTA 4 -->
-<section class="slide s-resp" data-part="4" data-notes="Cada linha é uma doença e cada coluna, uma faixa etária. Quanto mais escura a célula, maior o número de internações. Nas crianças de até 4 anos predominam a bronquiolite, com {{N:bronquiolite}} internações, a asma e a pneumonia. A partir dos 40 anos predominam o AVC, a insuficiência cardíaca e a angina. Os dois grupos dependem de ações diferentes da APS: o acompanhamento da saúde da criança e o controle de doenças crônicas.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Causas diferentes na infância e na vida adulta</h2></div>
+<section class="slide s-resp" data-part="4" data-notes="Cada linha é uma doença e cada coluna, uma faixa etária. Quanto mais escura a célula, maior o número de internações. Nas crianças de até 4 anos, a bronquiolite responde por {{N:bronquiolite}} internações, {{N:bronquiolitePct}}% das internações sensíveis à APS nessa faixa, seguida da asma e da pneumonia. Nas faixas a partir de 40 anos, as categorias com mais internações são o AVC, a insuficiência cardíaca e a angina. Os dois grupos dependem de ações diferentes da APS: o acompanhamento da saúde da criança e o controle de doenças crônicas.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Crianças até 4 anos e adultos 40+ têm causas distintas</h2></div>
   <div class="graf-full rv" style="--d:2">{{G:IDADE}}</div>
   <div class="r-fonte rv" style="--d:4">10 doenças com mais internações sensíveis à APS · residentes · 2023 e 2024</div>
 </section>
 
 <!-- 11 · PERGUNTA 5 -->
-<section class="slide s-resp" data-part="4" data-notes="O painel superior mostra a cobertura estimada. Houve {{N:eSF}} equipes de Saúde da Família durante todo o período, o que cobre cerca de 31% da população. Somando as equipes de Atenção Primária das unidades básicas tradicionais, que passaram de {{N:eAPini}} para {{N:eAPfim}}, a estimativa chega a um máximo entre 46% e 49%. O painel inferior mostra as internações sensíveis à APS por 10 mil habitantes em cada mês. Como o número de equipes praticamente não mudou, não é possível avaliar se mais equipes reduziriam essas internações. Para isso, seriam necessários um período maior e os dados de produção da APS, registrados no SISAB.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 5</span><h2 class="h-m">A oferta de equipes ficou estável no período</h2></div>
+<section class="slide s-resp" data-part="4" data-notes="O painel superior mostra a cobertura estimada. Houve {{N:eSF}} equipes de Saúde da Família em todos os 24 meses, o que corresponde a uma cobertura estimada de {{N:coberturaESF}}% da população, pelo parâmetro de 3.450 pessoas por equipe. Somando as equipes de Atenção Primária das unidades básicas tradicionais, que passaram de {{N:eAPini}} para {{N:eAPfim}}, a estimativa chega a um máximo entre 46% e 49%. O painel inferior mostra as internações sensíveis à APS por 10 mil habitantes em cada mês, que variaram entre {{N:taxaMesMin}} e {{N:taxaMesMax}}. Como o número de equipes de Saúde da Família não mudou, os dados não permitem avaliar se mais equipes estariam associadas a menos internações. Para isso, seriam necessários um período maior e os dados de produção da APS, registrados no SISAB.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 5</span><h2 class="h-m">As equipes de Saúde da Família não variaram no período</h2></div>
   <div class="graf-full rv" style="--d:2">{{G:EQUIPES}}</div>
   <div class="r-fonte rv" style="--d:4">cobertura = equipes × 3.450 pessoas ÷ {{N:populacao}} habitantes (estimativa) · CNES e SIH-SUS</div>
 </section>
 
 <!-- 12 · RECOMENDAÇÕES E LIMITAÇÕES -->
-<section class="slide s-recom" data-part="4" data-notes="Recomendações: reforçar o acompanhamento de pessoas com hipertensão e doença cardíaca a partir dos 40 anos, porque o AVC e a insuficiência cardíaca são as causas mais frequentes; tratar a saúde da criança de até 4 anos como prioridade própria, por causa da bronquiolite e da asma; e discutir com os hospitais a qualidade do registro do diagnóstico de AVC. Limitações: a cobertura é estimada pelo parâmetro de 3.450 pessoas por equipe, e não pela população cadastrada; a produção da APS fica no SISAB, que não tem microdados públicos por unidade; e o bairro de residência foi identificado em {{N:pctBairro0}}% das internações.">
+<section class="slide s-recom" data-part="4" data-notes="Recomendações: reforçar o acompanhamento de pessoas com hipertensão e doença cardíaca a partir dos 40 anos, porque as doenças cerebrovasculares e a insuficiência cardíaca são os grupos com mais internações; tratar a saúde da criança de até 4 anos como prioridade própria, por causa da bronquiolite e da asma; e discutir com os hospitais a qualidade do registro do diagnóstico de AVC. Limitações: a cobertura é estimada pelo parâmetro de 3.450 pessoas por equipe, e não pela população cadastrada; a produção da APS fica no SISAB, que não tem microdados públicos por unidade; e o bairro de residência foi identificado em {{N:pctBairro0}}% das internações.">
   <h2 class="h-m rv" style="--d:1">Recomendações e limitações</h2>
   <div class="recom">
     <div class="rc-col">
       <span class="kicker rv" style="--d:2">Recomendações</span>
-      <div class="rc rv" style="--d:3"><b>Hipertensão e doença cardíaca a partir dos 40 anos</b><span>AVC e insuficiência cardíaca são as causas mais frequentes.</span></div>
-      <div class="rc rv" style="--d:4"><b>Saúde da criança de até 4 anos</b><span>Bronquiolite e asma concentram as internações nessa idade.</span></div>
-      <div class="rc rv" style="--d:5"><b>Registro do diagnóstico de AVC</b><span>{{N:pctAVCnaoEsp0}}% sem tipo informado; tema a discutir com os hospitais.</span></div>
+      <div class="rc rv" style="--d:3"><b>Reforçar o acompanhamento de hipertensão e doença cardíaca a partir dos 40 anos</b><span>Doenças cerebrovasculares e insuficiência cardíaca são os grupos com mais internações.</span></div>
+      <div class="rc rv" style="--d:4"><b>Priorizar bronquiolite e asma em crianças de até 4 anos</b><span>Bronquiolite: {{N:bronquiolitePct}}% das internações sensíveis à APS nessa faixa.</span></div>
+      <div class="rc rv" style="--d:5"><b>Discutir com os hospitais o registro do tipo de AVC</b><span>Em {{N:pctAVCnaoEsp0}}% das internações por AVC, o tipo não foi registrado.</span></div>
     </div>
     <div class="rc-col limites">
       <span class="kicker rv" style="--d:6">Limitações</span>

@@ -67,4 +67,14 @@ def calcular(DB):
               "dim_diagnostico", "dim_perfil_paciente", "dim_cbo", "dim_junk_internacao"]:
         N["n" + "".join(p.capitalize() for p in t.split("_")[1:])] = um(f"SELECT count(*) - 1 FROM {t}")
 
+    # faixas usadas para descrever variação sem adjetivos vagos
+    ICS = f"{RES} AND g.icsap = 'Sim'"
+    N["icsapTriMediaMin"] = um(f"SELECT min(n) / 3.0 FROM (SELECT count(*) n {ICS} GROUP BY d.ano, d.trimestre)")
+    N["icsapTriMediaMax"] = um(f"SELECT max(n) / 3.0 FROM (SELECT count(*) n {ICS} GROUP BY d.ano, d.trimestre)")
+    N["icsapVariacaoAnual"] = 100.0 * (N["icsapVinteQuatro"] - N["icsapVinteTres"]) / N["icsapVinteTres"]
+    N["pctTresGrupos"] = N["pctCerebro"] + N["pctCardiaca"] + N["pctPulmonar"]
+    N["taxaMesMin"] = um(f"SELECT min(n) * 10000.0 / {N['populacao']} FROM (SELECT count(*) n {ICS} GROUP BY d.ano, d.mes)")
+    N["taxaMesMax"] = um(f"SELECT max(n) * 10000.0 / {N['populacao']} FROM (SELECT count(*) n {ICS} GROUP BY d.ano, d.mes)")
+    N["coberturaESF"] = 100.0 * N["eSF"] * 3450 / N["populacao"]
+    N["bronquiolitePct"] = um(f"""SELECT 100.0 * count_if(g.categoria_cod = 'J21') / count(*) {ICS} AND p.faixa_etaria = '00-04'""")
     return N
