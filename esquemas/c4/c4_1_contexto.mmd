@@ -1,0 +1,23 @@
+%% C4 nível 1 (Contexto) em notação C4, desenhado como flowchart do Mermaid
+flowchart LR
+    gestor["<b>Gestor municipal de saúde</b><br/><i>[Pessoa]</i><br/>Usa as respostas para planejar<br/>a atenção primária"]:::pessoa
+    grupo["<b>Grupo do trabalho</b><br/><i>[Pessoa]</i><br/>Mantém o ETL, as consultas<br/>e os documentos"]:::pessoa
+    dw["<b>DW da Atenção Primária</b><br/><i>[Sistema de software]</i><br/>Extrai, integra e consulta dados públicos<br/>de saúde de São Carlos, 2023–2024"]:::sistema
+    datasus["<b>DATASUS</b><br/><i>[Sistema externo: FTP e PySUS]</i><br/>SIH-RD, CNES-EP/ST, SIA-PA,<br/>TAB_CNES, SIGTAP"]:::externo
+    ibge["<b>IBGE</b><br/><i>[Sistema externo: APIs]</i><br/>Municípios, regiões,<br/>população do Censo 2022"]:::externo
+    apims["<b>API de Dados Abertos do MS</b><br/><i>[Sistema externo]</i><br/>Cadastro dos estabelecimentos"]:::externo
+    viacep["<b>ViaCEP</b><br/><i>[Sistema externo]</i><br/>CEP → bairro"]:::externo
+    github["<b>GitHub</b><br/><i>[Sistema externo]</i><br/>Tabelas CID-10 e CBO;<br/>repositório público do trabalho"]:::externo
+
+    datasus -- "Microdados mensais<br/><i>[.dbc, parquet]</i>" --> dw
+    ibge -- "Localidades e população<br/><i>[JSON]</i>" --> dw
+    apims -- "Dados dos estabelecimentos<br/><i>[JSON]</i>" --> dw
+    viacep -- "Bairro dos CEPs<br/><i>[JSON]</i>" --> dw
+    github -- "CID-10 e CBO<br/><i>[CSV]</i>" --> dw
+    grupo -- "Executa e mantém<br/><i>[Python, SQL]</i>" --> dw
+    dw -- "Gráficos, relatório e pitch<br/><i>[PDF, slides]</i>" --> gestor
+    classDef pessoa fill:#08427b,stroke:#073b6f,color:#fff
+    classDef sistema fill:#1168bd,stroke:#0b4884,color:#fff
+    classDef externo fill:#999999,stroke:#6b6b6b,color:#fff
+    classDef container fill:#438dd5,stroke:#2e6295,color:#fff
+    classDef limite fill:#ffffff,stroke:#444,stroke-dasharray:6 4,color:#222

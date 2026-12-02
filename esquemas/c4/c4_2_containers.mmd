@@ -1,0 +1,34 @@
+%% C4 nível 2 (Containers) em notação C4, desenhado como flowchart do Mermaid
+flowchart TB
+    fontes["<b>Fontes externas</b><br/><i>[Sistemas externos]</i><br/>DATASUS, IBGE, API do MS, ViaCEP, GitHub"]:::externo
+    gestor["<b>Gestor municipal de saúde</b><br/><i>[Pessoa]</i>"]:::pessoa
+
+    subgraph dw["DW da Atenção Primária [Sistema de software]"]
+        direction TB
+        extr["<b>1. Extração DATASUS</b><br/><i>[Container: Python 3.12, urllib,<br/>pyreaddbc, dbfread]</i><br/>etl/01: SIH-RD até 03/2025 e CNES;<br/>filtra São Carlos"]:::container
+        priv[("<b>Dados privados</b><br/><i>[Parquet, fora do git]</i><br/>SIH com CEP e nascimento;<br/>cache de CEP")]:::container
+        ref["<b>2. Referências e anonimização</b><br/><i>[Container: Python 3.12,<br/>requests, DuckDB]</i><br/>etl/02: tabelas auxiliares;<br/>CEP → bairro; AIH → nº sorteado"]:::container
+        stg[("<b>Staging e referências</b><br/><i>[Parquet e CSV, versionados]</i><br/>SIH sem identificação,<br/>CNES, SIA do TP1")]:::container
+        carga["<b>3. Carga do DW</b><br/><i>[Container: Python + SQL, DuckDB]</i><br/>etl/03 executa sql/01 a 05:<br/>criar, staging, dimensões,<br/>fatos, validação"]:::container
+        banco[("<b>Data warehouse</b><br/><i>[DuckDB]</i><br/>Constelação: 3 fatos,<br/>10 dimensões; validação")]:::container
+        nb["<b>4. Consultas e gráficos</b><br/><i>[Container: Jupyter, SQL, matplotlib]</i><br/>sql/consultas: tabelas<br/>e figuras PNG"]:::container
+        docs["<b>5. Relatório e slides</b><br/><i>[Container: LaTeX, HTML/PPTX]</i><br/>Relatório, pitch e PDF único"]:::container
+    end
+
+    fontes -- "Microdados<br/><i>[FTP, .dbc]</i>" --> extr
+    fontes -- "Referências e CEPs<br/><i>[HTTPS, JSON/CSV]</i>" --> ref
+    extr -- "SIH bruto" --> priv
+    priv -- "CEPs únicos" --> ref
+    extr -- "CNES" --> stg
+    ref -- "SIH com bairro,<br/>referências" --> stg
+    stg -- "Leitura<br/><i>[read_parquet, read_csv]</i>" --> carga
+    carga -- "CREATE, INSERT,<br/>validação <i>[SQL]</i>" --> banco
+    banco -- "Consultas OLAP<br/><i>[SQL]</i>" --> nb
+    nb -- "Figuras e tabelas<br/><i>[PNG]</i>" --> docs
+    docs -- "Pitch e relatório<br/><i>[PDF]</i>" --> gestor
+    classDef pessoa fill:#08427b,stroke:#073b6f,color:#fff
+    classDef sistema fill:#1168bd,stroke:#0b4884,color:#fff
+    classDef externo fill:#999999,stroke:#6b6b6b,color:#fff
+    classDef container fill:#438dd5,stroke:#2e6295,color:#fff
+    classDef limite fill:#ffffff,stroke:#444,stroke-dasharray:6 4,color:#222
+    class dw limite
