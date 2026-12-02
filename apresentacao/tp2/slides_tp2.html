@@ -43,7 +43,7 @@
   <ol class="perg">
     <li class="rv" style="--d:2">Quantas internações sensíveis à APS ocorreram em 2023 e 2024, e como o número variou ao longo dos meses?</li>
     <li class="rv" style="--d:3">Quais doenças motivaram essas internações?</li>
-    <li class="rv" style="--d:4">Entre as pessoas idosas, quais diagnósticos foram mais frequentes em homens e em mulheres?</li>
+    <li class="rv" style="--d:4">Em 2024, quais diagnósticos motivaram mais internações sensíveis à APS de pessoas idosas, em homens e em mulheres?</li>
     <li class="rv" style="--d:5">Como as principais doenças se distribuem entre as faixas etárias?</li>
     <li class="rv" style="--d:6">A variação mensal dessas internações acompanhou a variação no número de equipes da APS?</li>
   </ol>
@@ -90,13 +90,22 @@
   <p class="org-nota rv" style="--d:9">Cada carga passa por {{N:checagens}} verificações automáticas, comparadas com o Trabalho Prático 1 e com a portaria</p>
 </section>
 
+<!-- 05b · CONSTELAÇÃO CORRIGIDA -->
+<section class="slide s-const2" data-part="2" data-notes="Este é o modelo implementado. São três esquemas estrela, um para cada tabela de fatos: equipes ativas em cada mês, internações e produção ambulatorial. As dimensões em destaque são conformes, isto é, têm as mesmas chaves e valores em mais de uma estrela, e por isso as três estrelas formam uma constelação. O mês dos fatos mensais é derivado da data diária da internação, o que permite comparar equipes e internações no mesmo mês. Os esquemas completos estão no material de apoio.">
+  <h2 class="h-m rv" style="--d:1">Três esquemas estrela em uma constelação</h2>
+  <div class="const-svg rv" style="--d:2">{{CONST}}</div>
+  <p class="legenda2 rv" style="--d:3">borda grossa: dimensão conforme (compartilhada ou derivada) · esquemas completos no material de apoio</p>
+</section>
+
 <!-- 06 · CORREÇÕES -->
-<section class="slide s-mudou" data-part="2" data-notes="Estas são as correções feitas a partir da avaliação do primeiro trabalho. A internação passou a ser contada pela data em que ocorreu, e não pelo mês em que o hospital enviou a cobrança. A idade é registrada em anos. Doenças, procedimentos e ocupações têm os nomes oficiais. O paciente tem bairro de residência, cada equipe é identificada individualmente e as perguntas informam população, período e medida. O detalhamento técnico está no relatório.">
+<section class="slide s-mudou" data-part="2" data-notes="Estas são as correções feitas a partir da avaliação do primeiro trabalho. A internação passou a ser contada pela data em que ocorreu, e não pelo mês em que o hospital enviou a cobrança. A tabela de equipes passou a se chamar fato_equipe_ativa_mensal, porque cada linha é uma equipe ativa em um mês. A idade é registrada em anos. Doenças, procedimentos e ocupações têm os nomes oficiais, e as unidades de saúde ganharam atributos como natureza jurídica, turno e região de saúde. O paciente tem bairro de residência, cada equipe é identificada individualmente e as perguntas informam população, período e medida. O detalhamento técnico está no relatório.">
   <h2 class="h-m rv" style="--d:1">Correções em relação ao Trabalho Prático 1</h2>
   <div class="mud">
+    <div class="md rv" style="--d:2"><span class="md-a">fato_equipe</span><span class="md-s">→</span><b>fato_equipe_ativa_mensal (equipe ativa em cada mês)</b></div>
     <div class="md rv" style="--d:2"><span class="md-a">mês de envio da cobrança</span><span class="md-s">→</span><b>data da internação</b></div>
     <div class="md rv" style="--d:3"><span class="md-a">faixa etária</span><span class="md-s">→</span><b>idade em anos</b></div>
     <div class="md rv" style="--d:4"><span class="md-a">códigos</span><span class="md-s">→</span><b>nomes de doenças, procedimentos e ocupações</b></div>
+    <div class="md rv" style="--d:4"><span class="md-a">poucos atributos da unidade</span><span class="md-s">→</span><b>natureza jurídica, turno, serviços, região de saúde</b></div>
     <div class="md rv" style="--d:5"><span class="md-a">município</span><span class="md-s">→</span><b>bairro de residência</b></div>
     <div class="md rv" style="--d:6"><span class="md-a">tipo de equipe</span><span class="md-s">→</span><b>cada equipe identificada</b></div>
     <div class="md rv" style="--d:7"><span class="md-a">perguntas genéricas</span><span class="md-s">→</span><b>população, período e medida explícitos</b></div>
@@ -113,25 +122,25 @@
 </section>
 
 <!-- 08 · PERGUNTA 2 -->
-<section class="slide s-resp" data-part="3" data-notes="Os grupos mais frequentes são as doenças cerebrovasculares, isto é, o AVC ({{N:pctCerebro}}%), a insuficiência cardíaca ({{N:pctCardiaca}}%) e as doenças pulmonares crônicas ({{N:pctPulmonar}}%). Juntos, somam {{N:pctTresGrupos}}% das internações sensíveis à APS. São condições acompanhadas na atenção primária, como a hipertensão e a doença pulmonar obstrutiva crônica. Em {{N:pctAVCnaoEsp}}% das internações por AVC, o diagnóstico registrado não informa se o AVC foi hemorrágico ou isquêmico. Essa informação faz falta para planejar o cuidado.">
+<section class="slide s-resp" data-part="3" data-notes="Os grupos mais frequentes são as doenças cerebrovasculares, isto é, o AVC ({{N:pctCerebro}}%), a insuficiência cardíaca ({{N:pctCardiaca}}%) e as doenças pulmonares crônicas ({{N:pctPulmonar}}%). Juntos, somam {{N:pctTresGrupos}}% das internações sensíveis à APS. São condições acompanhadas na atenção primária, como a hipertensão e a doença pulmonar obstrutiva crônica. No grupo das doenças cerebrovasculares, {{N:pctAVCnaoEsp}}% das internações têm o código I64, AVC não especificado, que não informa se o AVC foi hemorrágico ou isquêmico. A lista da portaria não inclui os AVCs hemorrágicos; considerando todos os AVCs de residentes, o código I64 aparece em {{N:pctAVCnaoEspTodos}}% das internações.">
   <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">Doenças cerebrovasculares e insuficiência cardíaca lideram</h2></div>
   <div class="graf-esq rv" style="--d:2">{{G:CAUSAS}}</div>
-  <div class="alerta rv" style="--d:4"><span class="al-num">{{N:pctAVCnaoEsp0}}%</span><b>das internações por AVC sem o tipo registrado</b><span>O diagnóstico "AVC não especificado como hemorrágico ou isquêmico" não informa o tipo, dado necessário ao planejamento do cuidado.</span></div>
+  <div class="alerta rv" style="--d:4"><span class="al-num">{{N:pctAVCnaoEsp0}}%</span><b>das internações por doenças cerebrovasculares têm o diagnóstico "AVC não especificado"</b><span>Esse código não informa se o AVC foi hemorrágico ou isquêmico. Entre todos os AVCs (I60 a I64), a proporção é de {{N:pctAVCnaoEspTodos}}%.</span></div>
   <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da Portaria 221/2008 · diagnóstico principal (CID-10)</div>
 </section>
 
 <!-- 09 · PERGUNTA 3 -->
-<section class="slide s-resp" data-part="3" data-notes="Entre as pessoas com 60 anos ou mais, em 2024, o AVC e a insuficiência cardíaca foram os diagnósticos mais frequentes em ambos os sexos: {{N:idososAVCH}} homens e {{N:idososAVCM}} mulheres foram internados por AVC. Os homens com insuficiência cardíaca permaneceram internados, em média, {{N:diasICH}} dias, contra {{N:diasICM}} das mulheres. A hemorragia digestiva foi quase duas vezes mais frequente entre os homens.">
+<section class="slide s-resp" data-part="3" data-notes="Entre as pessoas com 60 anos ou mais, em 2024, considerando as internações sensíveis à APS, o AVC e a insuficiência cardíaca foram os diagnósticos mais frequentes em ambos os sexos: foram {{N:idososAVCH}} internações de homens e {{N:idososAVCM}} de mulheres por AVC. Na insuficiência cardíaca, a mediana de permanência foi de {{N:medianaICH}} dias nos dois sexos; a média é maior entre os homens ({{N:diasICH}} contra {{N:diasICM}} dias) por causa de poucas internações longas, de até {{N:maxICH}} dias. A hemorragia digestiva teve quase o dobro de internações entre os homens.">
   <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="h-m">Pessoas idosas em 2024: AVC e insuficiência cardíaca</h2></div>
   <div class="graf-esq rv" style="--d:2">{{G:IDOSOS}}</div>
-  <div class="alerta leve rv" style="--d:4"><span class="al-num">{{N:diasICH}}</span><b>dias de internação, em média, de homens idosos com insuficiência cardíaca</b><span>Mulheres: {{N:diasICM}} dias.</span></div>
-  <div class="r-fonte rv" style="--d:5">residentes com 60 anos ou mais · internações de 2024 · SIH-SUS</div>
+  <div class="alerta leve rv" style="--d:4"><span class="al-num">{{N:medianaICH}} dias</span><b>mediana de permanência na insuficiência cardíaca, em homens e em mulheres</b><span>As médias ({{N:diasICH}} e {{N:diasICM}} dias) diferem por causa de poucas internações longas.</span></div>
+  <div class="r-fonte rv" style="--d:5">internações sensíveis à APS · residentes com 60 anos ou mais · 2024 · SIH-SUS</div>
 </section>
 
 <!-- ============================ PARTE 4 · RESULTADOS E RECOMENDAÇÕES ============================ -->
 
 <!-- 10 · PERGUNTA 4 -->
-<section class="slide s-resp" data-part="4" data-notes="Cada linha é uma doença e cada coluna, uma faixa etária. Quanto mais escura a célula, maior o número de internações. Nas crianças de até 4 anos, a bronquiolite responde por {{N:bronquiolite}} internações, {{N:bronquiolitePct}}% das internações sensíveis à APS nessa faixa, seguida da asma e da pneumonia. Nas faixas a partir de 40 anos, as categorias com mais internações são o AVC, a insuficiência cardíaca e a angina. Os dois grupos dependem de ações diferentes da APS: o acompanhamento da saúde da criança e o controle de doenças crônicas.">
+<section class="slide s-resp" data-part="4" data-notes="Cada linha é uma doença e cada coluna, uma faixa etária. Quanto mais escura a célula, maior o número de internações. Nas crianças de até 4 anos, a bronquiolite responde por {{N:bronquiolite}} internações, {{N:bronquiolitePct}}% das internações sensíveis à APS nessa faixa, seguida da asma ({{N:asmaCriancas}}) e da gastroenterite ({{N:gastroCriancas}}). Somando as faixas a partir de 40 anos, as categorias com mais internações são o AVC, a insuficiência cardíaca e a angina; acima de 80 anos, a infecção urinária ocupa o lugar da angina. Os dois grupos dependem de ações diferentes da APS: o acompanhamento da saúde da criança e o controle de doenças crônicas.">
   <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Crianças até 4 anos e adultos 40+ têm causas distintas</h2></div>
   <div class="graf-full rv" style="--d:2">{{G:IDADE}}</div>
   <div class="r-fonte rv" style="--d:4">10 doenças com mais internações sensíveis à APS · residentes · 2023 e 2024</div>
@@ -145,20 +154,21 @@
 </section>
 
 <!-- 12 · RECOMENDAÇÕES E LIMITAÇÕES -->
-<section class="slide s-recom" data-part="4" data-notes="Recomendações: reforçar o acompanhamento de pessoas com hipertensão e doença cardíaca a partir dos 40 anos, porque as doenças cerebrovasculares e a insuficiência cardíaca são os grupos com mais internações; tratar a saúde da criança de até 4 anos como prioridade própria, por causa da bronquiolite e da asma; e discutir com os hospitais a qualidade do registro do diagnóstico de AVC. Limitações: a cobertura é estimada pelo parâmetro de 3.450 pessoas por equipe, e não pela população cadastrada; a produção da APS fica no SISAB, que não tem microdados públicos por unidade; e o bairro de residência foi identificado em {{N:pctBairro0}}% das internações.">
+<section class="slide s-recom" data-part="4" data-notes="Recomendações: reforçar o acompanhamento de pessoas com hipertensão e doença cardíaca a partir dos 40 anos, porque as doenças cerebrovasculares e a insuficiência cardíaca são os grupos com mais internações; tratar a saúde da criança de até 4 anos como prioridade própria, por causa da bronquiolite e da asma; e discutir com os hospitais a qualidade do registro do diagnóstico de AVC. Limitações: a cobertura é estimada pelo parâmetro de 3.450 pessoas por equipe, e não pela população cadastrada; a produção da APS fica no SISAB, que não tem microdados públicos por unidade; o bairro de residência foi identificado em {{N:pctBairro0}}% das internações; e a proporção de {{N:icsapPctTotal}}% não foi comparada com a de outros municípios ou do estado. As recomendações partem de contagens de internações, e não de taxas por faixa etária.">
   <h2 class="h-m rv" style="--d:1">Recomendações e limitações</h2>
   <div class="recom">
     <div class="rc-col">
       <span class="kicker rv" style="--d:2">Recomendações</span>
-      <div class="rc rv" style="--d:3"><b>Reforçar o acompanhamento de hipertensão e doença cardíaca a partir dos 40 anos</b><span>Doenças cerebrovasculares e insuficiência cardíaca são os grupos com mais internações.</span></div>
+      <div class="rc rv" style="--d:3"><b>Reforçar o acompanhamento de hipertensão e doença cardíaca a partir dos 40 anos</b><span>Grupos com mais internações nessas idades (contagem, não taxa por faixa etária).</span></div>
       <div class="rc rv" style="--d:4"><b>Priorizar bronquiolite e asma em crianças de até 4 anos</b><span>Bronquiolite: {{N:bronquiolitePct}}% das internações sensíveis à APS nessa faixa.</span></div>
-      <div class="rc rv" style="--d:5"><b>Discutir com os hospitais o registro do tipo de AVC</b><span>Em {{N:pctAVCnaoEsp0}}% das internações por AVC, o tipo não foi registrado.</span></div>
+      <div class="rc rv" style="--d:5"><b>Discutir com os hospitais o registro do tipo de AVC</b><span>Em {{N:pctAVCnaoEsp0}}% das internações por doenças cerebrovasculares, o diagnóstico é "AVC não especificado".</span></div>
     </div>
     <div class="rc-col limites">
       <span class="kicker rv" style="--d:6">Limitações</span>
       <div class="rc rv" style="--d:7"><b>Cobertura estimada</b><span>Parâmetro de 3.450 pessoas por equipe, não a população cadastrada.</span></div>
       <div class="rc rv" style="--d:8"><b>Produção da APS</b><span>Registrada no SISAB, sem microdados públicos por unidade.</span></div>
       <div class="rc rv" style="--d:9"><b>Bairro de residência</b><span>Identificado em {{N:pctBairro0}}% das internações.</span></div>
+      <div class="rc rv" style="--d:9"><b>Sem comparação externa</b><span>Os {{N:icsapPctTotal}}% não foram comparados com o estado ou outros municípios.</span></div>
     </div>
   </div>
 </section>
@@ -198,6 +208,13 @@
 <section class="slide s-fig" data-part="5" data-notes="Pipeline C4, nível 2: containers. Python só extrai; SQL cria, povoa e valida.">
   <h2 class="h-s">Pipeline (C4) · nível 2, containers</h2>{{IMG:c4_2_containers}}</section>
 
+<section class="slide s-fig" data-part="5" data-notes="Gráfico da Consulta 2, segundo nível: categorias CID-10 dentro do grupo de doenças cerebrovasculares.">
+  <h2 class="h-s">Consulta 2 · nível 2: categorias CID-10 no grupo principal</h2>{{IMG:c2b_icsap_categorias}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Gráficos da Consulta 3, os quatro níveis do drill-down nos procedimentos ambulatoriais.">
+  <h2 class="h-s">Consulta 3 · produção ambulatorial, do grupo ao procedimento</h2>{{IMGS:c3_nivel1,c3_nivel2,c3_nivel3,c3_nivel4}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Gráfico da Consulta 5 com os eixos trocados: faixa etária nas linhas e doença nas colunas.">
+  <h2 class="h-s">Consulta 5 · pivot com os eixos trocados</h2>{{IMG:c5b_heatmap_faixa_doenca}}</section>
+
 {{SQL:c1_rollup_icsap_tempo|Consulta 1 · roll-up no tempo (mês → trimestre → ano)}}
 {{SQL:c2a_drilldown_diagnostico_grupo|Consulta 2 · drill-down no diagnóstico, nível 1 (grupo ICSAP)}}
 {{SQL:c2b_drilldown_diagnostico_categoria|Consulta 2 · drill-down no diagnóstico, nível 2 (categoria CID-10)}}
@@ -209,10 +226,10 @@
 {{SQL:c5a_pivot_doenca_faixa|Consulta 5 · pivot, doença × faixa etária}}
 {{SQL:c5b_pivot_faixa_doenca|Consulta 5 · pivot, eixos trocados (faixa etária × doença)}}
 {{SQL:c6_drill_across_equipes_icsap|Consulta 6 · drill-across (equipes × internações, por ano e mês)}}
-{{SQL:c7_bairros_icsap|Consulta 7 · bairros de residência (resultado parcial, 62% com bairro)}}
+{{SQL:c7_bairros_icsap|Consulta 7 · bairros de residência (resultado parcial)}}
 
-<section class="slide s-resp" data-part="5" data-notes="Resultado parcial da consulta por bairro: só 62% das internações de residentes têm bairro identificado, porque a ViaCEP limitou as consultas; não há população por bairro, então é contagem, não taxa.">
+<section class="slide s-resp" data-part="5" data-notes="Resultado parcial da consulta por bairro: só {{N:pctBairro0}}% das internações de residentes têm bairro identificado, porque a ViaCEP limitou as consultas; não há população por bairro, então é contagem, não taxa.">
   <div class="r-head"><span class="r-n">Apoio · Consulta 7</span><h2 class="h-m">Bairros (parcial)</h2></div>
   <div class="graf-esq">{{G:BAIRROS}}</div>
-  <div class="alerta leve"><span class="al-num">{{N:pctBairro0}}%</span><b>com bairro identificado</b><span>Contagem, e não taxa: não há população oficial por bairro.</span></div>
+  <div class="alerta leve"><span class="al-num">{{N:pctBairro0}}%</span><b>das internações de residentes com bairro identificado</b><span>Contagem, e não taxa: não há população oficial por bairro.</span></div>
 </section>

@@ -29,8 +29,8 @@
 .org-nota { left: 120px; right: 120px; top: 905px; font: 400 21px var(--fm); color: var(--mute); }
 
 /* === 06 O QUE MUDOU === */
-.mud { left: 120px; right: 120px; top: 260px; display: flex; flex-direction: column; gap: 18px; }
-.md { display: grid; grid-template-columns: 560px 80px 1fr; align-items: center; padding: 18px 28px;
+.mud { left: 120px; right: 120px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+.md { display: grid; grid-template-columns: 560px 80px 1fr; align-items: center; padding: 12px 28px;
   border-bottom: 1.5px solid var(--faint); }
 .md-a { font: 400 30px var(--fb); color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
 .md-s { font: 400 40px var(--fm); color: var(--acc); }
@@ -77,6 +77,10 @@
 .sqlw.largo { width: auto; right: 120px; }
 .sqlw.largo pre { columns: 2; column-gap: 40px; column-rule: 1.5px solid var(--faint); }
 .tabw.largo { left: 120px; }
+.s-fig .fig.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+.s-fig .fig.grade img { width: 100%; height: 100%; max-height: 370px; }
+.s-const2 .const-svg { left: 120px; top: 215px; width: 1680px; height: 756px; }
+.s-const2 .legenda2 { left: 120px; top: 960px; font: 400 19px var(--fm); color: var(--mute); }
 .tabw td { padding: 5px 8px; border-bottom: 1px solid var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tabw th { white-space: normal; overflow-wrap: anywhere; vertical-align: bottom; }
 .tabw td.n { text-align: right; }

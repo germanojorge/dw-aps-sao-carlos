@@ -168,7 +168,7 @@ def g_bairros(con):
     c = consulta(con, "c7_bairros_icsap.sql").head(10)
     fig, ax = plt.subplots(figsize=(12, 6.4))
     barras_h(ax, list(c.bairro), c.internacoes_icsap, destaque=0)
-    ax.set_xlabel("internações sensíveis à APS, 2023 e 2024 (bairro identificado em 62% dos casos)", fontsize=15)
+    ax.set_xlabel("internações sensíveis à APS de residentes, 2023 e 2024", fontsize=15)
     return svg(fig, "g-bairros")
 
 

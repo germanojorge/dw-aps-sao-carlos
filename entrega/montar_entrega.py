@@ -130,9 +130,10 @@ São Carlos, dezembro de 2026\par
 """
 
 partes = []
+n_pitch = n - HTML.read_text(encoding="utf-8").count('data-part="5"')   # apoio = parte 5
 # 1. slides, dois por página
 partes.append(r"\section*{1. Slides da apresentação}\addcontentsline{toc}{section}{1. Slides da apresentação}" "\n"
-              r"Slides 1 a 13: apresentação (pitch de 15 minutos). Slides 14 a " + str(n) +
+              rf"Slides 1 a {n_pitch}: apresentação (pitch de 15 minutos). Slides {n_pitch + 1} a " + str(n) +
               r": material de apoio, com os esquemas, o pipeline e o SQL de cada consulta com o resultado em tabela."
               "\n\n")
 imgs = sorted(SLIDES.glob("slide_*.jpg"))

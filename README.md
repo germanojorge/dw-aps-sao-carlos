@@ -9,7 +9,7 @@ internações por condições sensíveis à atenção primária (ICSAP) de resid
 
 | | |
 |---|---|
-| **Slides** | [`apresentacao/tp2/apresentacao_tp2.html`](apresentacao/tp2/apresentacao_tp2.html): pitch de 13 slides e material de apoio (esquemas, pipeline, SQL e resultado de cada consulta). Tecla N mostra as notas. |
+| **Slides** | [`apresentacao/tp2/apresentacao_tp2.html`](apresentacao/tp2/apresentacao_tp2.html): pitch de 14 slides e material de apoio (esquemas, pipeline, SQL e resultado de cada consulta). Tecla N mostra as notas. |
 | **Scripts SQL** | [`sql/`](sql/): `01_criar_tabelas`, `02_staging`, `03_povoar_dimensoes`, `04_povoar_fatos`, `05_validacao` e as consultas em [`sql/consultas/`](sql/consultas/) |
 | **Notebook** | [`notebook/dw_aps_sao_carlos_tp2.ipynb`](notebook/dw_aps_sao_carlos_tp2.ipynb): SQL, tabela e gráfico de cada consulta, com as saídas salvas |
 | **Esquemas** | [`esquemas/tp2/`](esquemas/tp2/) (estrelas, constelação, TP1 × TP2) e [`esquemas/c4/`](esquemas/c4/) (pipeline no modelo C4) |
@@ -34,7 +34,7 @@ python entrega/montar_entrega.py           # PDF único (capa, índice, slides, 
 Os passos 1 e 2 só são necessários para baixar os dados de novo: o staging publicável já está em
 `notebook/dados/staging_tp2/` (o SIA é o do TP1, em `notebook/dados/staging/`). Com ele, o passo 3 recria o DW em
 cerca de 5 segundos. A ViaCEP bloqueou as consultas depois de 1.300 dos 1.733 CEPs; o DW foi carregado com
-`etl/02_extrair_referencias.py --aceitar-cep-pendente` (62% das internações de residentes com bairro).
+`etl/02_extrair_referencias.py --aceitar-cep-pendente` (63,5% das internações de residentes com bairro identificado).
 
 **Privacidade.** Os microdados do SIH trazem CEP e data de nascimento. Eles ficam em `notebook/dados/privado/`, fora
 do git. A versão publicada troca o CEP pelo bairro (bairros com menos de 20 internações viram "Outros bairros") e o

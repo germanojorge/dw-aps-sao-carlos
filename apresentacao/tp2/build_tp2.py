@@ -75,12 +75,48 @@ def glitch():
 
 
 # ---------------------------------------------------------------- material de apoio
-FIGS = {p.stem: p for d in ("esquemas/tp2", "esquemas/c4") for p in (RAIZ / d).glob("*.png")}
+FIGS = {p.stem: p for d in ("esquemas/tp2", "esquemas/c4", "relatorio/tp2/figuras") for p in (RAIZ / d).glob("*.png")}
 
 
 def imagem(nome):
     b64 = base64.b64encode(FIGS[nome].read_bytes()).decode()
     return f'<div class="fig"><img alt="{nome}" src="data:image/png;base64,{b64}"></div>'
+
+
+def imagens(lista):
+    """Várias figuras em grade (2 colunas), para os níveis de um drill-down."""
+    cel = "".join(f'<img alt="{n}" src="data:image/png;base64,{base64.b64encode(FIGS[n].read_bytes()).decode()}">'
+                  for n in lista.split(","))
+    return f'<div class="fig grade">{cel}</div>'
+
+
+def constelacao():
+    """Constelação do TP2 a partir das FKs do DW: fatos no meio, dimensões em cima e embaixo; conformes em destaque."""
+    fks = con.execute("""SELECT DISTINCT table_name, referenced_table FROM duckdb_constraints()
+                           WHERE constraint_type = 'FOREIGN KEY'""").fetchall()
+    uso = {}
+    for f, d in fks:
+        uso.setdefault(d, set()).add(f)
+    F = {"fato_equipe_ativa_mensal": (330, 400), "fato_producao_ambulatorial": (880, 400), "fato_internacao": (1440, 400)}
+    D = {"dim_equipe": (180, 90), "dim_mes": (560, 90), "dim_estabelecimento": (960, 90), "dim_data": (1340, 90),
+         "dim_junk_internacao": (1620, 90), "dim_cbo": (200, 720), "dim_procedimento": (560, 720),
+         "dim_perfil_paciente": (960, 720), "dim_localidade": (1330, 720), "dim_diagnostico": (1650, 720)}
+    conformes = {d for d, fs in uso.items() if len(fs) > 1} | {"dim_data", "dim_mes"}
+    s, k = "", 0
+    for f, d in sorted(fks):
+        (fx, fy), (x, y) = F[f], D[d]
+        s += f'<line class="cs-line" x1="{fx}" y1="{fy}" x2="{x}" y2="{y}" style="--i:{k}"/>'
+        k += 1
+    for d, (x, y) in D.items():
+        w = 14 * len(d) + 40
+        s += (f'<g class="cs-dim{" shared" if d in conformes else ""}"><rect class="fundo" x="{x - w / 2:.0f}" y="{y - 30}" '
+              f'width="{w}" height="60" rx="30"/><rect x="{x - w / 2:.0f}" y="{y - 30}" width="{w}" height="60" rx="30"/>'
+              f'<text x="{x}" y="{y + 9}">{d}</text></g>')
+    for f, (fx, fy) in F.items():
+        w = 15 * len(f) + 56
+        s += (f'<g class="cs-fact"><rect x="{fx - w / 2:.0f}" y="{fy - 42}" width="{w}" height="84" rx="8"/>'
+              f'<text x="{fx}" y="{fy + 10}">{f}</text></g>')
+    return f'<svg class="constelacao" viewBox="0 0 1800 810">{s}</svg>'
 
 
 KW = r"\b(WITH|SELECT|FROM|JOIN|LEFT|FULL|CROSS|ON|USING|WHERE|AND|OR|NOT|IN|GROUP BY|ORDER BY|ROLLUP|PIVOT|USING|AS|" \
@@ -143,9 +179,11 @@ def expandir(texto):
             return icone(arg)
         if tipo == "IMG":
             return imagem(arg)
+        if tipo == "IMGS":
+            return imagens(arg)
         if tipo == "SQL":
             return sql_slide(arg)
-        return {"MAPA": mapa, "GLITCH": glitch}[tipo]()
+        return {"MAPA": mapa, "GLITCH": glitch, "CONST": constelacao}[tipo]()
     return re.sub(r"\{\{(\w+)(?::([^}]+))?\}\}", sub, texto)
 
 

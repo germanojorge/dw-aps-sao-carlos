@@ -1,8 +1,8 @@
 -- Consulta 7 (extra; slice por território)
--- Pergunta: em quais bairros de São Carlos moram as pessoas com mais internações sensíveis à atenção primária
--- (residentes, internações de 2023 e 2024) e que parte das internações de cada bairro era evitável?
--- Medida: contagem de ICSAP (não é taxa: o IBGE não publica população por bairro para São Carlos)
--- e % de ICSAP entre todas as internações do bairro, que não depende do tamanho do bairro.
+-- Pergunta: em quais bairros de residência de São Carlos ocorreram mais internações sensíveis à atenção primária
+-- (ICSAP) em 2023 e 2024, e qual a proporção de ICSAP no total de internações dos residentes de cada bairro?
+-- Medidas: número de ICSAP (não é taxa: o IBGE não publica população por bairro para São Carlos) e
+-- proporção de ICSAP no total de internações do bairro, comparada com a do município.
 SELECT l.bairro,
        SUM(f.qtd_internacoes) FILTER (WHERE g.icsap = 'Sim') AS internacoes_icsap,
        SUM(f.qtd_internacoes) AS internacoes_total,

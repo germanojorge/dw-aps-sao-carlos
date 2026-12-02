@@ -140,7 +140,7 @@ Achados: internações de residentes pela data de internação = 15.905 (2023) e
 por processamento no TP1. SIA com residência 999999 (ignorada, ~101 mil linhas) vai para o membro 0. Uma linha do SIA
 com idade 123 passa a "Ignorada" (dimensão vai de 0 a 120). 10 procedimentos não estão na SIGTAP 12/2024.
 
-Situação em 01/12/2026: carga final feita com 62,4% dos residentes com bairro. A ViaCEP bloqueou depois de 1.300 de
+Situação em 01/12/2026: carga final feita com 63,5% das internações de residentes com bairro (contando "Outros bairros"). A ViaCEP bloqueou depois de 1.300 de
 1.733 CEPs e não voltou; o Germano decidiu seguir com o parcial (`etl/02 --aceitar-cep-pendente`; sem a opção, o script
 recusa). CEPs com sufixo 900-999 (caixa postal/agência, ex.: 13560-970 = Correios do Centro) contam como "Bairro não
 informado". A consulta 7 (bairros) é parcial e fica no apêndice, fora do pitch.
@@ -148,7 +148,7 @@ Prontos: SQL (criar/povoar/validar + 7 consultas), notebook executado, figuras, 
 (`esquemas/tp2/gen_tp2.py`), relatório (`relatorio/tp2/montar.py`, 6 páginas de corpo; números gerados do DW).
 Para refazer tudo: `etl/03_carregar_dw.py` → `notebook/ferramentas/montar_notebook_tp2.py --executar` →
 `esquemas/tp2/gen_tp2.py` → `relatorio/tp2/montar.py`. O .duckdb do TP2 não é versionado (81 MB; recria em 5 s).
-Slides: `apresentacao/tp2/build_tp2.py` (pitch de 13 slides + 22 de apoio, estilo cobalto do TP1; números e gráficos do
+Slides: `apresentacao/tp2/build_tp2.py` (pitch de 14 slides + 25 de apoio, estilo cobalto do TP1; números e gráficos do
 DW). Entrega: `entrega/montar_entrega.py` gera o PDF único (capa, índice, slides, SQL) e o zip com PDF único, relatório
 e HTML. PDFs e zip ficam fora do git (capa com nº USP, que vem de `relatorio/tp2/integrantes.local.tex`, também fora).
 Ordem para refazer a entrega: build_tp2.py → relatorio/tp2/montar.py → entrega/montar_entrega.py.

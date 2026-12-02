@@ -77,4 +77,18 @@ def calcular(DB):
     N["taxaMesMax"] = um(f"SELECT max(n) * 10000.0 / {N['populacao']} FROM (SELECT count(*) n {ICS} GROUP BY d.ano, d.mes)")
     N["coberturaESF"] = 100.0 * N["eSF"] * 3450 / N["populacao"]
     N["bronquiolitePct"] = um(f"""SELECT 100.0 * count_if(g.categoria_cod = 'J21') / count(*) {ICS} AND p.faixa_etaria = '00-04'""")
+    # definições explícitas pedidas na revisão (pctBairro redefinido: inclui "Outros bairros", que também têm bairro)
+    N["pctBairro"] = um(f"SELECT 100.0 * count_if(l.bairro <> 'Bairro não informado') / count(*) {RES}")
+    N["siaIgnoradoFato"] = um("SELECT count(*) FROM fato_producao_ambulatorial WHERE sk_localidade_residencia = 0")
+    N["checagensInfo"] = um("SELECT count(*) FROM validacao WHERE ok IS NULL")
+    N["icsapPctSemPartos"] = um(f"SELECT 100.0 * count_if(g.icsap = 'Sim') / count_if(g.capitulo_num <> 15) {RES}")
+    N["pctAVCnaoEspTodos"] = um(f"SELECT 100.0 * count_if(g.categoria_cod = 'I64') / count(*) {RES} AND g.categoria_cod BETWEEN 'I60' AND 'I64'")
+    IC = f"{ICS} AND d.ano = 2024 AND p.ciclo_vida = 'Idoso' AND g.categoria_cod = 'I50'"
+    N["medianaICH"] = um(f"SELECT median(f.dias_permanencia) {IC} AND p.sexo = 'M'")
+    N["medianaICM"] = um(f"SELECT median(f.dias_permanencia) {IC} AND p.sexo = 'F'")
+    N["maxICH"] = um(f"SELECT max(f.dias_permanencia) {IC} AND p.sexo = 'M'")
+    N["asmaCriancas"] = um(f"SELECT count(*) {ICS} AND p.faixa_etaria = '00-04' AND g.categoria_cod = 'J45'")
+    N["gastroCriancas"] = um(f"SELECT count(*) {ICS} AND p.faixa_etaria = '00-04' AND g.categoria_cod = 'A09'")
+    N["atrasadasMarco"] = um(f"""SELECT count(*) FROM read_parquet('{DB.parent}/staging_tp2/sih_rd_202503.parquet')
+        WHERE IDENT <> '5' AND MUNIC_RES = '354890' AND DT_INTER LIKE '2024%'""")
     return N
