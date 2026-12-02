@@ -1,0 +1,70 @@
+"""Números citados no relatório e nos slides do TP2: cada um sai de uma consulta ao DW (nada digitado à mão)."""
+from pathlib import Path
+
+import duckdb
+
+RAIZ = Path(__file__).resolve().parents[2]
+
+
+def calcular(DB):
+    DB = Path(DB)
+    TP1 = RAIZ / "notebook" / "dados" / "dw_aps_sao_carlos.duckdb"
+    con = duckdb.connect(str(DB), read_only=True)
+    con.execute(f"ATTACH '{TP1}' AS tp1 (READ_ONLY)")
+    um = lambda sql: con.execute(sql).fetchall()[0][0]
+    RES = """FROM fato_internacao f JOIN dim_localidade l ON l.sk_localidade = f.sk_localidade_residencia
+             JOIN dim_diagnostico g USING (sk_diagnostico) JOIN dim_data d ON d.sk_data = f.sk_data_internacao
+             JOIN dim_perfil_paciente p USING (sk_perfil) WHERE l.cod_municipio = '354890'"""
+    N = {
+        "linhasInternacao": um("SELECT count(*) FROM fato_internacao"),
+        "linhasProducao": um("SELECT count(*) FROM fato_producao_ambulatorial"),
+        "linhasProducaoTP": um("SELECT count(*) FROM tp1.fato_producao_ambulatorial"),
+        "linhasEquipe": um("SELECT count(*) FROM fato_equipe_ativa_mensal"),
+        "residentesVinteTres": um(f"SELECT count(*) {RES} AND d.ano = 2023"),
+        "residentesVinteQuatro": um(f"SELECT count(*) {RES} AND d.ano = 2024"),
+        "residentesTPVinteTres": um("""SELECT count(*) FROM tp1.fato_internacao f JOIN tp1.dim_tempo t USING (sk_tempo)
+            JOIN tp1.dim_localidade l ON l.sk_localidade = f.sk_localidade_residencia WHERE l.cod_municipio='354890' AND t.ano=2023"""),
+        "residentesTPVinteQuatro": um("""SELECT count(*) FROM tp1.fato_internacao f JOIN tp1.dim_tempo t USING (sk_tempo)
+            JOIN tp1.dim_localidade l ON l.sk_localidade = f.sk_localidade_residencia WHERE l.cod_municipio='354890' AND t.ano=2024"""),
+        "atrasadas": um(f"""SELECT count(*) FROM read_parquet('{DB.parent}/staging_tp2/sih_rd_2025*.parquet')
+            WHERE IDENT <> '5' AND MUNIC_RES = '354890' AND DT_INTER LIKE '2024%'"""),
+        "icsapVinteTres": um(f"SELECT count(*) {RES} AND g.icsap = 'Sim' AND d.ano = 2023"),
+        "icsapVinteQuatro": um(f"SELECT count(*) {RES} AND g.icsap = 'Sim' AND d.ano = 2024"),
+        "icsapPctTotal": um(f"SELECT 100.0 * count_if(g.icsap = 'Sim') / count(*) {RES}"),
+        "icsapMesMax": um(f"SELECT max(n) FROM (SELECT count(*) n {RES} AND g.icsap = 'Sim' GROUP BY d.ano, d.mes)"),
+        "icsapMesMin": um(f"SELECT min(n) FROM (SELECT count(*) n {RES} AND g.icsap = 'Sim' GROUP BY d.ano, d.mes)"),
+        "pctCerebro": um(f"SELECT 100.0 * count_if(g.grupo_icsap LIKE '12%') / count(*) {RES} AND g.icsap = 'Sim'"),
+        "pctCardiaca": um(f"SELECT 100.0 * count_if(g.grupo_icsap LIKE '11%') / count(*) {RES} AND g.icsap = 'Sim'"),
+        "pctPulmonar": um(f"SELECT 100.0 * count_if(g.grupo_icsap LIKE '08%') / count(*) {RES} AND g.icsap = 'Sim'"),
+        "pctAVCnaoEsp": um(f"SELECT 100.0 * count_if(g.cid = 'I64') / count(*) {RES} AND g.grupo_icsap LIKE '12%'"),
+        "bronquiolite": um(f"SELECT count(*) {RES} AND g.categoria_cod = 'J21' AND p.faixa_etaria = '00-04'"),
+        "idososAVCH": um(f"SELECT count(*) {RES} AND g.icsap='Sim' AND d.ano=2024 AND p.ciclo_vida='Idoso' AND g.categoria_cod='I64' AND p.sexo='M'"),
+        "idososAVCM": um(f"SELECT count(*) {RES} AND g.icsap='Sim' AND d.ano=2024 AND p.ciclo_vida='Idoso' AND g.categoria_cod='I64' AND p.sexo='F'"),
+        "diasICH": um(f"SELECT avg(f.dias_permanencia) {RES} AND d.ano=2024 AND p.ciclo_vida='Idoso' AND g.categoria_cod='I50' AND p.sexo='M'"),
+        "diasICM": um(f"SELECT avg(f.dias_permanencia) {RES} AND d.ano=2024 AND p.ciclo_vida='Idoso' AND g.categoria_cod='I50' AND p.sexo='F'"),
+        "eSF": um("""SELECT max(n) FROM (SELECT count(*) n FROM fato_equipe_ativa_mensal JOIN dim_equipe USING (sk_equipe)
+            WHERE categoria_equipe = 'Saúde da Família' GROUP BY sk_mes)"""),
+        "eSFmin": um("""SELECT min(n) FROM (SELECT count(*) n FROM fato_equipe_ativa_mensal JOIN dim_equipe USING (sk_equipe)
+            WHERE categoria_equipe = 'Saúde da Família' GROUP BY sk_mes)"""),
+        "eAPini": um("""SELECT count(*) FROM fato_equipe_ativa_mensal JOIN dim_equipe USING (sk_equipe) JOIN dim_mes USING (sk_mes)
+            WHERE tipo_equipe_cod = '76' AND ano = 2023 AND mes = 1"""),
+        "eAPfim": um("""SELECT count(*) FROM fato_equipe_ativa_mensal JOIN dim_equipe USING (sk_equipe) JOIN dim_mes USING (sk_mes)
+            WHERE tipo_equipe_cod = '76' AND ano = 2024 AND mes = 12"""),
+        "populacao": um("SELECT populacao_municipio_2022 FROM dim_localidade WHERE cod_municipio='354890' AND bairro='Bairro não informado'"),
+        "procAprovados": um("""SELECT sum(qtd_aprovada) FROM fato_producao_ambulatorial JOIN dim_estabelecimento USING (sk_estabelecimento)
+            WHERE cod_municipio = '354890'"""),
+        "pctDiagnostico": um("""SELECT 100.0 * sum(qtd_aprovada) FILTER (WHERE grupo_cod = '02') / sum(qtd_aprovada)
+            FROM fato_producao_ambulatorial JOIN dim_estabelecimento USING (sk_estabelecimento)
+            JOIN dim_procedimento USING (sk_procedimento) WHERE cod_municipio = '354890'"""),
+        "pctBairro": um("""SELECT 100.0 * count_if(l.bairro NOT IN ('Bairro não informado','Outros bairros')) / count(*)
+            FROM fato_internacao f JOIN dim_localidade l ON l.sk_localidade = f.sk_localidade_residencia WHERE l.cod_municipio='354890'"""),
+        "nBairros": um("SELECT count(*) FROM dim_localidade WHERE cod_municipio='354890' AND bairro NOT IN ('Bairro não informado','Outros bairros')"),
+        "siaIgnorado": um("SELECT count(*) FROM read_parquet('" + str(DB.parent) + "/staging/sia_pa_*.parquet') WHERE PA_MUNPCN LIKE '999999%'"),
+        "checagens": um("SELECT count(*) FROM validacao WHERE ok"),
+        "checagensFalha": um("SELECT count(*) FROM validacao WHERE NOT ok"),
+    }
+    for t in ["dim_data", "dim_mes", "dim_equipe", "dim_estabelecimento", "dim_localidade", "dim_procedimento",
+              "dim_diagnostico", "dim_perfil_paciente", "dim_cbo", "dim_junk_internacao"]:
+        N["n" + "".join(p.capitalize() for p in t.split("_")[1:])] = um(f"SELECT count(*) - 1 FROM {t}")
+
+    return N

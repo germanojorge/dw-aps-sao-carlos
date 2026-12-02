@@ -1,0 +1,218 @@
+<!-- =====================================================================
+     PITCH DO TP2 (15 min, 4 partes de tempo igual) + MATERIAL DE APOIO
+     data-part  = parte (1 a 4; 5 = apoio) → rótulo do topo (PARTES em build_tp2.py)
+     data-notes = roteiro do apresentador (tecla N)
+     {{N:chave}} = número calculado no DW (relatorio/tp2/numeros_dw.py)
+     {{G:NOME}}  = gráfico (graficos_tp2.py) · {{IMG:arquivo}} = figura · {{SQL:c1}} = SQL + tabela da consulta
+     Público: gestores municipais. Nada de "roll-up/drill-down" no pitch (isso fica no relatório e no apoio).
+     ===================================================================== -->
+
+<!-- ============================ PARTE 1 · O PROBLEMA ============================ -->
+
+<!-- 01 · CAPA -->
+<section class="slide s-capa" data-part="1" data-notes="Apresentar o grupo e o tema em uma frase: usamos dados públicos do SUS para mostrar ao gestor de São Carlos quantas internações a atenção primária poderia ter evitado, por quê e em quem.">
+  {{GLITCH}}
+  <div class="capa-txt">
+    <div class="kicker rv" style="--d:1">SCC0245 · Trabalho Prático 2</div>
+    <h1 class="h-xl rv" style="--d:2">Internações que<br>a atenção básica<br><em>poderia evitar</em></h1>
+    <p class="lede rv" style="--d:3">São Carlos, 2023–2024: o que os dados do SUS dizem ao gestor municipal.</p>
+    <div class="byline rv" style="--d:5" id="capaNomes"></div>
+  </div>
+  <div class="capa-mapa rv" style="--d:3">{{MAPA}}</div>
+</section>
+
+<!-- 02 · O PROBLEMA -->
+<section class="slide s-fluxo" data-part="1" data-notes="A atenção básica, nas UBS e USF, é a porta de entrada do SUS. Quando funciona, hipertensão, diabetes, asma e infecção urinária são controladas no posto. Quando falha, viram internação. O Ministério da Saúde tem uma lista oficial dessas internações evitáveis, as ICSAP, na Portaria 221 de 2008. Em São Carlos, elas foram {{N:icsapPctTotal}}% de todas as internações de residentes em 2023 e 2024: cada uma é um custo hospitalar e um sinal de cuidado que não chegou a tempo.">
+  <h2 class="h-m rv" style="--d:1">Quando a atenção básica <em>falha</em>, vira internação</h2>
+  <div class="fluxo">
+    <div class="no rv" style="--d:2">{{ICON:house-plus}}<b>UBS / USF</b><span>acompanha o território</span></div>
+    <div class="seta ok rv" style="--d:3"><span>controla no posto</span></div>
+    <div class="no fim-ok rv" style="--d:3">{{ICON:user-round}}<b>Paciente estável</b><span>cuidado contínuo</span></div>
+  </div>
+  <div class="fluxo falha">
+    <div class="no fantasma"></div>
+    <div class="seta ruim rv" style="--d:5"><span>quando falha</span></div>
+    <div class="no destaque rv" style="--d:6">{{ICON:hospital}}<b>Internação evitável</b><span>{{N:icsapPctTotal}}% das internações de residentes</span></div>
+  </div>
+  <div class="tags rv" style="--d:7"><span>hipertensão</span><span>insuficiência cardíaca</span><span>diabetes</span><span>asma</span><span>infecção urinária</span><span class="ref">lista oficial: Portaria SAS/MS 221/2008</span></div>
+</section>
+
+<!-- 03 · AS PERGUNTAS -->
+<section class="slide s-perguntas" data-part="1" data-notes="Cinco perguntas que um gestor faria. Todas sobre os residentes de São Carlos, em 2023 e 2024, contando a internação pela data em que aconteceu. Causa é o diagnóstico principal registrado pelo hospital. Idoso é quem tem 60 anos ou mais, como no Estatuto da Pessoa Idosa.">
+  <h2 class="h-m rv" style="--d:1">Cinco perguntas para o gestor</h2>
+  <ol class="perg">
+    <li class="rv" style="--d:2"><b>Quantas</b> internações evitáveis tivemos, e estão aumentando?</li>
+    <li class="rv" style="--d:3"><b>Do quê</b> as pessoas são internadas?</li>
+    <li class="rv" style="--d:4"><b>Idosos:</b> quais causas pesam em homens e em mulheres?</li>
+    <li class="rv" style="--d:5"><b>Em que idade</b> cada doença aparece?</li>
+    <li class="rv" style="--d:6"><b>Mais equipes</b> de saúde da família, menos internações?</li>
+  </ol>
+  <p class="perg-nota rv" style="--d:7">residentes de São Carlos · internações de jan/2023 a dez/2024 · causa = diagnóstico principal · idoso = 60 anos ou mais</p>
+</section>
+
+<!-- ============================ PARTE 2 · OS DADOS ============================ -->
+
+<!-- 04 · FONTES -->
+<section class="slide s-fontes" data-part="2" data-notes="Só dados públicos e oficiais. Do DATASUS: o cadastro de equipes e estabelecimentos (CNES), as internações (SIH, uma linha por internação) e os atendimentos ambulatoriais (SIA). Para dar nome e lugar: IBGE para municípios e população, o cadastro aberto do Ministério da Saúde para as unidades, a ViaCEP para converter o CEP do paciente em bairro, e as tabelas oficiais de doenças (CID-10), profissões (CBO) e procedimentos (SIGTAP). O CEP e a data de nascimento ficam fora do repositório público.">
+  <h2 class="h-m rv" style="--d:1">Só dados públicos e oficiais</h2>
+  <div class="fontes">
+    <div class="fcol">
+      <div class="fonte big rv" style="--d:2">{{ICON:users}}<b>CNES</b><span>equipes e unidades</span></div>
+      <div class="fonte big rv" style="--d:3">{{ICON:bed-double}}<b>SIH-SUS</b><span>internações</span></div>
+      <div class="fonte big rv" style="--d:4">{{ICON:stethoscope}}<b>SIA-SUS</b><span>atendimentos ambulatoriais</span></div>
+    </div>
+    <div class="fpipe rv" style="--d:5"><span>DATASUS</span><span>filtro São Carlos</span><span>2023 – 2024</span></div>
+    <div class="fdw rv" style="--d:6">{{ICON:database}}<b>DW</b><span>DuckDB</span></div>
+    <div class="fcol aux">
+      <div class="fonte rv" style="--d:7">{{ICON:map-pin}}<b>IBGE · ViaCEP</b><span>população · bairro</span></div>
+      <div class="fonte rv" style="--d:8">{{ICON:building-2}}<b>Ministério da Saúde</b><span>cadastro das unidades</span></div>
+      <div class="fonte rv" style="--d:9">{{ICON:clipboard-list}}<b>CID-10 · CBO · SIGTAP</b><span>nomes oficiais</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · COMO ORGANIZAMOS OS DADOS -->
+<section class="slide s-org" data-part="2" data-notes="Como organizamos: três registros do SUS viraram três tabelas centrais. Uma de equipes ativas, mês a mês. Uma de internações, uma linha por internação. Uma de atendimentos ambulatoriais. Em volta delas, as mesmas réguas: quando, onde, quem e o quê. Como as réguas são as mesmas, dá para cruzar equipes e internações no mesmo mês, que é a quinta pergunta. Tudo isso roda num banco analítico, com scripts SQL que criam, carregam e conferem os dados; os números conferem com o trabalho anterior e com a lista oficial de internações evitáveis.">
+  <h2 class="h-m rv" style="--d:1">Três registros, as mesmas réguas</h2>
+  <div class="org">
+    <div class="org-fatos">
+      <div class="of rv" style="--d:2">{{ICON:users}}<b>Equipes ativas</b><span>uma linha por equipe por mês</span></div>
+      <div class="of rv" style="--d:3">{{ICON:bed-double}}<b>Internações</b><span>uma linha por internação</span></div>
+      <div class="of rv" style="--d:4">{{ICON:stethoscope}}<b>Atendimentos</b><span>procedimentos por mês</span></div>
+    </div>
+    <div class="org-dims">
+      <div class="od rv" style="--d:5">{{ICON:calendar}}<b>quando</b><span>dia, mês, ano</span></div>
+      <div class="od rv" style="--d:6">{{ICON:map-pin}}<b>onde</b><span>unidade, bairro, município</span></div>
+      <div class="od rv" style="--d:7">{{ICON:user-round}}<b>quem</b><span>sexo e idade</span></div>
+      <div class="od rv" style="--d:8">{{ICON:clipboard-list}}<b>o quê</b><span>doença, procedimento, profissão</span></div>
+    </div>
+  </div>
+  <p class="org-nota rv" style="--d:9">{{N:checagens}} verificações automáticas a cada carga · conferido com o TP1 e com a portaria oficial</p>
+</section>
+
+<!-- 06 · O QUE MUDOU DESDE O TP1 -->
+<section class="slide s-mudou" data-part="2" data-notes="O que corrigimos desde o primeiro trabalho, a partir das observações da professora. A internação agora conta pela data em que aconteceu, não pelo mês em que o hospital mandou a conta. Guardamos a idade exata, não só a faixa. As doenças, procedimentos e profissões ganharam os nomes oficiais. O paciente agora tem bairro de residência, e as equipes viraram uma dimensão própria. E todas as perguntas dizem exatamente quem, quando e o que está sendo medido. O detalhe técnico está no relatório.">
+  <h2 class="h-m rv" style="--d:1">O que mudou desde o <em>primeiro trabalho</em></h2>
+  <div class="mud">
+    <div class="md rv" style="--d:2"><span class="md-a">mês da conta do hospital</span><span class="md-s">→</span><b>data real da internação</b></div>
+    <div class="md rv" style="--d:3"><span class="md-a">faixa etária</span><span class="md-s">→</span><b>idade exata</b></div>
+    <div class="md rv" style="--d:4"><span class="md-a">códigos</span><span class="md-s">→</span><b>nomes oficiais de doenças e procedimentos</b></div>
+    <div class="md rv" style="--d:5"><span class="md-a">só o município</span><span class="md-s">→</span><b>bairro de residência</b></div>
+    <div class="md rv" style="--d:6"><span class="md-a">tipo de equipe</span><span class="md-s">→</span><b>cada equipe identificada</b></div>
+    <div class="md rv" style="--d:7"><span class="md-a">perguntas ambíguas</span><span class="md-s">→</span><b>quem, quando, o quê e como medir</b></div>
+  </div>
+</section>
+
+<!-- ============================ PARTE 3 · RESPOSTAS ============================ -->
+
+<!-- 07 · QUANTAS -->
+<section class="slide s-resp" data-part="3" data-notes="Primeira pergunta: quantas, e estão aumentando? Foram {{N:icsapVinteTres}} internações evitáveis de residentes em 2023 e {{N:icsapVinteQuatro}} em 2024, entre {{N:icsapMesMin}} e {{N:icsapMesMax}} por mês. A linha tracejada é a média de cada trimestre: não há tendência clara de alta nem de queda. Em média, são cerca de sete internações evitáveis por dia na cidade.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="h-m">Cerca de <em>{{N:icsapPorDia}} internações evitáveis</em> por dia</h2></div>
+  <div class="graf-full rv" style="--d:2">{{G:TEMPO}}</div>
+  <div class="r-fonte rv" style="--d:4">residentes de São Carlos · data da internação · SIH-SUS</div>
+</section>
+
+<!-- 08 · DO QUÊ -->
+<section class="slide s-resp" data-part="3" data-notes="Segunda pergunta: do quê? Três grupos somam mais de 40%: doenças cerebrovasculares, ou seja AVC ({{N:pctCerebro}}%), insuficiência cardíaca ({{N:pctCardiaca}}%) e doenças pulmonares ({{N:pctPulmonar}}%). São condições crônicas que a atenção básica acompanha: pressão alta, coração, DPOC. Um alerta à direita: {{N:pctAVCnaoEsp}}% das internações por AVC foram registradas como 'AVC não especificado', sem dizer se foi hemorrágico ou isquêmico. Isso é um problema de registro, e afeta o planejamento.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">AVC, coração e pulmão <em>lideram</em></h2></div>
+  <div class="graf-esq rv" style="--d:2">{{G:CAUSAS}}</div>
+  <div class="alerta rv" style="--d:4"><span class="al-num">{{N:pctAVCnaoEsp0}}%</span><b>dos AVC sem tipo registrado</b><span>“AVC não especificado como hemorrágico ou isquêmico”: falta informação para planejar a linha de cuidado</span></div>
+  <div class="r-fonte rv" style="--d:5">residentes · 2023–2024 · grupos da Portaria 221/2008 · diagnóstico principal (CID-10)</div>
+</section>
+
+<!-- 09 · IDOSOS -->
+<section class="slide s-resp" data-part="3" data-notes="Terceira pergunta: os idosos, 60 anos ou mais, em 2024. AVC e insuficiência cardíaca lideram nos dois sexos: {{N:idososAVCH}} homens e {{N:idososAVCM}} mulheres internados por AVC. Os homens com insuficiência cardíaca ficam mais tempo no hospital: {{N:diasICH}} dias em média, contra {{N:diasICM}} das mulheres. Hemorragia digestiva aparece quase o dobro em homens. São alvos claros para o acompanhamento de hipertensos e cardiopatas idosos.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="h-m">Idosos: AVC e coração, <em>nos dois sexos</em></h2></div>
+  <div class="graf-esq rv" style="--d:2">{{G:IDOSOS}}</div>
+  <div class="alerta leve rv" style="--d:4"><span class="al-num">{{N:diasICH}}</span><b>dias internados, em média: homens com insuficiência cardíaca</b><span>mulheres: {{N:diasICM}} dias</span></div>
+  <div class="r-fonte rv" style="--d:5">residentes com 60 anos ou mais · internações de 2024 · SIH-SUS</div>
+</section>
+
+<!-- ============================ PARTE 4 · RESPOSTAS E PRÓXIMOS PASSOS ============================ -->
+
+<!-- 10 · IDADE -->
+<section class="slide s-resp" data-part="4" data-notes="Quarta pergunta: em que idade cada doença aparece? Cada linha é uma doença, cada coluna uma faixa de idade; quanto mais escuro, mais internações. Duas populações bem diferentes. Nas crianças de zero a quatro anos: bronquiolite, com {{N:bronquiolite}} internações, asma e pneumonia. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Isso pede ações diferentes da atenção básica: saúde da criança de um lado, controle de doenças crônicas do outro.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Crianças pequenas e adultos 40+: <em>doenças diferentes</em></h2></div>
+  <div class="graf-full rv" style="--d:2">{{G:IDADE}}</div>
+  <div class="r-fonte rv" style="--d:4">10 doenças com mais internações evitáveis · residentes · 2023–2024</div>
+</section>
+
+<!-- 11 · EQUIPES × INTERNAÇÕES -->
+<section class="slide s-resp" data-part="4" data-notes="Quinta pergunta, a central: mais equipes, menos internações? Em cima, a cobertura estimada: o número de equipes de Saúde da Família ficou em {{N:eSF}} o período todo, cerca de 31% da população. Somando as equipes de Atenção Primária das UBS tradicionais, que caíram de {{N:eAPini}} para {{N:eAPfim}}, chega a um teto de 46 a 49%. Embaixo, as internações evitáveis por 10 mil habitantes, mês a mês. Resposta honesta: com a oferta parada, não dá para dizer se mais equipes reduziriam as internações. Precisamos de uma série mais longa e dos dados de produção da atenção básica, que hoje estão no SISAB.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 5</span><h2 class="h-m">Oferta parada: <em>ainda não dá para responder</em></h2></div>
+  <div class="graf-full rv" style="--d:2">{{G:EQUIPES}}</div>
+  <div class="r-fonte rv" style="--d:4">cobertura = equipes × 3.450 pessoas ÷ {{N:populacao}} habitantes (estimativa) · CNES e SIH-SUS</div>
+</section>
+
+<!-- 12 · RECOMENDAÇÕES E LIMITES -->
+<section class="slide s-recom" data-part="4" data-notes="O que levar para a gestão. Três recomendações: priorizar o acompanhamento de hipertensos e cardiopatas a partir dos 40 anos, porque AVC e insuficiência cardíaca lideram; tratar a saúde da criança pequena como frente própria, por causa de bronquiolite e asma; e pactuar com os hospitais a qualidade do registro, porque quase todo AVC chega sem tipo. E três limites: a cobertura é estimada, não a população cadastrada; a produção da atenção básica está no SISAB, que não usamos; e só 62% das internações têm bairro identificado, então o mapa por bairro ainda é parcial.">
+  <h2 class="h-m rv" style="--d:1">O que levar para a gestão</h2>
+  <div class="recom">
+    <div class="rc-col">
+      <span class="kicker rv" style="--d:2">Recomendações</span>
+      <div class="rc rv" style="--d:3"><b>Hipertensos e cardiopatas 40+</b><span>AVC e insuficiência cardíaca lideram as internações evitáveis</span></div>
+      <div class="rc rv" style="--d:4"><b>Criança de 0 a 4 anos</b><span>bronquiolite e asma: frente própria na atenção básica</span></div>
+      <div class="rc rv" style="--d:5"><b>Qualidade do registro</b><span>{{N:pctAVCnaoEsp0}}% dos AVC sem tipo: pactuar com os hospitais</span></div>
+    </div>
+    <div class="rc-col limites">
+      <span class="kicker rv" style="--d:6">Limites</span>
+      <div class="rc rv" style="--d:7"><b>Cobertura estimada</b><span>3.450 pessoas por equipe, não a população cadastrada</span></div>
+      <div class="rc rv" style="--d:8"><b>Produção da atenção básica</b><span>está no SISAB, sem microdados públicos por unidade</span></div>
+      <div class="rc rv" style="--d:9"><b>Bairro parcial</b><span>{{N:pctBairro0}}% das internações com bairro identificado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · ENCERRAMENTO -->
+<section class="slide s-fim" data-part="4" data-notes="Agradecer e abrir para perguntas. Lembrar que o material de apoio, logo depois deste slide, tem os esquemas, o pipeline e o SQL com o resultado de cada consulta.">
+  {{GLITCH}}
+  <div class="fim-txt">
+    <h2 class="h-xl rv" style="--d:1">Obrigado<em>.</em></h2>
+    <p class="lede rv" style="--d:2">Perguntas?</p>
+    <p class="byline rv" style="--d:3">github.com/germanojorge/dw-aps-sao-carlos · branch tp2</p>
+  </div>
+  <div class="capa-mapa rv" style="--d:2">{{MAPA}}</div>
+</section>
+
+<!-- ============================ MATERIAL DE APOIO (perguntas e PDF da entrega) ============================ -->
+
+<section class="slide s-divisor" data-part="5" data-notes="Material de apoio para as perguntas: esquemas, pipeline e o SQL de cada consulta com o resultado em tabela.">
+  {{GLITCH}}
+  <span class="div-n rv" style="--d:1">A</span>
+  <h2 class="h-l rv" style="--d:2">Material de apoio</h2>
+  <div class="ops rv" style="--d:3"><span>esquemas</span><span>constelação</span><span>pipeline C4</span><span>SQL e resultados</span></div>
+</section>
+
+<section class="slide s-fig" data-part="5" data-notes="Estrela 1: equipes ativas. Grão: uma equipe ativa em um estabelecimento em um mês; fato sem fato, contagem semiaditiva no tempo.">
+  <h2 class="h-s">Esquema estrela 1 · equipes ativas (CNES)</h2>{{IMG:estrela_1_equipe}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Estrela 2: internações. Grão: uma internação (AIH). Data em dois papéis: internação e saída.">
+  <h2 class="h-s">Esquema estrela 2 · internações (SIH-SUS)</h2>{{IMG:estrela_2_internacao}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Estrela 3: produção ambulatorial. Grão: estabelecimento × procedimento × mês × perfil × residência × CBO.">
+  <h2 class="h-s">Esquema estrela 3 · produção ambulatorial (SIA-SUS)</h2>{{IMG:estrela_3_producao}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Constelação: dimensões conformes com borda grossa. dim_mes é derivada de dim_data; o drill-across usa ano e mês.">
+  <h2 class="h-s">Constelação de fatos</h2>{{IMG:constelacao}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Comparação com o TP1: verde = nova, azul = ampliada, tracejado = removida.">
+  <h2 class="h-s">Constelação · TP1 × TP2</h2>{{IMG:constelacao_antes_depois}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Pipeline C4, nível 1: contexto.">
+  <h2 class="h-s">Pipeline (C4) · nível 1, contexto</h2>{{IMG:c4_1_contexto}}</section>
+<section class="slide s-fig" data-part="5" data-notes="Pipeline C4, nível 2: containers. Python só extrai; SQL cria, povoa e valida.">
+  <h2 class="h-s">Pipeline (C4) · nível 2, containers</h2>{{IMG:c4_2_containers}}</section>
+
+{{SQL:c1_rollup_icsap_tempo|Consulta 1 · roll-up no tempo (mês → trimestre → ano)}}
+{{SQL:c2a_drilldown_diagnostico_grupo|Consulta 2 · drill-down no diagnóstico, nível 1 (grupo ICSAP)}}
+{{SQL:c2b_drilldown_diagnostico_categoria|Consulta 2 · drill-down no diagnóstico, nível 2 (categoria CID-10)}}
+{{SQL:c3a_drilldown_procedimento_grupo|Consulta 3 · drill-down nos procedimentos, nível 1 (grupo)}}
+{{SQL:c3b_drilldown_procedimento_subgrupo|Consulta 3 · drill-down nos procedimentos, nível 2 (subgrupo)}}
+{{SQL:c3c_drilldown_procedimento_forma|Consulta 3 · drill-down nos procedimentos, nível 3 (forma de organização)}}
+{{SQL:c3d_drilldown_procedimento|Consulta 3 · drill-down nos procedimentos, nível 4 (procedimento)}}
+{{SQL:c4_slice_dice_idosos_2024|Consulta 4 · slice and dice (2024, idosos, ICSAP, por sexo)}}
+{{SQL:c5a_pivot_doenca_faixa|Consulta 5 · pivot, doença × faixa etária}}
+{{SQL:c5b_pivot_faixa_doenca|Consulta 5 · pivot, eixos trocados (faixa etária × doença)}}
+{{SQL:c6_drill_across_equipes_icsap|Consulta 6 · drill-across (equipes × internações, por ano e mês)}}
+{{SQL:c7_bairros_icsap|Consulta 7 · bairros de residência (resultado parcial: 62% com bairro)}}
+
+<section class="slide s-resp" data-part="5" data-notes="Resultado parcial da consulta por bairro: só 62% das internações de residentes têm bairro identificado, porque a ViaCEP limitou as consultas; não há população por bairro, então é contagem, não taxa.">
+  <div class="r-head"><span class="r-n">Apoio · Consulta 7</span><h2 class="h-m">Bairros (parcial)</h2></div>
+  <div class="graf-esq">{{G:BAIRROS}}</div>
+  <div class="alerta leve"><span class="al-num">{{N:pctBairro0}}%</span><b>com bairro identificado</b><span>contagem, não taxa: não há população oficial por bairro</span></div>
+</section>

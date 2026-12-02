@@ -1,0 +1,83 @@
+/* ===========================================================
+   COMPONENTES NOVOS DO TP2 (somam-se a base.css e tema_cobalto.css do TP1)
+   Medidas no palco fixo de 1920×1080.
+   =========================================================== */
+
+/* === 03 PERGUNTAS === */
+.perg { left: 120px; top: 260px; width: 1600px; display: flex; flex-direction: column; gap: 30px;
+  list-style: none; counter-reset: p; }
+.perg li { counter-increment: p; position: relative; padding-left: 110px;
+  font: var(--fdw2) 50px/1.15 var(--fd); letter-spacing: var(--fdls2); }
+.perg li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 14px;
+  font: 400 30px var(--fm); color: var(--mute); }
+.perg li b { font-weight: inherit; color: var(--acc); font-style: italic; }
+.perg-nota { left: 120px; right: 120px; top: 900px; font: 400 21px var(--fm); color: var(--mute); }
+
+/* === 05 COMO ORGANIZAMOS === */
+.org { left: 120px; right: 120px; top: 270px; display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
+.org-fatos, .org-dims { display: flex; flex-direction: column; gap: 26px; }
+.of, .od { display: grid; grid-template-columns: 64px 1fr; column-gap: 24px; align-items: center;
+  padding: 24px 30px; border: 1.5px solid var(--faint); background: var(--panel); }
+.of { border: 2px solid var(--acc); background: var(--hit-bg); color: var(--hit-fg); }
+.of .ic, .od .ic { grid-row: span 2; }
+.of b, .od b { font: var(--fdw2) 40px/1.05 var(--fd); letter-spacing: var(--fdls2); }
+.of span { font-size: 24px; opacity: .8; }
+.od span { font-size: 24px; color: var(--mute); }
+.org-dims { position: relative; }
+.org-dims::before { content: ""; position: absolute; left: -90px; top: 40px; bottom: 40px; width: 4px;
+  background: repeating-linear-gradient(180deg, var(--acc) 0 14px, transparent 14px 24px); }
+.org-nota { left: 120px; right: 120px; top: 905px; font: 400 21px var(--fm); color: var(--mute); }
+
+/* === 06 O QUE MUDOU === */
+.mud { left: 120px; right: 120px; top: 260px; display: flex; flex-direction: column; gap: 18px; }
+.md { display: grid; grid-template-columns: 560px 80px 1fr; align-items: center; padding: 18px 28px;
+  border-bottom: 1.5px solid var(--faint); }
+.md-a { font: 400 30px var(--fb); color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
+.md-s { font: 400 40px var(--fm); color: var(--acc); }
+.md b { font: var(--fdw2) 42px/1.1 var(--fd); letter-spacing: var(--fdls2); }
+
+/* === RESPOSTAS (gráfico + destaque) === */
+.r-head { left: 120px; top: 116px; width: 1680px; display: flex; flex-direction: column; gap: 10px; }
+.r-n { font: 600 22px var(--lbl-f); letter-spacing: var(--lbl-ls); text-transform: uppercase; color: var(--mute); }
+.r-head .h-m { font-size: 66px; }
+.graf { display: block; width: 100%; height: 100%; overflow: visible; }
+.graf-full { left: 120px; right: 120px; top: 300px; height: 620px; }
+.graf-esq { left: 120px; top: 300px; width: 1140px; height: 620px; }
+.r-fonte { left: 120px; right: 120px; top: 945px; font: 400 19px var(--fm); color: var(--mute); }
+.alerta { left: 1330px; top: 330px; width: 470px; padding: 40px 38px; background: var(--hit-bg); color: var(--hit-fg);
+  display: flex; flex-direction: column; gap: 14px; }
+.alerta .al-num { font: var(--fdw) 132px/0.9 var(--fd); letter-spacing: var(--fdls); white-space: nowrap; }
+.alerta b { font: var(--fdw2) 36px/1.1 var(--fd); }
+.alerta span:last-child { font-size: 24px; line-height: 1.35; opacity: .85; }
+.alerta.leve { background: var(--panel); color: var(--ink); border: 2px solid var(--acc); }
+.alerta.leve .al-num { color: var(--acc); }
+
+/* === 12 RECOMENDAÇÕES === */
+.recom { left: 120px; right: 120px; top: 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.rc-col { display: flex; flex-direction: column; gap: 22px; }
+.rc { padding: 22px 30px; border-left: 6px solid var(--acc); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.rc b { font: var(--fdw2) 40px/1.1 var(--fd); letter-spacing: var(--fdls2); }
+.rc span { font-size: 25px; color: var(--mute); line-height: 1.3; }
+.rc-col.limites .rc { border-left-style: dashed; border-left-color: var(--mute); }
+
+/* === APOIO: figuras e SQL + tabela (modo leitura, mais denso) === */
+.h-s { left: 120px; top: 112px; width: 1680px; font: var(--fdw2) 46px/1.1 var(--fd); letter-spacing: var(--fdls2); }
+.s-fig .fig { left: 120px; right: 120px; top: 190px; bottom: 120px; display: flex; align-items: center; justify-content: center; }
+.s-fig .fig img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; padding: 12px;
+  border: 1.5px solid var(--faint); }
+.sqlw { left: 120px; top: 190px; width: 900px; bottom: 112px; overflow: hidden; }
+.sqlw pre { font: 400 var(--sqlfs, 15px)/1.38 var(--fm); white-space: pre-wrap; color: var(--ink);
+  background: var(--panel); border: 1.5px solid var(--faint); padding: 18px 22px; height: 100%; }
+.sqlw .kw { color: var(--acc); font-weight: 500; }
+.sqlw .cm { color: var(--mute); font-style: italic; }
+.tabw { left: 1050px; right: 120px; top: 190px; bottom: 112px; overflow: hidden; }
+.tabw table { border-collapse: collapse; width: 100%; font: 400 var(--tabfs, 16px)/1.3 var(--fm); }
+.tabw th { text-align: left; background: var(--hit-bg); color: var(--hit-fg); padding: 6px 8px; font-weight: 500; }
+.tabw table { table-layout: fixed; }
+.sqlw.largo { width: auto; right: 120px; }
+.sqlw.largo pre { columns: 2; column-gap: 40px; column-rule: 1.5px solid var(--faint); }
+.tabw.largo { left: 120px; }
+.tabw td { padding: 5px 8px; border-bottom: 1px solid var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabw th { white-space: normal; overflow-wrap: anywhere; vertical-align: bottom; }
+.tabw td.n { text-align: right; }
+.tabw .mais { font: 400 15px var(--fm); color: var(--mute); padding-top: 8px; }
