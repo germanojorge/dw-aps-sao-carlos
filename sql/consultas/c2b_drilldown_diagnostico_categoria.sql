@@ -1,5 +1,6 @@
 -- Consulta 2, nível 2: categorias da CID-10 dentro do grupo ICSAP com mais internações
--- (o grupo principal é escolhido pela subconsulta, não fixado à mão)
+-- (o grupo principal é escolhido pela subconsulta, não fixado à mão). O nível seguinte (subcategoria) não é
+-- mostrado: a categoria principal, I64, não tem subcategorias na CID-10.
 WITH principal AS (
     SELECT g.grupo_icsap FROM fato_internacao f
     JOIN dim_diagnostico g ON g.sk_diagnostico = f.sk_diagnostico
