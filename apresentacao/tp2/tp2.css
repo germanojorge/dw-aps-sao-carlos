@@ -7,7 +7,7 @@
 .perg { left: 120px; top: 260px; width: 1600px; display: flex; flex-direction: column; gap: 30px;
   list-style: none; counter-reset: p; }
 .perg li { counter-increment: p; position: relative; padding-left: 110px;
-  font: var(--fdw2) 50px/1.15 var(--fd); letter-spacing: var(--fdls2); }
+  font: var(--fdw2) 42px/1.18 var(--fd); letter-spacing: var(--fdls2); }
 .perg li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 14px;
   font: 400 30px var(--fm); color: var(--mute); }
 .perg li b { font-weight: inherit; color: var(--acc); font-style: italic; }
@@ -81,3 +81,8 @@
 .tabw th { white-space: normal; overflow-wrap: anywhere; vertical-align: bottom; }
 .tabw td.n { text-align: right; }
 .tabw .mais { font: 400 15px var(--fm); color: var(--mute); padding-top: 8px; }
+
+/* capa do TP2: título mais longo que o do TP1 */
+.s-capa .capa-txt .h-xl { font-size: 104px; }
+.s-capa .capa-txt .lede { font-size: 30px; }
+.perg { gap: 26px; top: 250px; }

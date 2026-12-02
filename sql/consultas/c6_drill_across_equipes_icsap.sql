@@ -1,5 +1,5 @@
 -- Consulta 6 (drill-across: fato_equipe_ativa_mensal × fato_internacao, pelo mês conforme)
--- Pergunta: mês a mês em 2023–2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam
+-- Pergunta: mês a mês em 2023 e 2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam
 -- ativas em São Carlos, qual a cobertura estimada (equipes × 3.450 pessoas ÷ população do Censo 2022) e qual a taxa
 -- de ICSAP de residentes por 10 mil habitantes?
 -- Cada fato é agregado separadamente por (ano, mês) e só depois os resultados são juntados.

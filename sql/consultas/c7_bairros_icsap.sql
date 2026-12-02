@@ -1,6 +1,6 @@
 -- Consulta 7 (extra; slice por território)
 -- Pergunta: em quais bairros de São Carlos moram as pessoas com mais internações sensíveis à atenção primária
--- (residentes, internações de 2023–2024) e que parte das internações de cada bairro era evitável?
+-- (residentes, internações de 2023 e 2024) e que parte das internações de cada bairro era evitável?
 -- Medida: contagem de ICSAP (não é taxa: o IBGE não publica população por bairro para São Carlos)
 -- e % de ICSAP entre todas as internações do bairro, que não depende do tamanho do bairro.
 SELECT l.bairro,

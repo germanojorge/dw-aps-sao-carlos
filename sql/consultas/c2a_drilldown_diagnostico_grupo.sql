@@ -1,5 +1,5 @@
 -- Consulta 2 (drill-down no diagnóstico), nível 1: grupo ICSAP
--- Pergunta: entre as ICSAP de residentes de São Carlos internados em 2023–2024, quais grupos de condições mais pesam?
+-- Pergunta: entre as ICSAP de residentes de São Carlos internados em 2023 e 2024, quais grupos de condições mais pesam?
 SELECT g.grupo_icsap, SUM(f.qtd_internacoes) AS internacoes,
        ROUND(100.0 * SUM(f.qtd_internacoes) / SUM(SUM(f.qtd_internacoes)) OVER (), 1) AS pct
 FROM fato_internacao f

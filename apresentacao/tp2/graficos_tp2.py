@@ -91,7 +91,7 @@ def g_causas(con):
     c = consulta(con, "c2a_drilldown_diagnostico_grupo.sql").head(8)
     fig, ax = plt.subplots(figsize=(11, 6.6))
     barras_h(ax, [g[3:] for g in c.grupo_icsap], c.internacoes, destaque=3)
-    ax.set_xlabel("internações evitáveis, 2023–2024", fontsize=16)
+    ax.set_xlabel("internações sensíveis à APS, 2023 e 2024", fontsize=16)
     return svg(fig, "g-causas")
 
 
@@ -114,7 +114,7 @@ def g_idosos(con):
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     ax.legend(loc="lower right", fontsize=17)
-    ax.set_xlabel("internações evitáveis de pessoas com 60 anos ou mais, 2024", fontsize=16)
+    ax.set_xlabel("internações sensíveis à APS de pessoas com 60 anos ou mais, 2024", fontsize=16)
     ax.margins(x=0.1)
     return svg(fig, "g-idosos")
 
@@ -129,7 +129,7 @@ def g_idade(con):
     c = c.loc[c.sum(axis=1).sort_values(ascending=False).index]
     fig, ax = plt.subplots(figsize=(15.5, 6.8))
     ax.imshow(c.values, cmap=SEQ, aspect="auto")
-    ax.set_xticks(range(c.shape[1]), [f.replace("-", "–") for f in c.columns])
+    ax.set_xticks(range(c.shape[1]), [f.replace("80+", "80 ou +") for f in c.columns])
     ax.set_yticks(range(c.shape[0]), c.index)
     ax.tick_params(length=0)
     ax.grid(False)
@@ -156,10 +156,10 @@ def g_equipes(con):
     a1.set_ylim(0, 60)
     a1.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
     a1.legend(loc="lower left", ncols=1, fontsize=17, borderaxespad=0.2)
-    a1.set_title("cobertura estimada da atenção primária", loc="left", fontsize=18, color=INK)
+    a1.set_title("cobertura estimada da APS", loc="left", fontsize=18, color=INK)
     a2.plot(x, c.icsap_por_10mil, color=INK, marker="o", markersize=7)
     a2.set_ylim(0, c.icsap_por_10mil.max() * 1.3)
-    a2.set_title("internações evitáveis por 10 mil habitantes, no mês", loc="left", fontsize=18, color=INK)
+    a2.set_title("internações sensíveis à APS por 10 mil habitantes, por mês", loc="left", fontsize=18, color=INK)
     a2.set_xticks(list(x), rot)
     return svg(fig, "g-equipes")
 
@@ -168,7 +168,7 @@ def g_bairros(con):
     c = consulta(con, "c7_bairros_icsap.sql").head(10)
     fig, ax = plt.subplots(figsize=(12, 6.4))
     barras_h(ax, list(c.bairro), c.internacoes_icsap, destaque=0)
-    ax.set_xlabel("internações evitáveis, 2023–2024 (62% dos residentes com bairro identificado)", fontsize=15)
+    ax.set_xlabel("internações sensíveis à APS, 2023 e 2024 (bairro identificado em 62% dos casos)", fontsize=15)
     return svg(fig, "g-bairros")
 
 

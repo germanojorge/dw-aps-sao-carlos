@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internações evitáveis em São Carlos – SCC0245 TP2</title>
+<title>Internações sensíveis à atenção primária em São Carlos (SCC0245, TP2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -607,7 +607,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 .perg { left: 120px; top: 260px; width: 1600px; display: flex; flex-direction: column; gap: 30px;
   list-style: none; counter-reset: p; }
 .perg li { counter-increment: p; position: relative; padding-left: 110px;
-  font: var(--fdw2) 50px/1.15 var(--fd); letter-spacing: var(--fdls2); }
+  font: var(--fdw2) 42px/1.18 var(--fd); letter-spacing: var(--fdls2); }
 .perg li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 14px;
   font: 400 30px var(--fm); color: var(--mute); }
 .perg li b { font-weight: inherit; color: var(--acc); font-style: italic; }
@@ -682,6 +682,11 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 .tabw td.n { text-align: right; }
 .tabw .mais { font: 400 15px var(--fm); color: var(--mute); padding-top: 8px; }
 
+/* capa do TP2: título mais longo que o do TP1 */
+.s-capa .capa-txt .h-xl { font-size: 104px; }
+.s-capa .capa-txt .lede { font-size: 30px; }
+.perg { gap: 26px; top: 250px; }
+
 </style>
 </head>
 <body data-tema="cobalto">
@@ -689,19 +694,19 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 <main class="deck-stage" id="deckStage">
 
 
-<section class="slide s-capa" data-part="1" data-notes="Apresentar o grupo e o tema em uma frase: usamos dados públicos do SUS para mostrar ao gestor de São Carlos quantas internações a atenção primária poderia ter evitado, por quê e em quem.">
+<section class="slide s-capa" data-part="1" data-notes="Apresentar o grupo e o tema. A atenção primária à saúde (APS) é o atendimento feito nas unidades básicas e pelas equipes de Saúde da Família. O trabalho analisa as internações de residentes de São Carlos que a APS poderia ter evitado, em 2023 e 2024, usando apenas dados públicos do SUS.">
   <svg class="glitch" viewBox="0 0 120 840"><rect x="60" y="0" width="60" height="12"/><rect x="24" y="20" width="96" height="6"/><rect x="48" y="40" width="72" height="6"/><rect x="72" y="60" width="48" height="12"/><rect x="96" y="80" width="24" height="6"/><rect x="66" y="100" width="54" height="6"/><rect x="60" y="120" width="60" height="12"/><rect x="0" y="140" width="120" height="6"/><rect x="24" y="160" width="96" height="6"/><rect x="48" y="180" width="72" height="12"/><rect x="96" y="200" width="24" height="6"/><rect x="96" y="220" width="24" height="6"/><rect x="12" y="240" width="108" height="12"/><rect x="60" y="260" width="60" height="6"/><rect x="0" y="280" width="120" height="6"/><rect x="72" y="300" width="48" height="12"/><rect x="48" y="320" width="72" height="6"/><rect x="72" y="340" width="48" height="6"/><rect x="96" y="360" width="24" height="12"/><rect x="12" y="380" width="108" height="6"/><rect x="90" y="400" width="30" height="6"/><rect x="0" y="420" width="120" height="12"/><rect x="24" y="440" width="96" height="6"/><rect x="48" y="460" width="72" height="6"/><rect x="72" y="480" width="48" height="12"/><rect x="108" y="500" width="12" height="6"/><rect x="12" y="520" width="108" height="6"/><rect x="60" y="540" width="60" height="12"/><rect x="0" y="560" width="120" height="6"/><rect x="24" y="580" width="96" height="6"/><rect x="84" y="600" width="36" height="12"/><rect x="72" y="620" width="48" height="6"/><rect x="96" y="640" width="24" height="6"/><rect x="12" y="660" width="108" height="12"/><rect x="60" y="680" width="60" height="6"/><rect x="60" y="700" width="60" height="6"/><rect x="24" y="720" width="96" height="12"/><rect x="48" y="740" width="72" height="6"/><rect x="72" y="760" width="48" height="6"/><rect x="96" y="780" width="24" height="12"/><rect x="66" y="800" width="54" height="6"/><rect x="60" y="820" width="60" height="6"/></svg>
   <div class="capa-txt">
     <div class="kicker rv" style="--d:1">SCC0245 · Trabalho Prático 2</div>
-    <h1 class="h-xl rv" style="--d:2">Internações que<br>a atenção básica<br><em>poderia evitar</em></h1>
-    <p class="lede rv" style="--d:3">São Carlos, 2023–2024: o que os dados do SUS dizem ao gestor municipal.</p>
+    <h1 class="h-xl rv" style="--d:2">Internações por<br>condições sensíveis à<br><em>atenção primária</em></h1>
+    <p class="lede rv" style="--d:3">A atenção primária à saúde (APS) é o cuidado oferecido nas unidades básicas e pelas equipes de Saúde da Família. Analisamos as internações de residentes de São Carlos que esse cuidado poderia ter evitado, em 2023 e 2024.</p>
     <div class="byline rv" style="--d:5" id="capaNomes"></div>
   </div>
   <div class="capa-mapa rv" style="--d:3"><svg class="mapa" viewBox="0 0 1000 1632"><path class="mun" d="M124.9,1384.0 L148.4,1398.3 L174.3,1394.8 L208.0,1438.7 L249.3,1474.2 L264.6,1508.6 L298.1,1498.4 L323.2,1515.0 L386.6,1494.3 L414.6,1519.0 L441.6,1552.5 L436.7,1569.7 L460.7,1606.0 L477.2,1606.6 L516.1,1629.6 L551.4,1614.5 L587.0,1631.6 L612.6,1611.5 L631.5,1625.8 L664.1,1623.5 L691.9,1602.8 L726.7,1614.7 L760.7,1602.8 L755.1,1582.7 L762.1,1558.0 L786.1,1544.0 L820.6,1498.7 L813.9,1455.0 L843.8,1438.7 L861.9,1441.1 L884.5,1426.2 L914.2,1431.2 L917.7,1401.2 L931.2,1375.6 L925.3,1356.7 L936.6,1329.6 L984.1,1291.8 L974.9,1266.5 L1000.0,1237.7 L974.4,1223.1 L964.1,1197.8 L939.3,1177.2 L929.1,1154.2 L910.2,1143.7 L909.9,1115.2 L924.5,1093.1 L929.3,1033.4 L912.3,994.7 L904.8,936.3 L881.8,926.1 L871.9,893.8 L834.4,861.5 L834.1,843.7 L807.4,816.7 L827.1,780.0 L818.2,731.4 L844.6,695.7 L864.9,680.8 L869.7,652.0 L853.5,596.4 L873.2,540.9 L871.6,510.6 L880.2,488.2 L909.6,464.9 L945.5,373.9 L942.0,355.2 L956.0,332.8 L929.9,322.9 L918.0,301.1 L872.7,274.1 L840.0,272.0 L823.6,297.3 L797.1,282.5 L753.4,295.6 L753.7,240.3 L704.3,206.6 L730.5,179.2 L718.6,159.1 L755.3,146.1 L756.7,99.2 L737.5,80.0 L737.0,52.7 L713.0,43.4 L697.1,23.6 L643.6,0.0 L629.1,33.2 L615.3,41.0 L621.8,60.8 L595.1,90.2 L588.6,121.0 L562.7,161.8 L536.0,188.8 L511.2,230.1 L489.3,234.8 L470.2,259.2 L465.9,307.5 L454.3,357.3 L407.6,369.2 L362.8,388.7 L333.2,419.3 L355.0,432.9 L387.6,484.1 L388.5,540.3 L324.8,611.3 L329.9,647.4 L349.1,651.1 L438.1,721.3 L447.0,805.3 L459.7,828.9 L450.2,870.2 L388.2,905.4 L402.5,927.2 L407.9,962.4 L380.1,1006.4 L370.1,1053.2 L343.1,1071.8 L336.9,1124.5 L309.7,1157.7 L301.3,1191.7 L265.2,1224.3 L257.4,1258.0 L227.7,1261.8 L197.7,1277.8 L142.2,1246.1 L118.7,1243.2 L65.3,1273.8 L49.1,1287.7 L37.8,1330.2 L17.0,1328.5 L0.0,1345.6 L11.9,1376.2 L58.3,1395.7 L84.7,1378.2 L124.9,1384.0Z"/></svg></div>
 </section>
 
-<section class="slide s-fluxo" data-part="1" data-notes="A atenção básica, nas UBS e USF, é a porta de entrada do SUS. Quando funciona, hipertensão, diabetes, asma e infecção urinária são controladas no posto. Quando falha, viram internação. O Ministério da Saúde tem uma lista oficial dessas internações evitáveis, as ICSAP, na Portaria 221 de 2008. Em São Carlos, elas foram 16,1% de todas as internações de residentes em 2023 e 2024: cada uma é um custo hospitalar e um sinal de cuidado que não chegou a tempo.">
-  <h2 class="h-m rv" style="--d:1">Quando a atenção básica <em>falha</em>, vira internação</h2>
+<section class="slide s-fluxo" data-part="1" data-notes="As unidades básicas e as unidades de Saúde da Família acompanham a população do seu território. Doenças como hipertensão, diabetes e asma podem ser controladas nesse nível de atenção. Quando o controle não acontece, algumas delas levam à internação. O Ministério da Saúde publicou a lista dessas condições na Portaria SAS/MS nº 221, de 2008, e o número de internações por essas condições é usado como indicador da efetividade da APS. Em São Carlos, elas representaram 16,1% das internações de residentes em 2023 e 2024.">
+  <h2 class="h-m rv" style="--d:1">O que são as internações sensíveis à APS</h2>
   <div class="fluxo">
     <div class="no rv" style="--d:2"><svg class="ic ic-house-plus"
  
@@ -719,8 +724,8 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
   <path d="M15 6h6" />
   <path d="M18 3v6" />
-</svg><b>UBS / USF</b><span>acompanha o território</span></div>
-    <div class="seta ok rv" style="--d:3"><span>controla no posto</span></div>
+</svg><b>UBS e USF</b><span>acompanham a população do território</span></div>
+    <div class="seta ok rv" style="--d:3"><span>condição controlada</span></div>
     <div class="no fim-ok rv" style="--d:3"><svg class="ic ic-user-round"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -735,11 +740,11 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 >
   <circle cx="12" cy="8" r="5" />
   <path d="M20 21a8 8 0 0 0-16 0" />
-</svg><b>Paciente estável</b><span>cuidado contínuo</span></div>
+</svg><b>Acompanhamento</b><span>consultas regulares</span></div>
   </div>
   <div class="fluxo falha">
     <div class="no fantasma"></div>
-    <div class="seta ruim rv" style="--d:5"><span>quando falha</span></div>
+    <div class="seta ruim rv" style="--d:5"><span>condição não controlada</span></div>
     <div class="no destaque rv" style="--d:6"><svg class="ic ic-hospital"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -758,26 +763,26 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M14 8h-4" />
   <path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" />
   <path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18" />
-</svg><b>Internação evitável</b><span>16,1% das internações de residentes</span></div>
+</svg><b>Internação</b><span>16,1% das internações de residentes</span></div>
   </div>
-  <div class="tags rv" style="--d:7"><span>hipertensão</span><span>insuficiência cardíaca</span><span>diabetes</span><span>asma</span><span>infecção urinária</span><span class="ref">lista oficial: Portaria SAS/MS 221/2008</span></div>
+  <div class="tags rv" style="--d:7"><span>hipertensão</span><span>insuficiência cardíaca</span><span>diabetes</span><span>asma</span><span>infecção urinária</span><span class="ref">lista oficial: Portaria SAS/MS nº 221/2008</span></div>
 </section>
 
-<section class="slide s-perguntas" data-part="1" data-notes="Cinco perguntas que um gestor faria. Todas sobre os residentes de São Carlos, em 2023 e 2024, contando a internação pela data em que aconteceu. Causa é o diagnóstico principal registrado pelo hospital. Idoso é quem tem 60 anos ou mais, como no Estatuto da Pessoa Idosa.">
-  <h2 class="h-m rv" style="--d:1">Cinco perguntas para o gestor</h2>
+<section class="slide s-perguntas" data-part="1" data-notes="As cinco perguntas que o trabalho responde. Todas tratam dos residentes de São Carlos e das internações ocorridas entre janeiro de 2023 e dezembro de 2024. A causa considerada é o diagnóstico principal registrado pelo hospital, e consideramos idosas as pessoas com 60 anos ou mais, como no Estatuto da Pessoa Idosa.">
+  <h2 class="h-m rv" style="--d:1">Perguntas do trabalho</h2>
   <ol class="perg">
-    <li class="rv" style="--d:2"><b>Quantas</b> internações evitáveis tivemos, e estão aumentando?</li>
-    <li class="rv" style="--d:3"><b>Do quê</b> as pessoas são internadas?</li>
-    <li class="rv" style="--d:4"><b>Idosos:</b> quais causas pesam em homens e em mulheres?</li>
-    <li class="rv" style="--d:5"><b>Em que idade</b> cada doença aparece?</li>
-    <li class="rv" style="--d:6"><b>Mais equipes</b> de saúde da família, menos internações?</li>
+    <li class="rv" style="--d:2">Quantas internações sensíveis à APS ocorreram em 2023 e 2024, e como o número variou ao longo dos meses?</li>
+    <li class="rv" style="--d:3">Quais doenças motivaram essas internações?</li>
+    <li class="rv" style="--d:4">Entre as pessoas idosas, quais diagnósticos foram mais frequentes em homens e em mulheres?</li>
+    <li class="rv" style="--d:5">Como as principais doenças se distribuem entre as faixas etárias?</li>
+    <li class="rv" style="--d:6">O número de equipes da APS acompanhou a variação dessas internações?</li>
   </ol>
-  <p class="perg-nota rv" style="--d:7">residentes de São Carlos · internações de jan/2023 a dez/2024 · causa = diagnóstico principal · idoso = 60 anos ou mais</p>
+  <p class="perg-nota rv" style="--d:7">População: residentes de São Carlos · período: jan/2023 a dez/2024 · causa: diagnóstico principal · idoso: 60 anos ou mais</p>
 </section>
 
 
-<section class="slide s-fontes" data-part="2" data-notes="Só dados públicos e oficiais. Do DATASUS: o cadastro de equipes e estabelecimentos (CNES), as internações (SIH, uma linha por internação) e os atendimentos ambulatoriais (SIA). Para dar nome e lugar: IBGE para municípios e população, o cadastro aberto do Ministério da Saúde para as unidades, a ViaCEP para converter o CEP do paciente em bairro, e as tabelas oficiais de doenças (CID-10), profissões (CBO) e procedimentos (SIGTAP). O CEP e a data de nascimento ficam fora do repositório público.">
-  <h2 class="h-m rv" style="--d:1">Só dados públicos e oficiais</h2>
+<section class="slide s-fontes" data-part="2" data-notes="Usamos apenas dados públicos. Do DATASUS vêm três bases: o cadastro de estabelecimentos e equipes (CNES), as internações hospitalares (SIH, com um registro por internação) e os atendimentos ambulatoriais (SIA). Outras fontes completam a informação: o IBGE fornece municípios e população, o cadastro aberto do Ministério da Saúde descreve as unidades, a ViaCEP converte o CEP do paciente em bairro e as tabelas oficiais dão nome às doenças (CID-10), às ocupações (CBO) e aos procedimentos (SIGTAP). O CEP e a data de nascimento dos pacientes não são publicados no repositório.">
+  <h2 class="h-m rv" style="--d:1">Fontes de dados</h2>
   <div class="fontes">
     <div class="fcol">
       <div class="fonte big rv" style="--d:2"><svg class="ic ic-users"
@@ -833,7 +838,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <circle cx="20" cy="10" r="2" />
 </svg><b>SIA-SUS</b><span>atendimentos ambulatoriais</span></div>
     </div>
-    <div class="fpipe rv" style="--d:5"><span>DATASUS</span><span>filtro São Carlos</span><span>2023 – 2024</span></div>
+    <div class="fpipe rv" style="--d:5"><span>DATASUS</span><span>São Carlos</span><span>2023 e 2024</span></div>
     <div class="fdw rv" style="--d:6"><svg class="ic ic-database"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -865,7 +870,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 >
   <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
   <circle cx="12" cy="10" r="3" />
-</svg><b>IBGE · ViaCEP</b><span>população · bairro</span></div>
+</svg><b>IBGE e ViaCEP</b><span>população e bairro</span></div>
       <div class="fonte rv" style="--d:8"><svg class="ic ic-building-2"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -904,13 +909,13 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M12 16h4" />
   <path d="M8 11h.01" />
   <path d="M8 16h.01" />
-</svg><b>CID-10 · CBO · SIGTAP</b><span>nomes oficiais</span></div>
+</svg><b>CID-10, CBO, SIGTAP</b><span>nomes oficiais</span></div>
     </div>
   </div>
 </section>
 
-<section class="slide s-org" data-part="2" data-notes="Como organizamos: três registros do SUS viraram três tabelas centrais. Uma de equipes ativas, mês a mês. Uma de internações, uma linha por internação. Uma de atendimentos ambulatoriais. Em volta delas, as mesmas réguas: quando, onde, quem e o quê. Como as réguas são as mesmas, dá para cruzar equipes e internações no mesmo mês, que é a quinta pergunta. Tudo isso roda num banco analítico, com scripts SQL que criam, carregam e conferem os dados; os números conferem com o trabalho anterior e com a lista oficial de internações evitáveis.">
-  <h2 class="h-m rv" style="--d:1">Três registros, as mesmas réguas</h2>
+<section class="slide s-org" data-part="2" data-notes="Os dados foram organizados em três tabelas principais: equipes ativas em cada mês, internações e atendimentos ambulatoriais. Todas são descritas pelas mesmas dimensões: data, local, características do paciente e classificações (doença, procedimento e ocupação). Como as dimensões de tempo são compatíveis, é possível comparar equipes e internações no mesmo mês, o que responde à quinta pergunta. A carga é feita por scripts SQL e conferida automaticamente com o Trabalho Prático 1 e com a lista da portaria.">
+  <h2 class="h-m rv" style="--d:1">Como os dados foram organizados</h2>
   <div class="org">
     <div class="org-fatos">
       <div class="of rv" style="--d:2"><svg class="ic ic-users"
@@ -929,7 +934,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <circle cx="9" cy="7" r="4" />
   <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-</svg><b>Equipes ativas</b><span>uma linha por equipe por mês</span></div>
+</svg><b>Equipes ativas</b><span>uma linha por equipe em cada mês</span></div>
       <div class="of rv" style="--d:3"><svg class="ic ic-bed-double"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -964,7 +969,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
   <path d="M8 15a6 6 0 0 0 12 0v-3" />
   <circle cx="20" cy="10" r="2" />
-</svg><b>Atendimentos</b><span>procedimentos por mês</span></div>
+</svg><b>Atendimentos</b><span>procedimentos ambulatoriais por mês</span></div>
     </div>
     <div class="org-dims">
       <div class="od rv" style="--d:5"><svg class="ic ic-calendar"
@@ -983,7 +988,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M16 2v4" />
   <rect width="18" height="18" x="3" y="4" rx="2" />
   <path d="M3 10h18" />
-</svg><b>quando</b><span>dia, mês, ano</span></div>
+</svg><b>Data</b><span>dia, mês e ano</span></div>
       <div class="od rv" style="--d:6"><svg class="ic ic-map-pin"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -998,7 +1003,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 >
   <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
   <circle cx="12" cy="10" r="3" />
-</svg><b>onde</b><span>unidade, bairro, município</span></div>
+</svg><b>Local</b><span>unidade, bairro e município</span></div>
       <div class="od rv" style="--d:7"><svg class="ic ic-user-round"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -1013,7 +1018,7 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 >
   <circle cx="12" cy="8" r="5" />
   <path d="M20 21a8 8 0 0 0-16 0" />
-</svg><b>quem</b><span>sexo e idade</span></div>
+</svg><b>Paciente</b><span>sexo e idade</span></div>
       <div class="od rv" style="--d:8"><svg class="ic ic-clipboard-list"
  
   xmlns="http://www.w3.org/2000/svg"
@@ -1032,33 +1037,33 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   <path d="M12 16h4" />
   <path d="M8 11h.01" />
   <path d="M8 16h.01" />
-</svg><b>o quê</b><span>doença, procedimento, profissão</span></div>
+</svg><b>Classificações</b><span>doença, procedimento e ocupação</span></div>
     </div>
   </div>
-  <p class="org-nota rv" style="--d:9">19 verificações automáticas a cada carga · conferido com o TP1 e com a portaria oficial</p>
+  <p class="org-nota rv" style="--d:9">Cada carga passa por 19 verificações automáticas, comparadas com o Trabalho Prático 1 e com a portaria</p>
 </section>
 
-<section class="slide s-mudou" data-part="2" data-notes="O que corrigimos desde o primeiro trabalho, a partir das observações da professora. A internação agora conta pela data em que aconteceu, não pelo mês em que o hospital mandou a conta. Guardamos a idade exata, não só a faixa. As doenças, procedimentos e profissões ganharam os nomes oficiais. O paciente agora tem bairro de residência, e as equipes viraram uma dimensão própria. E todas as perguntas dizem exatamente quem, quando e o que está sendo medido. O detalhe técnico está no relatório.">
-  <h2 class="h-m rv" style="--d:1">O que mudou desde o <em>primeiro trabalho</em></h2>
+<section class="slide s-mudou" data-part="2" data-notes="Estas são as correções feitas a partir da avaliação do primeiro trabalho. A internação passou a ser contada pela data em que ocorreu, e não pelo mês em que o hospital enviou a cobrança. A idade é registrada em anos. Doenças, procedimentos e ocupações têm os nomes oficiais. O paciente tem bairro de residência, cada equipe é identificada individualmente e as perguntas informam população, período e medida. O detalhamento técnico está no relatório.">
+  <h2 class="h-m rv" style="--d:1">Correções em relação ao Trabalho Prático 1</h2>
   <div class="mud">
-    <div class="md rv" style="--d:2"><span class="md-a">mês da conta do hospital</span><span class="md-s">→</span><b>data real da internação</b></div>
-    <div class="md rv" style="--d:3"><span class="md-a">faixa etária</span><span class="md-s">→</span><b>idade exata</b></div>
-    <div class="md rv" style="--d:4"><span class="md-a">códigos</span><span class="md-s">→</span><b>nomes oficiais de doenças e procedimentos</b></div>
-    <div class="md rv" style="--d:5"><span class="md-a">só o município</span><span class="md-s">→</span><b>bairro de residência</b></div>
+    <div class="md rv" style="--d:2"><span class="md-a">mês de envio da cobrança</span><span class="md-s">→</span><b>data da internação</b></div>
+    <div class="md rv" style="--d:3"><span class="md-a">faixa etária</span><span class="md-s">→</span><b>idade em anos</b></div>
+    <div class="md rv" style="--d:4"><span class="md-a">códigos</span><span class="md-s">→</span><b>nomes de doenças, procedimentos e ocupações</b></div>
+    <div class="md rv" style="--d:5"><span class="md-a">município</span><span class="md-s">→</span><b>bairro de residência</b></div>
     <div class="md rv" style="--d:6"><span class="md-a">tipo de equipe</span><span class="md-s">→</span><b>cada equipe identificada</b></div>
-    <div class="md rv" style="--d:7"><span class="md-a">perguntas ambíguas</span><span class="md-s">→</span><b>quem, quando, o quê e como medir</b></div>
+    <div class="md rv" style="--d:7"><span class="md-a">perguntas genéricas</span><span class="md-s">→</span><b>população, período e medida explícitos</b></div>
   </div>
 </section>
 
 
-<section class="slide s-resp" data-part="3" data-notes="Primeira pergunta: quantas, e estão aumentando? Foram 2.629 internações evitáveis de residentes em 2023 e 2.676 em 2024, entre 181 e 269 por mês. A linha tracejada é a média de cada trimestre: não há tendência clara de alta nem de queda. Em média, são cerca de sete internações evitáveis por dia na cidade.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="h-m">Cerca de <em>7 internações evitáveis</em> por dia</h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Foram 2.629 internações sensíveis à APS em 2023 e 2.676 em 2024, o que dá cerca de 7 por dia. O número mensal ficou entre 181 e 269. A linha tracejada mostra a média de cada trimestre, que oscila sem uma tendência definida de aumento ou de queda.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="h-m">Cerca de 7 internações por dia, sem tendência definida</h2></div>
   <div class="graf-full rv" style="--d:2"><svg class="graf g-tempo" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1000.975 405.937375" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.188504</dc:date>
+    <dc:date>2026-12-01T22:07:30.862964</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1748,14 +1753,14 @@ L 812.5975 323.48425
   <div class="r-fonte rv" style="--d:4">residentes de São Carlos · data da internação · SIH-SUS</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="Segunda pergunta: do quê? Três grupos somam mais de 40%: doenças cerebrovasculares, ou seja AVC (16,2%), insuficiência cardíaca (13,1%) e doenças pulmonares (12,3%). São condições crônicas que a atenção básica acompanha: pressão alta, coração, DPOC. Um alerta à direita: 91,0% das internações por AVC foram registradas como 'AVC não especificado', sem dizer se foi hemorrágico ou isquêmico. Isso é um problema de registro, e afeta o planejamento.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">AVC, coração e pulmão <em>lideram</em></h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Os grupos mais frequentes são as doenças cerebrovasculares, isto é, o AVC (16,2%), a insuficiência cardíaca (13,1%) e as doenças pulmonares crônicas (12,3%). Juntos, somam pouco mais de 40% das internações sensíveis à APS. São condições acompanhadas na atenção primária, como a hipertensão e a doença pulmonar obstrutiva crônica. Em 91,0% das internações por AVC, o diagnóstico registrado não informa se o AVC foi hemorrágico ou isquêmico. Essa informação faz falta para planejar o cuidado.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="h-m">AVC e insuficiência cardíaca são as causas mais frequentes</h2></div>
   <div class="graf-esq rv" style="--d:2"><svg class="graf g-causas" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 999.228125 420.74525" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.307523</dc:date>
+    <dc:date>2026-12-01T22:07:30.980302</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1855,7 +1860,7 @@ L 856.640923 3.6
      </g>
     </g>
     <g id="g-causas-text_5">
-     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="688.728125" y="413.3015" transform="rotate(-0 688.728125 413.3015)">internações evitáveis, 2023–2024</text>
+     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="688.728125" y="413.3015" transform="rotate(-0 688.728125 413.3015)">internações sensíveis à APS, 2023 e 2024</text>
     </g>
    </g>
    <g id="g-causas-matplotlib.axis_2">
@@ -2015,18 +2020,18 @@ L 995.628125 369.504
  </defs>
 </svg>
 </div>
-  <div class="alerta rv" style="--d:4"><span class="al-num">91%</span><b>dos AVC sem tipo registrado</b><span>“AVC não especificado como hemorrágico ou isquêmico”: falta informação para planejar a linha de cuidado</span></div>
-  <div class="r-fonte rv" style="--d:5">residentes · 2023–2024 · grupos da Portaria 221/2008 · diagnóstico principal (CID-10)</div>
+  <div class="alerta rv" style="--d:4"><span class="al-num">91%</span><b>das internações por AVC sem o tipo registrado</b><span>O diagnóstico "AVC não especificado como hemorrágico ou isquêmico" não informa o tipo, dado necessário ao planejamento do cuidado.</span></div>
+  <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da Portaria 221/2008 · diagnóstico principal (CID-10)</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="Terceira pergunta: os idosos, 60 anos ou mais, em 2024. AVC e insuficiência cardíaca lideram nos dois sexos: 149 homens e 137 mulheres internados por AVC. Os homens com insuficiência cardíaca ficam mais tempo no hospital: 9,1 dias em média, contra 7,1 das mulheres. Hemorragia digestiva aparece quase o dobro em homens. São alvos claros para o acompanhamento de hipertensos e cardiopatas idosos.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="h-m">Idosos: AVC e coração, <em>nos dois sexos</em></h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Entre as pessoas com 60 anos ou mais, em 2024, o AVC e a insuficiência cardíaca foram os diagnósticos mais frequentes em ambos os sexos: 149 homens e 137 mulheres foram internados por AVC. Os homens com insuficiência cardíaca permaneceram internados, em média, 9,1 dias, contra 7,1 das mulheres. A hemorragia digestiva foi quase duas vezes mais frequente entre os homens.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="h-m">Pessoas idosas em 2024: AVC e insuficiência cardíaca</h2></div>
   <div class="graf-esq rv" style="--d:2"><svg class="graf g-idosos" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1013.217234 420.74525" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.421974</dc:date>
+    <dc:date>2026-12-01T22:07:31.092494</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -2201,7 +2206,7 @@ L 990.529734 3.6
      </g>
     </g>
     <g id="g-idosos-text_10">
-     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="645.090625" y="413.3015" transform="rotate(-0 645.090625 413.3015)">internações evitáveis de pessoas com 60 anos ou mais, 2024</text>
+     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="645.090625" y="413.3015" transform="rotate(-0 645.090625 413.3015)">internações sensíveis à APS de pessoas com 60 anos ou mais, 2024</text>
     </g>
    </g>
    <g id="g-idosos-matplotlib.axis_2">
@@ -2461,19 +2466,19 @@ L 108 36
  </defs>
 </svg>
 </div>
-  <div class="alerta leve rv" style="--d:4"><span class="al-num">9,1</span><b>dias internados, em média: homens com insuficiência cardíaca</b><span>mulheres: 7,1 dias</span></div>
+  <div class="alerta leve rv" style="--d:4"><span class="al-num">9,1</span><b>dias de internação, em média, de homens idosos com insuficiência cardíaca</b><span>Mulheres: 7,1 dias.</span></div>
   <div class="r-fonte rv" style="--d:5">residentes com 60 anos ou mais · internações de 2024 · SIH-SUS</div>
 </section>
 
 
-<section class="slide s-resp" data-part="4" data-notes="Quarta pergunta: em que idade cada doença aparece? Cada linha é uma doença, cada coluna uma faixa de idade; quanto mais escuro, mais internações. Duas populações bem diferentes. Nas crianças de zero a quatro anos: bronquiolite, com 277 internações, asma e pneumonia. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Isso pede ações diferentes da atenção básica: saúde da criança de um lado, controle de doenças crônicas do outro.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Crianças pequenas e adultos 40+: <em>doenças diferentes</em></h2></div>
+<section class="slide s-resp" data-part="4" data-notes="Cada linha é uma doença e cada coluna, uma faixa etária. Quanto mais escura a célula, maior o número de internações. Nas crianças de até 4 anos predominam a bronquiolite, com 277 internações, a asma e a pneumonia. A partir dos 40 anos predominam o AVC, a insuficiência cardíaca e a angina. Os dois grupos dependem de ações diferentes da APS: o acompanhamento da saúde da criança e o controle de doenças crônicas.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="h-m">Causas diferentes na infância e na vida adulta</h2></div>
   <div class="graf-full rv" style="--d:2"><svg class="graf g-idade" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1106.203125 424.4895" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.592240</dc:date>
+    <dc:date>2026-12-01T22:07:31.257110</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -2514,55 +2519,55 @@ iVBORw0KGgoAAAANSUhEUgAABLEAAAIMCAYAAAAKOz7FAAAQKElEQVR4nO3aPYtcZRyHYc/uzGzMQmIC
     <g id="g-idade-xtick_1">
      <g id="g-idade-line2d_1"/>
      <g id="g-idade-text_1">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="285.753125" y="35.592812" transform="rotate(-0 285.753125 35.592812)">00–04</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="285.753125" y="35.592812" transform="rotate(-0 285.753125 35.592812)">00-04</text>
      </g>
     </g>
     <g id="g-idade-xtick_2">
      <g id="g-idade-line2d_2"/>
      <g id="g-idade-text_2">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="381.853125" y="35.592812" transform="rotate(-0 381.853125 35.592812)">05–09</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="381.853125" y="35.592812" transform="rotate(-0 381.853125 35.592812)">05-09</text>
      </g>
     </g>
     <g id="g-idade-xtick_3">
      <g id="g-idade-line2d_3"/>
      <g id="g-idade-text_3">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="477.953125" y="35.592812" transform="rotate(-0 477.953125 35.592812)">10–14</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="477.953125" y="35.592812" transform="rotate(-0 477.953125 35.592812)">10-14</text>
      </g>
     </g>
     <g id="g-idade-xtick_4">
      <g id="g-idade-line2d_4"/>
      <g id="g-idade-text_4">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="574.053125" y="35.592812" transform="rotate(-0 574.053125 35.592812)">15–19</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="574.053125" y="35.592812" transform="rotate(-0 574.053125 35.592812)">15-19</text>
      </g>
     </g>
     <g id="g-idade-xtick_5">
      <g id="g-idade-line2d_5"/>
      <g id="g-idade-text_5">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="670.153125" y="35.592812" transform="rotate(-0 670.153125 35.592812)">20–39</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="670.153125" y="35.592812" transform="rotate(-0 670.153125 35.592812)">20-39</text>
      </g>
     </g>
     <g id="g-idade-xtick_6">
      <g id="g-idade-line2d_6"/>
      <g id="g-idade-text_6">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="766.253125" y="35.592812" transform="rotate(-0 766.253125 35.592812)">40–59</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="766.253125" y="35.592812" transform="rotate(-0 766.253125 35.592812)">40-59</text>
      </g>
     </g>
     <g id="g-idade-xtick_7">
      <g id="g-idade-line2d_7"/>
      <g id="g-idade-text_7">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="862.353125" y="35.592812" transform="rotate(-0 862.353125 35.592812)">60–69</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="862.353125" y="35.592812" transform="rotate(-0 862.353125 35.592812)">60-69</text>
      </g>
     </g>
     <g id="g-idade-xtick_8">
      <g id="g-idade-line2d_8"/>
      <g id="g-idade-text_8">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="958.453125" y="35.592812" transform="rotate(-0 958.453125 35.592812)">70–79</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="958.453125" y="35.592812" transform="rotate(-0 958.453125 35.592812)">70-79</text>
      </g>
     </g>
     <g id="g-idade-xtick_9">
      <g id="g-idade-line2d_9"/>
      <g id="g-idade-text_9">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="1054.553125" y="35.592812" transform="rotate(-0 1054.553125 35.592812)">80+</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="1054.553125" y="35.592812" transform="rotate(-0 1054.553125 35.592812)">80 ou +</text>
      </g>
     </g>
     <g id="g-idade-text_10">
@@ -2910,17 +2915,17 @@ iVBORw0KGgoAAAANSUhEUgAABLEAAAIMCAYAAAAKOz7FAAAQKElEQVR4nO3aPYtcZRyHYc/uzGzMQmIC
  </defs>
 </svg>
 </div>
-  <div class="r-fonte rv" style="--d:4">10 doenças com mais internações evitáveis · residentes · 2023–2024</div>
+  <div class="r-fonte rv" style="--d:4">10 doenças com mais internações sensíveis à APS · residentes · 2023 e 2024</div>
 </section>
 
-<section class="slide s-resp" data-part="4" data-notes="Quinta pergunta, a central: mais equipes, menos internações? Em cima, a cobertura estimada: o número de equipes de Saúde da Família ficou em 23 o período todo, cerca de 31% da população. Somando as equipes de Atenção Primária das UBS tradicionais, que caíram de 13 para 11, chega a um teto de 46 a 49%. Embaixo, as internações evitáveis por 10 mil habitantes, mês a mês. Resposta honesta: com a oferta parada, não dá para dizer se mais equipes reduziriam as internações. Precisamos de uma série mais longa e dos dados de produção da atenção básica, que hoje estão no SISAB.">
-  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 5</span><h2 class="h-m">Oferta parada: <em>ainda não dá para responder</em></h2></div>
-  <div class="graf-full rv" style="--d:2"><svg class="graf g-equipes" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1007.253125 481.774562" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<section class="slide s-resp" data-part="4" data-notes="O painel superior mostra a cobertura estimada. Houve 23 equipes de Saúde da Família durante todo o período, o que cobre cerca de 31% da população. Somando as equipes de Atenção Primária das unidades básicas tradicionais, que passaram de 13 para 11, a estimativa chega a um máximo entre 46% e 49%. O painel inferior mostra as internações sensíveis à APS por 10 mil habitantes em cada mês. Como o número de equipes praticamente não mudou, não é possível avaliar se mais equipes reduziriam essas internações. Para isso, seriam necessários um período maior e os dados de produção da APS, registrados no SISAB.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 5</span><h2 class="h-m">A oferta de equipes ficou estável no período</h2></div>
+  <div class="graf-full rv" style="--d:2"><svg class="graf g-equipes" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1007.253125 481.054562" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.833110</dc:date>
+    <dc:date>2026-12-01T22:07:31.489081</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -2935,30 +2940,30 @@ iVBORw0KGgoAAAANSUhEUgAABLEAAAIMCAYAAAAKOz7FAAAQKElEQVR4nO3aPYtcZRyHYc/uzGzMQmIC
  </defs>
  <g id="g-equipes-figure_1">
   <g id="g-equipes-patch_1">
-   <path d="M -0 481.774562 
-L 1007.253125 481.774562 
+   <path d="M -0 481.054562 
+L 1007.253125 481.054562 
 L 1007.253125 0 
 L -0 0 
-L -0 481.774562 
+L -0 481.054562 
 z
 " style="fill: none"/>
   </g>
   <g id="g-equipes-axes_1">
    <g id="g-equipes-patch_2">
-    <path d="M 55.053125 193.855911 
-L 1003.653125 193.855911 
-L 1003.653125 23.997187 
-L 55.053125 23.997187 
-L 55.053125 193.855911 
+    <path d="M 55.053125 193.135911 
+L 1003.653125 193.135911 
+L 1003.653125 23.277187 
+L 55.053125 23.277187 
+L 55.053125 193.135911 
 z
 " style="fill: none"/>
    </g>
    <g id="g-equipes-matplotlib.axis_1">
     <g id="g-equipes-xtick_1">
      <g id="g-equipes-line2d_1">
-      <path d="M 98.171307 193.855911 
-L 98.171307 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 98.171307 193.135911 
+L 98.171307 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_2">
       <defs>
@@ -2967,283 +2972,283 @@ L 0 3.5
 " style="stroke: #1f2be0; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="98.171307" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="98.171307" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_2">
      <g id="g-equipes-line2d_3">
-      <path d="M 135.665378 193.855911 
-L 135.665378 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 135.665378 193.135911 
+L 135.665378 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_4">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="135.665378" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="135.665378" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_3">
      <g id="g-equipes-line2d_5">
-      <path d="M 173.159449 193.855911 
-L 173.159449 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 173.159449 193.135911 
+L 173.159449 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_6">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="173.159449" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="173.159449" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_4">
      <g id="g-equipes-line2d_7">
-      <path d="M 210.65352 193.855911 
-L 210.65352 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 210.65352 193.135911 
+L 210.65352 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_8">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="210.65352" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="210.65352" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_5">
      <g id="g-equipes-line2d_9">
-      <path d="M 248.147591 193.855911 
-L 248.147591 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 248.147591 193.135911 
+L 248.147591 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_10">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="248.147591" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="248.147591" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_6">
      <g id="g-equipes-line2d_11">
-      <path d="M 285.641663 193.855911 
-L 285.641663 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 285.641663 193.135911 
+L 285.641663 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_12">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="285.641663" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="285.641663" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_7">
      <g id="g-equipes-line2d_13">
-      <path d="M 323.135734 193.855911 
-L 323.135734 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 323.135734 193.135911 
+L 323.135734 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_14">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="323.135734" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="323.135734" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_8">
      <g id="g-equipes-line2d_15">
-      <path d="M 360.629805 193.855911 
-L 360.629805 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 360.629805 193.135911 
+L 360.629805 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_16">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="360.629805" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="360.629805" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_9">
      <g id="g-equipes-line2d_17">
-      <path d="M 398.123876 193.855911 
-L 398.123876 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 398.123876 193.135911 
+L 398.123876 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_18">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="398.123876" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="398.123876" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_10">
      <g id="g-equipes-line2d_19">
-      <path d="M 435.617947 193.855911 
-L 435.617947 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 435.617947 193.135911 
+L 435.617947 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_20">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="435.617947" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="435.617947" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_11">
      <g id="g-equipes-line2d_21">
-      <path d="M 473.112018 193.855911 
-L 473.112018 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 473.112018 193.135911 
+L 473.112018 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_22">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="473.112018" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="473.112018" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_12">
      <g id="g-equipes-line2d_23">
-      <path d="M 510.606089 193.855911 
-L 510.606089 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 510.606089 193.135911 
+L 510.606089 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_24">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="510.606089" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="510.606089" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_13">
      <g id="g-equipes-line2d_25">
-      <path d="M 548.100161 193.855911 
-L 548.100161 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 548.100161 193.135911 
+L 548.100161 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_26">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="548.100161" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="548.100161" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_14">
      <g id="g-equipes-line2d_27">
-      <path d="M 585.594232 193.855911 
-L 585.594232 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 585.594232 193.135911 
+L 585.594232 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_28">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="585.594232" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="585.594232" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_15">
      <g id="g-equipes-line2d_29">
-      <path d="M 623.088303 193.855911 
-L 623.088303 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 623.088303 193.135911 
+L 623.088303 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_30">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="623.088303" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="623.088303" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_16">
      <g id="g-equipes-line2d_31">
-      <path d="M 660.582374 193.855911 
-L 660.582374 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 660.582374 193.135911 
+L 660.582374 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_32">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="660.582374" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="660.582374" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_17">
      <g id="g-equipes-line2d_33">
-      <path d="M 698.076445 193.855911 
-L 698.076445 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 698.076445 193.135911 
+L 698.076445 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_34">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="698.076445" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="698.076445" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_18">
      <g id="g-equipes-line2d_35">
-      <path d="M 735.570516 193.855911 
-L 735.570516 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 735.570516 193.135911 
+L 735.570516 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_36">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="735.570516" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="735.570516" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_19">
      <g id="g-equipes-line2d_37">
-      <path d="M 773.064587 193.855911 
-L 773.064587 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 773.064587 193.135911 
+L 773.064587 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_38">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="773.064587" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="773.064587" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_20">
      <g id="g-equipes-line2d_39">
-      <path d="M 810.558659 193.855911 
-L 810.558659 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 810.558659 193.135911 
+L 810.558659 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_40">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="810.558659" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="810.558659" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_21">
      <g id="g-equipes-line2d_41">
-      <path d="M 848.05273 193.855911 
-L 848.05273 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 848.05273 193.135911 
+L 848.05273 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_42">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="848.05273" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="848.05273" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_22">
      <g id="g-equipes-line2d_43">
-      <path d="M 885.546801 193.855911 
-L 885.546801 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 885.546801 193.135911 
+L 885.546801 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_44">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="885.546801" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="885.546801" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_23">
      <g id="g-equipes-line2d_45">
-      <path d="M 923.040872 193.855911 
-L 923.040872 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 923.040872 193.135911 
+L 923.040872 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_46">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="923.040872" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="923.040872" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="g-equipes-xtick_24">
      <g id="g-equipes-line2d_47">
-      <path d="M 960.534943 193.855911 
-L 960.534943 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 960.534943 193.135911 
+L 960.534943 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_48">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="960.534943" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="960.534943" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
@@ -3251,9 +3256,9 @@ L 960.534943 23.997187
    <g id="g-equipes-matplotlib.axis_2">
     <g id="g-equipes-ytick_1">
      <g id="g-equipes-line2d_49">
-      <path d="M 55.053125 193.855911 
-L 1003.653125 193.855911 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 193.135911 
+L 1003.653125 193.135911 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_50">
       <defs>
@@ -3262,594 +3267,594 @@ L -3.5 0
 " style="stroke: #1f2be0; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="193.855911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="193.135911" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_1">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="201.453567" transform="rotate(-0 48.053125 201.453567)">0%</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="200.733567" transform="rotate(-0 48.053125 200.733567)">0%</text>
      </g>
     </g>
     <g id="g-equipes-ytick_2">
      <g id="g-equipes-line2d_51">
-      <path d="M 55.053125 137.236336 
-L 1003.653125 137.236336 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 136.516336 
+L 1003.653125 136.516336 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_52">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="137.236336" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="136.516336" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_2">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="144.833993" transform="rotate(-0 48.053125 144.833993)">20%</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="144.113993" transform="rotate(-0 48.053125 144.113993)">20%</text>
      </g>
     </g>
     <g id="g-equipes-ytick_3">
      <g id="g-equipes-line2d_53">
-      <path d="M 55.053125 80.616762 
-L 1003.653125 80.616762 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 79.896762 
+L 1003.653125 79.896762 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_54">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="80.616762" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="79.896762" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_3">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="88.214418" transform="rotate(-0 48.053125 88.214418)">40%</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="87.494418" transform="rotate(-0 48.053125 87.494418)">40%</text>
      </g>
     </g>
     <g id="g-equipes-ytick_4">
      <g id="g-equipes-line2d_55">
-      <path d="M 55.053125 23.997187 
-L 1003.653125 23.997187 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 23.277187 
+L 1003.653125 23.277187 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_56">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="23.997187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="23.277187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_4">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="31.594844" transform="rotate(-0 48.053125 31.594844)">60%</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="30.874844" transform="rotate(-0 48.053125 30.874844)">60%</text>
      </g>
     </g>
    </g>
    <g id="g-equipes-line2d_57">
-    <path d="M 98.171307 55.987247 
-L 135.665378 55.987247 
-L 173.159449 59.667519 
-L 210.65352 55.987247 
-L 248.147591 59.667519 
-L 285.641663 59.667519 
-L 323.135734 59.667519 
-L 360.629805 63.63089 
-L 398.123876 63.63089 
-L 435.617947 59.667519 
-L 473.112018 59.667519 
-L 510.606089 59.667519 
-L 548.100161 59.667519 
-L 585.594232 63.63089 
-L 623.088303 63.63089 
-L 660.582374 63.63089 
-L 698.076445 63.63089 
-L 735.570516 63.63089 
-L 773.064587 63.63089 
-L 810.558659 63.63089 
-L 848.05273 63.63089 
-L 885.546801 63.63089 
-L 923.040872 63.63089 
-L 960.534943 63.63089 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke-dasharray: 15,12; stroke-dashoffset: 0; stroke: #7279ec; stroke-width: 3"/>
+    <path d="M 98.171307 55.267247 
+L 135.665378 55.267247 
+L 173.159449 58.947519 
+L 210.65352 55.267247 
+L 248.147591 58.947519 
+L 285.641663 58.947519 
+L 323.135734 58.947519 
+L 360.629805 62.91089 
+L 398.123876 62.91089 
+L 435.617947 58.947519 
+L 473.112018 58.947519 
+L 510.606089 58.947519 
+L 548.100161 58.947519 
+L 585.594232 62.91089 
+L 623.088303 62.91089 
+L 660.582374 62.91089 
+L 698.076445 62.91089 
+L 735.570516 62.91089 
+L 773.064587 62.91089 
+L 810.558659 62.91089 
+L 848.05273 62.91089 
+L 885.546801 62.91089 
+L 923.040872 62.91089 
+L 960.534943 62.91089 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke-dasharray: 15,12; stroke-dashoffset: 0; stroke: #7279ec; stroke-width: 3"/>
    </g>
    <g id="g-equipes-line2d_58">
-    <path d="M 98.171307 105.812473 
-L 135.665378 105.812473 
-L 173.159449 105.812473 
-L 210.65352 105.812473 
-L 248.147591 105.812473 
-L 285.641663 105.812473 
-L 323.135734 105.812473 
-L 360.629805 105.812473 
-L 398.123876 105.812473 
-L 435.617947 105.812473 
-L 473.112018 105.812473 
-L 510.606089 105.812473 
-L 548.100161 105.812473 
-L 585.594232 105.812473 
-L 623.088303 105.812473 
-L 660.582374 105.812473 
-L 698.076445 105.812473 
-L 735.570516 105.812473 
-L 773.064587 105.812473 
-L 810.558659 105.812473 
-L 848.05273 105.812473 
-L 885.546801 105.812473 
-L 923.040872 105.812473 
-L 960.534943 105.812473 
-" clip-path="url(#g-equipes-pbf4acea20d)" style="fill: none; stroke: #1f2be0; stroke-width: 3; stroke-linecap: square"/>
+    <path d="M 98.171307 105.092473 
+L 135.665378 105.092473 
+L 173.159449 105.092473 
+L 210.65352 105.092473 
+L 248.147591 105.092473 
+L 285.641663 105.092473 
+L 323.135734 105.092473 
+L 360.629805 105.092473 
+L 398.123876 105.092473 
+L 435.617947 105.092473 
+L 473.112018 105.092473 
+L 510.606089 105.092473 
+L 548.100161 105.092473 
+L 585.594232 105.092473 
+L 623.088303 105.092473 
+L 660.582374 105.092473 
+L 698.076445 105.092473 
+L 735.570516 105.092473 
+L 773.064587 105.092473 
+L 810.558659 105.092473 
+L 848.05273 105.092473 
+L 885.546801 105.092473 
+L 923.040872 105.092473 
+L 960.534943 105.092473 
+" clip-path="url(#g-equipes-pfa107aabfa)" style="fill: none; stroke: #1f2be0; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="g-equipes-patch_3">
-    <path d="M 55.053125 193.855911 
-L 55.053125 23.997187 
+    <path d="M 55.053125 193.135911 
+L 55.053125 23.277187 
 " style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="g-equipes-patch_4">
-    <path d="M 55.053125 193.855911 
-L 1003.653125 193.855911 
+    <path d="M 55.053125 193.135911 
+L 1003.653125 193.135911 
 " style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="g-equipes-text_5">
-    <text style="font-size: 18px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="55.053125" y="17.997187" transform="rotate(-0 55.053125 17.997187)">cobertura estimada da atenção primária</text>
+    <text style="font-size: 18px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="55.053125" y="17.277187" transform="rotate(-0 55.053125 17.277187)">cobertura estimada da APS</text>
    </g>
    <g id="g-equipes-legend_1">
     <g id="g-equipes-line2d_59">
-     <path d="M 65.253125 147.440598 
-L 82.253125 147.440598 
-L 99.253125 147.440598 
+     <path d="M 65.253125 146.720598 
+L 82.253125 146.720598 
+L 99.253125 146.720598 
 " style="fill: none; stroke-dasharray: 15,12; stroke-dashoffset: 0; stroke: #7279ec; stroke-width: 3"/>
     </g>
     <g id="g-equipes-text_6">
-     <text style="font-size: 17px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="112.853125" y="153.390598" transform="rotate(-0 112.853125 153.390598)">Saúde da Família + Atenção Primária (teto)</text>
+     <text style="font-size: 17px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="112.853125" y="152.670598" transform="rotate(-0 112.853125 152.670598)">Saúde da Família + Atenção Primária (teto)</text>
     </g>
     <g id="g-equipes-line2d_60">
-     <path d="M 65.253125 173.621927 
-L 82.253125 173.621927 
-L 99.253125 173.621927 
+     <path d="M 65.253125 172.901927 
+L 82.253125 172.901927 
+L 99.253125 172.901927 
 " style="fill: none; stroke: #1f2be0; stroke-width: 3; stroke-linecap: square"/>
     </g>
     <g id="g-equipes-text_7">
-     <text style="font-size: 17px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="112.853125" y="179.571927" transform="rotate(-0 112.853125 179.571927)">só Saúde da Família</text>
+     <text style="font-size: 17px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="112.853125" y="178.851927" transform="rotate(-0 112.853125 178.851927)">só Saúde da Família</text>
     </g>
    </g>
   </g>
   <g id="g-equipes-axes_2">
    <g id="g-equipes-patch_5">
-    <path d="M 55.053125 423.165187 
-L 1003.653125 423.165187 
-L 1003.653125 253.306464 
-L 55.053125 253.306464 
-L 55.053125 423.165187 
+    <path d="M 55.053125 422.445187 
+L 1003.653125 422.445187 
+L 1003.653125 252.586464 
+L 55.053125 252.586464 
+L 55.053125 422.445187 
 z
 " style="fill: none"/>
    </g>
    <g id="g-equipes-matplotlib.axis_3">
     <g id="g-equipes-xtick_25">
      <g id="g-equipes-line2d_61">
-      <path d="M 98.171307 423.165187 
-L 98.171307 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 98.171307 422.445187 
+L 98.171307 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_62">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="98.171307" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="98.171307" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_8">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(82.927557 447.364016)">jan</text>
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(72.721307 471.367922)">2023</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(82.927557 446.644016)">jan</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(72.721307 470.647922)">2023</text>
      </g>
     </g>
     <g id="g-equipes-xtick_26">
      <g id="g-equipes-line2d_63">
-      <path d="M 135.665378 423.165187 
-L 135.665378 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 135.665378 422.445187 
+L 135.665378 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_64">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="135.665378" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="135.665378" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_9">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="135.665378" y="445.362062" transform="rotate(-0 135.665378 445.362062)">fev</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="135.665378" y="444.642062" transform="rotate(-0 135.665378 444.642062)">fev</text>
      </g>
     </g>
     <g id="g-equipes-xtick_27">
      <g id="g-equipes-line2d_65">
-      <path d="M 173.159449 423.165187 
-L 173.159449 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 173.159449 422.445187 
+L 173.159449 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_66">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="173.159449" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="173.159449" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_10">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="173.159449" y="445.3605" transform="rotate(-0 173.159449 445.3605)">mar</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="173.159449" y="444.6405" transform="rotate(-0 173.159449 444.6405)">mar</text>
      </g>
     </g>
     <g id="g-equipes-xtick_28">
      <g id="g-equipes-line2d_67">
-      <path d="M 210.65352 423.165187 
-L 210.65352 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 210.65352 422.445187 
+L 210.65352 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_68">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="210.65352" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="210.65352" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_11">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="210.65352" y="445.362062" transform="rotate(-0 210.65352 445.362062)">abr</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="210.65352" y="444.642062" transform="rotate(-0 210.65352 444.642062)">abr</text>
      </g>
     </g>
     <g id="g-equipes-xtick_29">
      <g id="g-equipes-line2d_69">
-      <path d="M 248.147591 423.165187 
-L 248.147591 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 248.147591 422.445187 
+L 248.147591 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_70">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="248.147591" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="248.147591" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_12">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="248.147591" y="445.362062" transform="rotate(-0 248.147591 445.362062)">mai</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="248.147591" y="444.642062" transform="rotate(-0 248.147591 444.642062)">mai</text>
      </g>
     </g>
     <g id="g-equipes-xtick_30">
      <g id="g-equipes-line2d_71">
-      <path d="M 285.641663 423.165187 
-L 285.641663 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 285.641663 422.445187 
+L 285.641663 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_72">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="285.641663" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="285.641663" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_13">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="285.641663" y="445.362062" transform="rotate(-0 285.641663 445.362062)">jun</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="285.641663" y="444.642062" transform="rotate(-0 285.641663 444.642062)">jun</text>
      </g>
     </g>
     <g id="g-equipes-xtick_31">
      <g id="g-equipes-line2d_73">
-      <path d="M 323.135734 423.165187 
-L 323.135734 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 323.135734 422.445187 
+L 323.135734 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_74">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="323.135734" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="323.135734" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_14">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="323.135734" y="445.362062" transform="rotate(-0 323.135734 445.362062)">jul</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="323.135734" y="444.642062" transform="rotate(-0 323.135734 444.642062)">jul</text>
      </g>
     </g>
     <g id="g-equipes-xtick_32">
      <g id="g-equipes-line2d_75">
-      <path d="M 360.629805 423.165187 
-L 360.629805 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 360.629805 422.445187 
+L 360.629805 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_76">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="360.629805" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="360.629805" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_15">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="360.629805" y="445.3605" transform="rotate(-0 360.629805 445.3605)">ago</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="360.629805" y="444.6405" transform="rotate(-0 360.629805 444.6405)">ago</text>
      </g>
     </g>
     <g id="g-equipes-xtick_33">
      <g id="g-equipes-line2d_77">
-      <path d="M 398.123876 423.165187 
-L 398.123876 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 398.123876 422.445187 
+L 398.123876 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_78">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="398.123876" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="398.123876" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_16">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="398.123876" y="445.3605" transform="rotate(-0 398.123876 445.3605)">set</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="398.123876" y="444.6405" transform="rotate(-0 398.123876 444.6405)">set</text>
      </g>
     </g>
     <g id="g-equipes-xtick_34">
      <g id="g-equipes-line2d_79">
-      <path d="M 435.617947 423.165187 
-L 435.617947 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 435.617947 422.445187 
+L 435.617947 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_80">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="435.617947" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="435.617947" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_17">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="435.617947" y="445.3605" transform="rotate(-0 435.617947 445.3605)">out</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="435.617947" y="444.6405" transform="rotate(-0 435.617947 444.6405)">out</text>
      </g>
     </g>
     <g id="g-equipes-xtick_35">
      <g id="g-equipes-line2d_81">
-      <path d="M 473.112018 423.165187 
-L 473.112018 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 473.112018 422.445187 
+L 473.112018 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_82">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="473.112018" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="473.112018" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_18">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="473.112018" y="445.3605" transform="rotate(-0 473.112018 445.3605)">nov</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="473.112018" y="444.6405" transform="rotate(-0 473.112018 444.6405)">nov</text>
      </g>
     </g>
     <g id="g-equipes-xtick_36">
      <g id="g-equipes-line2d_83">
-      <path d="M 510.606089 423.165187 
-L 510.606089 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 510.606089 422.445187 
+L 510.606089 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_84">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="510.606089" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="510.606089" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_19">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="510.606089" y="445.362062" transform="rotate(-0 510.606089 445.362062)">dez</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="510.606089" y="444.642062" transform="rotate(-0 510.606089 444.642062)">dez</text>
      </g>
     </g>
     <g id="g-equipes-xtick_37">
      <g id="g-equipes-line2d_85">
-      <path d="M 548.100161 423.165187 
-L 548.100161 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 548.100161 422.445187 
+L 548.100161 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_86">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="548.100161" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="548.100161" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_20">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(532.856411 447.364016)">jan</text>
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(522.650161 471.367922)">2024</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(532.856411 446.644016)">jan</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; fill: #1f2be0" transform="translate(522.650161 470.647922)">2024</text>
      </g>
     </g>
     <g id="g-equipes-xtick_38">
      <g id="g-equipes-line2d_87">
-      <path d="M 585.594232 423.165187 
-L 585.594232 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 585.594232 422.445187 
+L 585.594232 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_88">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="585.594232" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="585.594232" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_21">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="585.594232" y="445.362062" transform="rotate(-0 585.594232 445.362062)">fev</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="585.594232" y="444.642062" transform="rotate(-0 585.594232 444.642062)">fev</text>
      </g>
     </g>
     <g id="g-equipes-xtick_39">
      <g id="g-equipes-line2d_89">
-      <path d="M 623.088303 423.165187 
-L 623.088303 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 623.088303 422.445187 
+L 623.088303 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_90">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="623.088303" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="623.088303" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_22">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="623.088303" y="445.3605" transform="rotate(-0 623.088303 445.3605)">mar</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="623.088303" y="444.6405" transform="rotate(-0 623.088303 444.6405)">mar</text>
      </g>
     </g>
     <g id="g-equipes-xtick_40">
      <g id="g-equipes-line2d_91">
-      <path d="M 660.582374 423.165187 
-L 660.582374 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 660.582374 422.445187 
+L 660.582374 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_92">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="660.582374" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="660.582374" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_23">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="660.582374" y="445.362062" transform="rotate(-0 660.582374 445.362062)">abr</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="660.582374" y="444.642062" transform="rotate(-0 660.582374 444.642062)">abr</text>
      </g>
     </g>
     <g id="g-equipes-xtick_41">
      <g id="g-equipes-line2d_93">
-      <path d="M 698.076445 423.165187 
-L 698.076445 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 698.076445 422.445187 
+L 698.076445 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_94">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="698.076445" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="698.076445" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_24">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="698.076445" y="445.362062" transform="rotate(-0 698.076445 445.362062)">mai</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="698.076445" y="444.642062" transform="rotate(-0 698.076445 444.642062)">mai</text>
      </g>
     </g>
     <g id="g-equipes-xtick_42">
      <g id="g-equipes-line2d_95">
-      <path d="M 735.570516 423.165187 
-L 735.570516 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 735.570516 422.445187 
+L 735.570516 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_96">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="735.570516" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="735.570516" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_25">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="735.570516" y="445.362062" transform="rotate(-0 735.570516 445.362062)">jun</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="735.570516" y="444.642062" transform="rotate(-0 735.570516 444.642062)">jun</text>
      </g>
     </g>
     <g id="g-equipes-xtick_43">
      <g id="g-equipes-line2d_97">
-      <path d="M 773.064587 423.165187 
-L 773.064587 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 773.064587 422.445187 
+L 773.064587 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_98">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="773.064587" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="773.064587" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_26">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="773.064587" y="445.362062" transform="rotate(-0 773.064587 445.362062)">jul</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="773.064587" y="444.642062" transform="rotate(-0 773.064587 444.642062)">jul</text>
      </g>
     </g>
     <g id="g-equipes-xtick_44">
      <g id="g-equipes-line2d_99">
-      <path d="M 810.558659 423.165187 
-L 810.558659 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 810.558659 422.445187 
+L 810.558659 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_100">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="810.558659" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="810.558659" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_27">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="810.558659" y="445.3605" transform="rotate(-0 810.558659 445.3605)">ago</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="810.558659" y="444.6405" transform="rotate(-0 810.558659 444.6405)">ago</text>
      </g>
     </g>
     <g id="g-equipes-xtick_45">
      <g id="g-equipes-line2d_101">
-      <path d="M 848.05273 423.165187 
-L 848.05273 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 848.05273 422.445187 
+L 848.05273 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_102">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="848.05273" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="848.05273" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_28">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="848.05273" y="445.3605" transform="rotate(-0 848.05273 445.3605)">set</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="848.05273" y="444.6405" transform="rotate(-0 848.05273 444.6405)">set</text>
      </g>
     </g>
     <g id="g-equipes-xtick_46">
      <g id="g-equipes-line2d_103">
-      <path d="M 885.546801 423.165187 
-L 885.546801 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 885.546801 422.445187 
+L 885.546801 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_104">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="885.546801" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="885.546801" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_29">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="885.546801" y="445.3605" transform="rotate(-0 885.546801 445.3605)">out</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="885.546801" y="444.6405" transform="rotate(-0 885.546801 444.6405)">out</text>
      </g>
     </g>
     <g id="g-equipes-xtick_47">
      <g id="g-equipes-line2d_105">
-      <path d="M 923.040872 423.165187 
-L 923.040872 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 923.040872 422.445187 
+L 923.040872 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_106">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="923.040872" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="923.040872" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_30">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="923.040872" y="445.3605" transform="rotate(-0 923.040872 445.3605)">nov</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="923.040872" y="444.6405" transform="rotate(-0 923.040872 444.6405)">nov</text>
      </g>
     </g>
     <g id="g-equipes-xtick_48">
      <g id="g-equipes-line2d_107">
-      <path d="M 960.534943 423.165187 
-L 960.534943 253.306464 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 960.534943 422.445187 
+L 960.534943 252.586464 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_108">
       <g>
-       <use xlink:href="#g-equipes-m2c8a83a63a" x="960.534943" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m2c8a83a63a" x="960.534943" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_31">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="960.534943" y="445.362062" transform="rotate(-0 960.534943 445.362062)">dez</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="960.534943" y="444.642062" transform="rotate(-0 960.534943 444.642062)">dez</text>
      </g>
     </g>
    </g>
    <g id="g-equipes-matplotlib.axis_4">
     <g id="g-equipes-ytick_5">
      <g id="g-equipes-line2d_109">
-      <path d="M 55.053125 423.165187 
-L 1003.653125 423.165187 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 422.445187 
+L 1003.653125 422.445187 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_110">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="423.165187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="422.445187" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_32">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="430.762844" transform="rotate(-0 48.053125 430.762844)">0</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="430.042844" transform="rotate(-0 48.053125 430.042844)">0</text>
      </g>
     </g>
     <g id="g-equipes-ytick_6">
      <g id="g-equipes-line2d_111">
-      <path d="M 55.053125 361.240753 
-L 1003.653125 361.240753 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 360.520753 
+L 1003.653125 360.520753 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_112">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="361.240753" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="360.520753" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_33">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="368.838409" transform="rotate(-0 48.053125 368.838409)">5</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="368.118409" transform="rotate(-0 48.053125 368.118409)">5</text>
      </g>
     </g>
     <g id="g-equipes-ytick_7">
      <g id="g-equipes-line2d_113">
-      <path d="M 55.053125 299.316319 
-L 1003.653125 299.316319 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 55.053125 298.596319 
+L 1003.653125 298.596319 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="g-equipes-line2d_114">
       <g>
-       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="299.316319" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
+       <use xlink:href="#g-equipes-m3e3eea14b5" x="55.053125" y="298.596319" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="g-equipes-text_34">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="306.913975" transform="rotate(-0 48.053125 306.913975)">10</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="48.053125" y="306.193975" transform="rotate(-0 48.053125 306.193975)">10</text>
      </g>
     </g>
    </g>
    <g id="g-equipes-line2d_115">
-    <path d="M 98.171307 317.7698 
-L 135.665378 305.508762 
-L 173.159449 311.825055 
-L 210.65352 302.660238 
-L 248.147591 319.627533 
-L 285.641663 314.797427 
-L 323.135734 308.976531 
-L 360.629805 328.916198 
-L 398.123876 322.599906 
-L 435.617947 319.132138 
-L 473.112018 328.420803 
-L 510.606089 320.122929 
-L 548.100161 335.232491 
-L 585.594232 326.439221 
-L 623.088303 310.462717 
-L 660.582374 292.504631 
-L 698.076445 313.311241 
-L 735.570516 310.462717 
-L 773.064587 319.132138 
-L 810.558659 311.825055 
-L 848.05273 308.481135 
-L 885.546801 313.806636 
-L 923.040872 314.797427 
-L 960.534943 321.11372 
-" clip-path="url(#g-equipes-p737a41af12)" style="fill: none; stroke: #1f2be0; stroke-width: 3; stroke-linecap: square"/>
+    <path d="M 98.171307 317.0498 
+L 135.665378 304.788762 
+L 173.159449 311.105055 
+L 210.65352 301.940238 
+L 248.147591 318.907533 
+L 285.641663 314.077427 
+L 323.135734 308.256531 
+L 360.629805 328.196198 
+L 398.123876 321.879906 
+L 435.617947 318.412138 
+L 473.112018 327.700803 
+L 510.606089 319.402929 
+L 548.100161 334.512491 
+L 585.594232 325.719221 
+L 623.088303 309.742717 
+L 660.582374 291.784631 
+L 698.076445 312.591241 
+L 735.570516 309.742717 
+L 773.064587 318.412138 
+L 810.558659 311.105055 
+L 848.05273 307.761135 
+L 885.546801 313.086636 
+L 923.040872 314.077427 
+L 960.534943 320.39372 
+" clip-path="url(#g-equipes-p604bcde06e)" style="fill: none; stroke: #1f2be0; stroke-width: 3; stroke-linecap: square"/>
     <defs>
      <path id="g-equipes-mbe140f391b" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
@@ -3863,54 +3868,54 @@ C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
 " style="stroke: #1f2be0"/>
     </defs>
-    <g clip-path="url(#g-equipes-p737a41af12)">
-     <use xlink:href="#g-equipes-mbe140f391b" x="98.171307" y="317.7698" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="135.665378" y="305.508762" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="173.159449" y="311.825055" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="210.65352" y="302.660238" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="248.147591" y="319.627533" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="285.641663" y="314.797427" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="323.135734" y="308.976531" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="360.629805" y="328.916198" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="398.123876" y="322.599906" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="435.617947" y="319.132138" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="473.112018" y="328.420803" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="510.606089" y="320.122929" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="548.100161" y="335.232491" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="585.594232" y="326.439221" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="623.088303" y="310.462717" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="660.582374" y="292.504631" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="698.076445" y="313.311241" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="735.570516" y="310.462717" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="773.064587" y="319.132138" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="810.558659" y="311.825055" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="848.05273" y="308.481135" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="885.546801" y="313.806636" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="923.040872" y="314.797427" style="fill: #1f2be0; stroke: #1f2be0"/>
-     <use xlink:href="#g-equipes-mbe140f391b" x="960.534943" y="321.11372" style="fill: #1f2be0; stroke: #1f2be0"/>
+    <g clip-path="url(#g-equipes-p604bcde06e)">
+     <use xlink:href="#g-equipes-mbe140f391b" x="98.171307" y="317.0498" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="135.665378" y="304.788762" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="173.159449" y="311.105055" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="210.65352" y="301.940238" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="248.147591" y="318.907533" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="285.641663" y="314.077427" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="323.135734" y="308.256531" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="360.629805" y="328.196198" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="398.123876" y="321.879906" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="435.617947" y="318.412138" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="473.112018" y="327.700803" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="510.606089" y="319.402929" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="548.100161" y="334.512491" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="585.594232" y="325.719221" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="623.088303" y="309.742717" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="660.582374" y="291.784631" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="698.076445" y="312.591241" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="735.570516" y="309.742717" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="773.064587" y="318.412138" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="810.558659" y="311.105055" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="848.05273" y="307.761135" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="885.546801" y="313.086636" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="923.040872" y="314.077427" style="fill: #1f2be0; stroke: #1f2be0"/>
+     <use xlink:href="#g-equipes-mbe140f391b" x="960.534943" y="320.39372" style="fill: #1f2be0; stroke: #1f2be0"/>
     </g>
    </g>
    <g id="g-equipes-patch_6">
-    <path d="M 55.053125 423.165187 
-L 55.053125 253.306464 
+    <path d="M 55.053125 422.445187 
+L 55.053125 252.586464 
 " style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="g-equipes-patch_7">
-    <path d="M 55.053125 423.165187 
-L 1003.653125 423.165187 
+    <path d="M 55.053125 422.445187 
+L 1003.653125 422.445187 
 " style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="g-equipes-text_35">
-    <text style="font-size: 18px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="55.053125" y="247.306464" transform="rotate(-0 55.053125 247.306464)">internações evitáveis por 10 mil habitantes, no mês</text>
+    <text style="font-size: 18px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="55.053125" y="246.586464" transform="rotate(-0 55.053125 246.586464)">internações sensíveis à APS por 10 mil habitantes, por mês</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="g-equipes-pbf4acea20d">
-   <rect x="55.053125" y="23.997187" width="948.6" height="169.858723"/>
+  <clipPath id="g-equipes-pfa107aabfa">
+   <rect x="55.053125" y="23.277187" width="948.6" height="169.858723"/>
   </clipPath>
-  <clipPath id="g-equipes-p737a41af12">
-   <rect x="55.053125" y="253.306464" width="948.6" height="169.858723"/>
+  <clipPath id="g-equipes-p604bcde06e">
+   <rect x="55.053125" y="252.586464" width="948.6" height="169.858723"/>
   </clipPath>
  </defs>
 </svg>
@@ -3918,25 +3923,25 @@ L 1003.653125 423.165187
   <div class="r-fonte rv" style="--d:4">cobertura = equipes × 3.450 pessoas ÷ 254.857 habitantes (estimativa) · CNES e SIH-SUS</div>
 </section>
 
-<section class="slide s-recom" data-part="4" data-notes="O que levar para a gestão. Três recomendações: priorizar o acompanhamento de hipertensos e cardiopatas a partir dos 40 anos, porque AVC e insuficiência cardíaca lideram; tratar a saúde da criança pequena como frente própria, por causa de bronquiolite e asma; e pactuar com os hospitais a qualidade do registro, porque quase todo AVC chega sem tipo. E três limites: a cobertura é estimada, não a população cadastrada; a produção da atenção básica está no SISAB, que não usamos; e só 62% das internações têm bairro identificado, então o mapa por bairro ainda é parcial.">
-  <h2 class="h-m rv" style="--d:1">O que levar para a gestão</h2>
+<section class="slide s-recom" data-part="4" data-notes="Recomendações: reforçar o acompanhamento de pessoas com hipertensão e doença cardíaca a partir dos 40 anos, porque o AVC e a insuficiência cardíaca são as causas mais frequentes; tratar a saúde da criança de até 4 anos como prioridade própria, por causa da bronquiolite e da asma; e discutir com os hospitais a qualidade do registro do diagnóstico de AVC. Limitações: a cobertura é estimada pelo parâmetro de 3.450 pessoas por equipe, e não pela população cadastrada; a produção da APS fica no SISAB, que não tem microdados públicos por unidade; e o bairro de residência foi identificado em 62% das internações.">
+  <h2 class="h-m rv" style="--d:1">Recomendações e limitações</h2>
   <div class="recom">
     <div class="rc-col">
       <span class="kicker rv" style="--d:2">Recomendações</span>
-      <div class="rc rv" style="--d:3"><b>Hipertensos e cardiopatas 40+</b><span>AVC e insuficiência cardíaca lideram as internações evitáveis</span></div>
-      <div class="rc rv" style="--d:4"><b>Criança de 0 a 4 anos</b><span>bronquiolite e asma: frente própria na atenção básica</span></div>
-      <div class="rc rv" style="--d:5"><b>Qualidade do registro</b><span>91% dos AVC sem tipo: pactuar com os hospitais</span></div>
+      <div class="rc rv" style="--d:3"><b>Hipertensão e doença cardíaca a partir dos 40 anos</b><span>AVC e insuficiência cardíaca são as causas mais frequentes.</span></div>
+      <div class="rc rv" style="--d:4"><b>Saúde da criança de até 4 anos</b><span>Bronquiolite e asma concentram as internações nessa idade.</span></div>
+      <div class="rc rv" style="--d:5"><b>Registro do diagnóstico de AVC</b><span>91% sem tipo informado; tema a discutir com os hospitais.</span></div>
     </div>
     <div class="rc-col limites">
-      <span class="kicker rv" style="--d:6">Limites</span>
-      <div class="rc rv" style="--d:7"><b>Cobertura estimada</b><span>3.450 pessoas por equipe, não a população cadastrada</span></div>
-      <div class="rc rv" style="--d:8"><b>Produção da atenção básica</b><span>está no SISAB, sem microdados públicos por unidade</span></div>
-      <div class="rc rv" style="--d:9"><b>Bairro parcial</b><span>62% das internações com bairro identificado</span></div>
+      <span class="kicker rv" style="--d:6">Limitações</span>
+      <div class="rc rv" style="--d:7"><b>Cobertura estimada</b><span>Parâmetro de 3.450 pessoas por equipe, não a população cadastrada.</span></div>
+      <div class="rc rv" style="--d:8"><b>Produção da APS</b><span>Registrada no SISAB, sem microdados públicos por unidade.</span></div>
+      <div class="rc rv" style="--d:9"><b>Bairro de residência</b><span>Identificado em 62% das internações.</span></div>
     </div>
   </div>
 </section>
 
-<section class="slide s-fim" data-part="4" data-notes="Agradecer e abrir para perguntas. Lembrar que o material de apoio, logo depois deste slide, tem os esquemas, o pipeline e o SQL com o resultado de cada consulta.">
+<section class="slide s-fim" data-part="4" data-notes="Agradecer e abrir para perguntas. O material de apoio, a partir do próximo slide, traz os esquemas, o pipeline e o SQL de cada consulta com o resultado.">
   <svg class="glitch" viewBox="0 0 120 840"><rect x="60" y="0" width="60" height="12"/><rect x="24" y="20" width="96" height="6"/><rect x="48" y="40" width="72" height="6"/><rect x="72" y="60" width="48" height="12"/><rect x="96" y="80" width="24" height="6"/><rect x="66" y="100" width="54" height="6"/><rect x="60" y="120" width="60" height="12"/><rect x="0" y="140" width="120" height="6"/><rect x="24" y="160" width="96" height="6"/><rect x="48" y="180" width="72" height="12"/><rect x="96" y="200" width="24" height="6"/><rect x="96" y="220" width="24" height="6"/><rect x="12" y="240" width="108" height="12"/><rect x="60" y="260" width="60" height="6"/><rect x="0" y="280" width="120" height="6"/><rect x="72" y="300" width="48" height="12"/><rect x="48" y="320" width="72" height="6"/><rect x="72" y="340" width="48" height="6"/><rect x="96" y="360" width="24" height="12"/><rect x="12" y="380" width="108" height="6"/><rect x="90" y="400" width="30" height="6"/><rect x="0" y="420" width="120" height="12"/><rect x="24" y="440" width="96" height="6"/><rect x="48" y="460" width="72" height="6"/><rect x="72" y="480" width="48" height="12"/><rect x="108" y="500" width="12" height="6"/><rect x="12" y="520" width="108" height="6"/><rect x="60" y="540" width="60" height="12"/><rect x="0" y="560" width="120" height="6"/><rect x="24" y="580" width="96" height="6"/><rect x="84" y="600" width="36" height="12"/><rect x="72" y="620" width="48" height="6"/><rect x="96" y="640" width="24" height="6"/><rect x="12" y="660" width="108" height="12"/><rect x="60" y="680" width="60" height="6"/><rect x="60" y="700" width="60" height="6"/><rect x="24" y="720" width="96" height="12"/><rect x="48" y="740" width="72" height="6"/><rect x="72" y="760" width="48" height="6"/><rect x="96" y="780" width="24" height="12"/><rect x="66" y="800" width="54" height="6"/><rect x="60" y="820" width="60" height="6"/></svg>
   <div class="fim-txt">
     <h2 class="h-xl rv" style="--d:1">Obrigado<em>.</em></h2>
@@ -3947,7 +3952,7 @@ L 1003.653125 423.165187
 </section>
 
 
-<section class="slide s-divisor" data-part="5" data-notes="Material de apoio para as perguntas: esquemas, pipeline e o SQL de cada consulta com o resultado em tabela.">
+<section class="slide s-divisor" data-part="5" data-notes="Material de apoio: esquemas, pipeline e o SQL de cada consulta, com o resultado em tabela.">
   <svg class="glitch" viewBox="0 0 120 840"><rect x="60" y="0" width="60" height="12"/><rect x="24" y="20" width="96" height="6"/><rect x="48" y="40" width="72" height="6"/><rect x="72" y="60" width="48" height="12"/><rect x="96" y="80" width="24" height="6"/><rect x="66" y="100" width="54" height="6"/><rect x="60" y="120" width="60" height="12"/><rect x="0" y="140" width="120" height="6"/><rect x="24" y="160" width="96" height="6"/><rect x="48" y="180" width="72" height="12"/><rect x="96" y="200" width="24" height="6"/><rect x="96" y="220" width="24" height="6"/><rect x="12" y="240" width="108" height="12"/><rect x="60" y="260" width="60" height="6"/><rect x="0" y="280" width="120" height="6"/><rect x="72" y="300" width="48" height="12"/><rect x="48" y="320" width="72" height="6"/><rect x="72" y="340" width="48" height="6"/><rect x="96" y="360" width="24" height="12"/><rect x="12" y="380" width="108" height="6"/><rect x="90" y="400" width="30" height="6"/><rect x="0" y="420" width="120" height="12"/><rect x="24" y="440" width="96" height="6"/><rect x="48" y="460" width="72" height="6"/><rect x="72" y="480" width="48" height="12"/><rect x="108" y="500" width="12" height="6"/><rect x="12" y="520" width="108" height="6"/><rect x="60" y="540" width="60" height="12"/><rect x="0" y="560" width="120" height="6"/><rect x="24" y="580" width="96" height="6"/><rect x="84" y="600" width="36" height="12"/><rect x="72" y="620" width="48" height="6"/><rect x="96" y="640" width="24" height="6"/><rect x="12" y="660" width="108" height="12"/><rect x="60" y="680" width="60" height="6"/><rect x="60" y="700" width="60" height="6"/><rect x="24" y="720" width="96" height="12"/><rect x="48" y="740" width="72" height="6"/><rect x="72" y="760" width="48" height="6"/><rect x="96" y="780" width="24" height="12"/><rect x="66" y="800" width="54" height="6"/><rect x="60" y="820" width="60" height="6"/></svg>
   <span class="div-n rv" style="--d:1">A</span>
   <h2 class="h-l rv" style="--d:2">Material de apoio</h2>
@@ -3989,7 +3994,7 @@ L 1003.653125 423.165187
 </section>
 <section class="slide s-sql" data-part="5" data-notes="Consulta 2 · drill-down no diagnóstico, nível 1 (grupo ICSAP): SQL executado no DuckDB e resultado em tabela (19 linhas).">
 <h2 class="h-s">Consulta 2 · drill-down no diagnóstico, nível 1 (grupo ICSAP)</h2><div class="sqlw" style="--sqlfs:15px"><pre><span class="cm">-- Consulta 2 (drill-down no diagnóstico), nível 1: grupo ICSAP</span>
-<span class="cm">-- Pergunta: entre as ICSAP de residentes de São Carlos internados em 2023–2024, quais grupos de condições mais pesam?</span>
+<span class="cm">-- Pergunta: entre as ICSAP de residentes de São Carlos internados em 2023 e 2024, quais grupos de condições mais pesam?</span>
 <span class="kw">SELECT</span> g.grupo_icsap, <span class="kw">SUM</span>(f.qtd_internacoes) <span class="kw">AS</span> internacoes,
        <span class="kw">ROUND</span>(100.0 * <span class="kw">SUM</span>(f.qtd_internacoes) / <span class="kw">SUM</span>(<span class="kw">SUM</span>(f.qtd_internacoes)) <span class="kw">OVER</span> (), 1) <span class="kw">AS</span> pct
 <span class="kw">FROM</span> fato_internacao f
@@ -4024,7 +4029,7 @@ L 1003.653125 423.165187
 </section>
 <section class="slide s-sql" data-part="5" data-notes="Consulta 3 · drill-down nos procedimentos, nível 1 (grupo): SQL executado no DuckDB e resultado em tabela (6 linhas).">
 <h2 class="h-s">Consulta 3 · drill-down nos procedimentos, nível 1 (grupo)</h2><div class="sqlw" style="--sqlfs:15px"><pre><span class="cm">-- Consulta 3 (drill-down nos procedimentos), nível 1: grupo SIGTAP</span>
-<span class="cm">-- Pergunta: que tipos de procedimento ambulatorial os estabelecimentos de São Carlos mais realizaram em 2023–2024</span>
+<span class="cm">-- Pergunta: que tipos de procedimento ambulatorial os estabelecimentos de São Carlos mais realizaram em 2023 e 2024</span>
 <span class="cm">-- (quantidade aprovada e valor aprovado, pelo mês de processamento do SIA)?</span>
 <span class="kw">SELECT</span> p.grupo_cod, p.grupo, <span class="kw">SUM</span>(f.qtd_aprovada) <span class="kw">AS</span> qtd_aprovada, <span class="kw">SUM</span>(f.valor_aprovado) <span class="kw">AS</span> valor_aprovado,
        <span class="kw">ROUND</span>(100.0 * <span class="kw">SUM</span>(f.qtd_aprovada) / <span class="kw">SUM</span>(<span class="kw">SUM</span>(f.qtd_aprovada)) <span class="kw">OVER</span> (), 1) <span class="kw">AS</span> pct_qtd
@@ -4124,7 +4129,7 @@ top10 <span class="kw">AS</span> (<span class="kw">SELECT</span> categoria_cod, 
 </section>
 <section class="slide s-sql" data-part="5" data-notes="Consulta 5 · pivot, doença × faixa etária: SQL executado no DuckDB e resultado em tabela (10 linhas).">
 <h2 class="h-s">Consulta 5 · pivot, doença × faixa etária</h2><div class="sqlw" style="--sqlfs:15px"><pre><span class="cm">-- Consulta 5 (pivot), visão 1: linhas = doença (top 10 categorias da CID-10 entre as ICSAP), colunas = faixa etária</span>
-<span class="cm">-- Pergunta: como as ICSAP de residentes de São Carlos internados em 2023–2024 se distribuem entre as principais</span>
+<span class="cm">-- Pergunta: como as ICSAP de residentes de São Carlos internados em 2023 e 2024 se distribuem entre as principais</span>
 <span class="cm">-- doenças e as faixas etárias?</span>
 <span class="kw">WITH</span> base <span class="kw">AS</span> (
     <span class="kw">SELECT</span> g.categoria_cod || &#x27; &#x27; || g.categoria <span class="kw">AS</span> doenca, p.faixa_etaria, f.qtd_internacoes
@@ -4156,7 +4161,7 @@ top10 <span class="kw">AS</span> (<span class="kw">SELECT</span> doenca <span cl
 </section>
 <section class="slide s-sql" data-part="5" data-notes="Consulta 6 · drill-across (equipes × internações, por ano e mês): SQL executado no DuckDB e resultado em tabela (24 linhas).">
 <h2 class="h-s">Consulta 6 · drill-across (equipes × internações, por ano e mês) · SQL</h2><div class="sqlw largo" style="--sqlfs:14px"><pre><span class="cm">-- Consulta 6 (drill-across: fato_equipe_ativa_mensal × fato_internacao, pelo mês conforme)</span>
-<span class="cm">-- Pergunta: mês a mês em 2023–2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam</span>
+<span class="cm">-- Pergunta: mês a mês em 2023 e 2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam</span>
 <span class="cm">-- ativas em São Carlos, qual a cobertura estimada (equipes × 3.450 pessoas ÷ população do Censo 2022) e qual a taxa</span>
 <span class="cm">-- de ICSAP de residentes por 10 mil habitantes?</span>
 <span class="cm">-- Cada fato é agregado separadamente por (ano, mês) e só depois os resultados são juntados.</span>
@@ -4195,10 +4200,10 @@ demanda <span class="kw">AS</span> (
 <section class="slide s-sql" data-part="5" data-notes="Consulta 6 · drill-across (equipes × internações, por ano e mês): SQL executado no DuckDB e resultado em tabela (24 linhas).">
 <h2 class="h-s">Consulta 6 · drill-across (equipes × internações, por ano e mês) · resultado</h2><div class="tabw largo" style="--tabfs:13px"><table><tr><th>ano</th><th>mes</th><th>equipes_esf</th><th>equipes_eap</th><th>cobertura_esf_pct</th><th>cobertura_esf_eap_pct</th><th>internacoes_icsap</th><th>icsap_por_10mil</th></tr><tr><td class="n">2023</td><td class="n">1</td><td class="n">23</td><td class="n">13</td><td class="n">31,1</td><td class="n">48,7</td><td class="n">217</td><td class="n">8,5</td></tr><tr><td class="n">2023</td><td class="n">2</td><td class="n">23</td><td class="n">13</td><td class="n">31,1</td><td class="n">48,7</td><td class="n">242</td><td class="n">9,5</td></tr><tr><td class="n">2023</td><td class="n">3</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">229</td><td class="n">9,0</td></tr><tr><td class="n">2023</td><td class="n">4</td><td class="n">23</td><td class="n">13</td><td class="n">31,1</td><td class="n">48,7</td><td class="n">248</td><td class="n">9,7</td></tr><tr><td class="n">2023</td><td class="n">5</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">213</td><td class="n">8,4</td></tr><tr><td class="n">2023</td><td class="n">6</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">223</td><td class="n">8,8</td></tr><tr><td class="n">2023</td><td class="n">7</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">235</td><td class="n">9,2</td></tr><tr><td class="n">2023</td><td class="n">8</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">194</td><td class="n">7,6</td></tr><tr><td class="n">2023</td><td class="n">9</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">207</td><td class="n">8,1</td></tr><tr><td class="n">2023</td><td class="n">10</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">214</td><td class="n">8,4</td></tr><tr><td class="n">2023</td><td class="n">11</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">195</td><td class="n">7,7</td></tr><tr><td class="n">2023</td><td class="n">12</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">212</td><td class="n">8,3</td></tr><tr><td class="n">2024</td><td class="n">1</td><td class="n">23</td><td class="n">12</td><td class="n">31,1</td><td class="n">47,4</td><td class="n">181</td><td class="n">7,1</td></tr><tr><td class="n">2024</td><td class="n">2</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">199</td><td class="n">7,8</td></tr><tr><td class="n">2024</td><td class="n">3</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">232</td><td class="n">9,1</td></tr><tr><td class="n">2024</td><td class="n">4</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">269</td><td class="n">10,6</td></tr><tr><td class="n">2024</td><td class="n">5</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">226</td><td class="n">8,9</td></tr><tr><td class="n">2024</td><td class="n">6</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">232</td><td class="n">9,1</td></tr><tr><td class="n">2024</td><td class="n">7</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">214</td><td class="n">8,4</td></tr><tr><td class="n">2024</td><td class="n">8</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">229</td><td class="n">9,0</td></tr><tr><td class="n">2024</td><td class="n">9</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">236</td><td class="n">9,3</td></tr><tr><td class="n">2024</td><td class="n">10</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">225</td><td class="n">8,8</td></tr><tr><td class="n">2024</td><td class="n">11</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">223</td><td class="n">8,8</td></tr><tr><td class="n">2024</td><td class="n">12</td><td class="n">23</td><td class="n">11</td><td class="n">31,1</td><td class="n">46</td><td class="n">210</td><td class="n">8,2</td></tr></table></div>
 </section>
-<section class="slide s-sql" data-part="5" data-notes="Consulta 7 · bairros de residência (resultado parcial: 62% com bairro): SQL executado no DuckDB e resultado em tabela (15 linhas).">
-<h2 class="h-s">Consulta 7 · bairros de residência (resultado parcial: 62% com bairro)</h2><div class="sqlw" style="--sqlfs:15px"><pre><span class="cm">-- Consulta 7 (extra; slice por território)</span>
+<section class="slide s-sql" data-part="5" data-notes="Consulta 7 · bairros de residência (resultado parcial, 62% com bairro): SQL executado no DuckDB e resultado em tabela (15 linhas).">
+<h2 class="h-s">Consulta 7 · bairros de residência (resultado parcial, 62% com bairro)</h2><div class="sqlw" style="--sqlfs:15px"><pre><span class="cm">-- Consulta 7 (extra; slice por território)</span>
 <span class="cm">-- Pergunta: em quais bairros de São Carlos moram as pessoas com mais internações sensíveis à atenção primária</span>
-<span class="cm">-- (residentes, internações de 2023–2024) e que parte das internações de cada bairro era evitável?</span>
+<span class="cm">-- (residentes, internações de 2023 e 2024) e que parte das internações de cada bairro era evitável?</span>
 <span class="cm">-- Medida: contagem de ICSAP (não é taxa: o IBGE não publica população por bairro para São Carlos)</span>
 <span class="cm">-- e % de ICSAP entre todas as internações do bairro, que não depende do tamanho do bairro.</span>
 <span class="kw">SELECT</span> l.bairro,
@@ -4226,7 +4231,7 @@ demanda <span class="kw">AS</span> (
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-01T21:59:06.959185</dc:date>
+    <dc:date>2026-12-01T22:07:31.613219</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -4326,7 +4331,7 @@ L 1130.522942 3.6
      </g>
     </g>
     <g id="g-bairros-text_5">
-     <text style="font-size: 15px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="856.521875" y="401.413656" transform="rotate(-0 856.521875 401.413656)">internações evitáveis, 2023–2024 (62% dos residentes com bairro identificado)</text>
+     <text style="font-size: 15px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="856.521875" y="401.413656" transform="rotate(-0 856.521875 401.413656)">internações sensíveis à APS, 2023 e 2024 (bairro identificado em 62% dos casos)</text>
     </g>
    </g>
    <g id="g-bairros-matplotlib.axis_2">
@@ -4363,13 +4368,13 @@ L 1130.522942 3.6
     <g id="g-bairros-ytick_6">
      <g id="g-bairros-line2d_14"/>
      <g id="g-bairros-text_11">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="518.221875" y="205.267595" transform="rotate(-0 518.221875 205.267595)">Vila Costa do Sol</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="518.221875" y="205.667595" transform="rotate(-0 518.221875 205.667595)">Jardim Tangará</text>
      </g>
     </g>
     <g id="g-bairros-ytick_7">
      <g id="g-bairros-line2d_15"/>
      <g id="g-bairros-text_12">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="518.221875" y="238.989909" transform="rotate(-0 518.221875 238.989909)">Jardim Tangará</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="518.221875" y="238.589909" transform="rotate(-0 518.221875 238.589909)">Vila Costa do Sol</text>
      </g>
     </g>
     <g id="g-bairros-ytick_8">
@@ -4520,7 +4525,7 @@ L 1191.321875 358.416
  </defs>
 </svg>
 </div>
-  <div class="alerta leve"><span class="al-num">62%</span><b>com bairro identificado</b><span>contagem, não taxa: não há população oficial por bairro</span></div>
+  <div class="alerta leve"><span class="al-num">62%</span><b>com bairro identificado</b><span>Contagem, e não taxa: não há população oficial por bairro.</span></div>
 </section>
 
 </main>
@@ -4533,7 +4538,7 @@ L 1191.321875 358.416
 /* ===========================================================
    PARTES DA APRESENTAÇÃO e integrantes (os nomes só aparecem na capa)
    =========================================================== */
-const PARTES = [{"titulo": "O problema", "pessoa": "Ivan Sardon"}, {"titulo": "Os dados", "pessoa": "Vinícius Morotti"}, {"titulo": "Respostas", "pessoa": "Germano Jorge"}, {"titulo": "Respostas e próximos passos", "pessoa": "Matheus Rodrigues"}, {"titulo": "Material de apoio", "pessoa": ""}];
+const PARTES = [{"titulo": "Contexto", "pessoa": "Ivan Sardon"}, {"titulo": "Dados", "pessoa": "Vinícius Morotti"}, {"titulo": "Resultados", "pessoa": "Germano Jorge"}, {"titulo": "Resultados e recomendações", "pessoa": "Matheus Rodrigues"}, {"titulo": "Material de apoio", "pessoa": ""}];
 
 /* ===========================================================
    CROMO DOS SLIDES: rótulo da parte e nº da página

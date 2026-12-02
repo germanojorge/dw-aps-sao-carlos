@@ -30,8 +30,8 @@ sys.dont_write_bytecode = True
 import graficos_tp2  # noqa: E402
 from numeros_dw import calcular  # noqa: E402
 
-PARTES = [("O problema", "Ivan Sardon"), ("Os dados", "Vinícius Morotti"), ("Respostas", "Germano Jorge"),
-          ("Respostas e próximos passos", "Matheus Rodrigues"), ("Material de apoio", "")]
+PARTES = [("Contexto", "Ivan Sardon"), ("Dados", "Vinícius Morotti"), ("Resultados", "Germano Jorge"),
+          ("Resultados e recomendações", "Matheus Rodrigues"), ("Material de apoio", "")]
 
 # ---------------------------------------------------------------- números
 N = calcular(DB)
@@ -169,7 +169,7 @@ saida.write_text(f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internações evitáveis em São Carlos – SCC0245 TP2</title>
+<title>Internações sensíveis à atenção primária em São Carlos (SCC0245, TP2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fontes}" rel="stylesheet">

@@ -1,5 +1,5 @@
 -- Consulta 5 (pivot), visão 1: linhas = doença (top 10 categorias da CID-10 entre as ICSAP), colunas = faixa etária
--- Pergunta: como as ICSAP de residentes de São Carlos internados em 2023–2024 se distribuem entre as principais
+-- Pergunta: como as ICSAP de residentes de São Carlos internados em 2023 e 2024 se distribuem entre as principais
 -- doenças e as faixas etárias?
 WITH base AS (
     SELECT g.categoria_cod || ' ' || g.categoria AS doenca, p.faixa_etaria, f.qtd_internacoes
