@@ -148,5 +148,8 @@ Prontos: SQL (criar/povoar/validar + 7 consultas), notebook executado, figuras, 
 (`esquemas/tp2/gen_tp2.py`), relatório (`relatorio/tp2/montar.py`, 6 páginas de corpo; números gerados do DW).
 Para refazer tudo: `etl/03_carregar_dw.py` → `notebook/ferramentas/montar_notebook_tp2.py --executar` →
 `esquemas/tp2/gen_tp2.py` → `relatorio/tp2/montar.py`. O .duckdb do TP2 não é versionado (81 MB; recria em 5 s).
-Falta: slides (skill frontend-slides, padrão cobalto), PDF único (slides + SQL), README, revisão final por subagente.
-Nº USP: `relatorio/tp2/integrantes.local.tex` (fora do git).
+Slides: `apresentacao/tp2/build_tp2.py` (pitch de 13 slides + 22 de apoio, estilo cobalto do TP1; números e gráficos do
+DW). Entrega: `entrega/montar_entrega.py` gera o PDF único (capa, índice, slides, SQL) e o zip com PDF único, relatório
+e HTML. PDFs e zip ficam fora do git (capa com nº USP, que vem de `relatorio/tp2/integrantes.local.tex`, também fora).
+Ordem para refazer a entrega: build_tp2.py → relatorio/tp2/montar.py → entrega/montar_entrega.py.
+Falta: README e revisão final por subagente.
