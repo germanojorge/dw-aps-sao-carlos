@@ -140,5 +140,13 @@ Achados: internações de residentes pela data de internação = 15.905 (2023) e
 por processamento no TP1. SIA com residência 999999 (ignorada, ~101 mil linhas) vai para o membro 0. Uma linha do SIA
 com idade 123 passa a "Ignorada" (dimensão vai de 0 a 120). 10 procedimentos não estão na SIGTAP 12/2024.
 
-Pendente: ViaCEP bloqueou depois de 1.300 de 1.733 CEPs (rodar `etl/02` de novo completa o cache); depois, carga
-final, consultas, diagramas (precisa `pacman -S graphviz`), relatório, slides e PDF único.
+Situação em 01/12/2026: carga final feita com 62,4% dos residentes com bairro. A ViaCEP bloqueou depois de 1.300 de
+1.733 CEPs e não voltou; o Germano decidiu seguir com o parcial (`etl/02 --aceitar-cep-pendente`; sem a opção, o script
+recusa). CEPs com sufixo 900-999 (caixa postal/agência, ex.: 13560-970 = Correios do Centro) contam como "Bairro não
+informado". A consulta 7 (bairros) é parcial e fica no apêndice, fora do pitch.
+Prontos: SQL (criar/povoar/validar + 7 consultas), notebook executado, figuras, C4 (Mermaid), estrelas/constelação
+(`esquemas/tp2/gen_tp2.py`), relatório (`relatorio/tp2/montar.py`, 6 páginas de corpo; números gerados do DW).
+Para refazer tudo: `etl/03_carregar_dw.py` → `notebook/ferramentas/montar_notebook_tp2.py --executar` →
+`esquemas/tp2/gen_tp2.py` → `relatorio/tp2/montar.py`. O .duckdb do TP2 não é versionado (81 MB; recria em 5 s).
+Falta: slides (skill frontend-slides, padrão cobalto), PDF único (slides + SQL), README, revisão final por subagente.
+Nº USP: `relatorio/tp2/integrantes.local.tex` (fora do git).

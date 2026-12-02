@@ -3,10 +3,12 @@
 Guarda só o necessário, em CSV UTF-8 separado por vírgula. Nada é recalculado se o arquivo já existe.
 O SIH publicável (staging_tp2/sih_rd_*.parquet) troca CEP por bairro e o nº da AIH por
 um número sequencial sorteado, e descarta a data de nascimento.
-Uso: python etl/02_extrair_referencias.py   (depois do 01)
+Uso: python etl/02_extrair_referencias.py [--aceitar-cep-pendente]   (depois do 01)
+Sem a opção, recusa gerar o SIH publicável enquanto houver CEP sem consulta.
 """
 import io
 import re
+import sys
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -19,6 +21,7 @@ import pandas as pd
 import requests
 
 MUN, MUN7 = "354890", "3548906"
+ACEITAR_PENDENTES = "--aceitar-cep-pendente" in sys.argv   # ViaCEP bloqueou: segue com o cache parcial
 MIN_BAIRRO = 20      # privacidade: bairros com menos internações que isso são agrupados
 DADOS = Path(__file__).resolve().parents[1] / "notebook" / "dados"
 REF, STG, PRIV, STG1 = DADOS / "referencia", DADOS / "staging_tp2", DADOS / "privado", DADOS / "staging"
@@ -170,8 +173,10 @@ def sih_publicavel():
     # só gera a versão publicável com todos os CEPs consultados, para não gravar bairro faltando em silêncio
     falta = duckdb.sql(f"select count(distinct CEP) from '{PRIV}/sih_rd_*.parquet' where MUNIC_RES='{MUN}' and "
                        f"regexp_full_match(CEP,'[0-9]{{8}}') and CEP not in (select cep from {cache})").fetchall()[0][0]
+    if falta and not ACEITAR_PENDENTES:
+        raise SystemExit(f"faltam {falta} CEPs no cache (use --aceitar-cep-pendente para seguir sem eles)")
     if falta:
-        raise SystemExit(f"faltam {falta} CEPs no cache")
+        print(f"AVISO: {falta} CEPs sem consulta ficam sem bairro (\"Bairro não informado\" no DW)")
     con = duckdb.connect()
     rd = f"'{PRIV}/sih_rd_*.parquet'"
     # nº da AIH -> número sequencial em ordem sorteada; a correspondência só existe em dados/privado
@@ -182,10 +187,11 @@ def sih_publicavel():
     # bairros com menos de MIN_BAIRRO internações de residentes em 2023-2024 viram "Outros bairros"
     con.sql(f"""CREATE TABLE cep AS
         WITH n AS (SELECT c.bairro, count(*) AS qtd FROM {rd} r JOIN {cache} c ON c.cep = r.CEP
-                   WHERE r.MUNIC_RES = '{MUN}' AND r.IDENT <> '5' AND c.situacao = 'ok'
+                   WHERE r.MUNIC_RES = '{MUN}' AND r.IDENT <> '5' AND c.situacao = 'ok' AND right(c.cep, 3) < '900'
                      AND r.DT_INTER BETWEEN '20230101' AND '20241231' GROUP BY 1)
         SELECT c.cep, CASE WHEN n.qtd >= {MIN_BAIRRO} THEN c.bairro ELSE 'Outros bairros' END AS bairro
-        FROM {cache} c LEFT JOIN n USING (bairro) WHERE c.situacao = 'ok'""")
+        FROM {cache} c LEFT JOIN n USING (bairro) WHERE c.situacao = 'ok'
+          AND right(c.cep, 3) < '900'""")   # sufixo 900-999: caixa postal, agência, grande usuário (não é endereço)
     for p in sorted(PRIV.glob("sih_rd_*.parquet")):
         con.sql(f"""COPY (
             SELECT m.ID_INTERNACAO, r.* EXCLUDE (N_AIH, CEP, NASC),
@@ -212,5 +218,10 @@ if __name__ == "__main__":
     se_faltar("cnes_tipo_unidade.csv", lambda: cnv("TP_ESTAB.CNV"))
     se_faltar("cnes_regiao_saude_sp.csv", lambda: cnv("SP_regsaud.cnv"))   # código = município
     se_faltar("api_cnes_estabelecimentos_tp2.csv", api_cnes)
-    ceps()
+    try:
+        ceps()
+    except SystemExit as e:
+        if not ACEITAR_PENDENTES:
+            raise
+        print(e)
     sih_publicavel()

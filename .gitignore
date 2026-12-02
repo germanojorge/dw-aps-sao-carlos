@@ -19,3 +19,5 @@ notebook/dados/privado/
 # nº USP dos integrantes: só local
 relatorio/tp2/integrantes.local.tex
 relatorio/tp2/latex/
+# DW do TP2: recriado em segundos por etl/03_carregar_dw.py (81 MB)
+notebook/dados/dw_aps_sao_carlos_tp2.duckdb
