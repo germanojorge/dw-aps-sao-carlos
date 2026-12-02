@@ -1,7 +1,10 @@
 -- Consulta 6 (drill-across: fato_equipe_ativa_mensal × fato_internacao, pelo mês conforme)
 -- Pergunta: mês a mês em 2023 e 2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam
--- ativas em São Carlos, qual a cobertura estimada (equipes × 3.450 pessoas ÷ população do Censo 2022) e qual a taxa
+-- ativas em São Carlos, qual a cobertura estimada (equipes × 3.500 pessoas ÷ população do Censo 2022) e qual a taxa
 -- de ICSAP de residentes por 10 mil habitantes?
+-- 3.500 pessoas por eSF: Nota Técnica nº 2/2025-SAPS/MS (o mesmo parâmetro da NT 301/2022).
+-- O teto eSF+eAP conta cada equipe tipo 76 como uma eSF. A nota oficial reduz a eAP para 1.750 (20 h)
+-- ou 2.625 (30 h). O CNES usado aqui não traz essa carga horária, então o teto não é o número do e-Gestor.
 -- Cada fato é agregado separadamente por (ano, mês) e só depois os resultados são juntados.
 -- A produção ambulatorial (3ª estrela) não entra: a produção da APS vai para o SISAB, não para o SIA.
 WITH pop AS (
@@ -26,8 +29,8 @@ demanda AS (
     WHERE g.icsap = 'Sim' AND l.cod_municipio = '354890'
     GROUP BY d.ano, d.mes)
 SELECT ano, mes, o.equipes_esf, o.equipes_eap,
-       ROUND(LEAST(100, 100.0 * o.equipes_esf * 3450 / pop.populacao), 1) AS cobertura_esf_pct,
-       ROUND(LEAST(100, 100.0 * (o.equipes_esf + o.equipes_eap) * 3450 / pop.populacao), 1) AS cobertura_esf_eap_pct,
+       ROUND(LEAST(100, 100.0 * o.equipes_esf * 3500 / pop.populacao), 1) AS cobertura_esf_pct,
+       ROUND(LEAST(100, 100.0 * (o.equipes_esf + o.equipes_eap) * 3500 / pop.populacao), 1) AS cobertura_esf_eap_pct,
        i.internacoes_icsap,
        ROUND(10000.0 * i.internacoes_icsap / pop.populacao, 2) AS icsap_por_10mil
 FROM oferta o

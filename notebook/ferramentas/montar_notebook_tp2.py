@@ -130,6 +130,12 @@ ax.legend(loc="lower right", ncols=2)
 titulo(fig, "Internações que a atenção básica poderia ter evitado – residentes de São Carlos",
        f"Por data de internação. Total: {br(anos[2023])} em 2023 e {br(anos[2024])} em 2024.")
 salvar(fig, "c1_icsap_mensal", topo=0.88)'''))
+C.append(md("""**Leitura.** O volume mensal fica estável nos oito trimestres: não há alta nem queda contínua.
+A taxa anual com a população do Censo (254.857) fica perto de 1.030 a 1.050 por 100 mil. A RIPSA (MRB.4.02, AIH tipo 1,
+população estimada; dados abertos do SUS, arquivo de abril de 2026) registra 2.633 e 2.681 internações no município,
+4 e 5 acima desta contagem, e taxas de 1.000,7 e 1.010,6 por 100 mil. Isso fica próximo do Brasil (1.006,4 e 1.026,0)
+e acima do estado de São Paulo (833,7 e 851,6). Os números exatos do relatório saem do DW e do agregado
+`notebook/dados/referencia/ripsa_mgdi_ms_qu3_agregado.csv`."""))
 
 # ---------- Consulta 2 ----------
 C.append(md("""## Consulta 2 – Do que são as internações evitáveis (drill-down)
@@ -153,9 +159,16 @@ ax.set_xlabel("internações em 2023–2024")
 titulo(fig, f"Dentro de “{c2b.grupo_icsap[0][3:]}”: quais doenças",
        f"{br(c2b.pct_do_grupo[0], 0)}% são “AVC não especificado”: o tipo de AVC não foi registrado")
 salvar(fig, "c2b_icsap_categorias", topo=0.88)'''))
+C.append(md("""**Leitura.** O maior grupo é o das doenças cerebrovasculares, e a maior parte dele é o código I64,
+AVC sem tipo. O grupo “doenças pulmonares” da portaria mistura bronquiolite (J21, quase toda em crianças) com doença
+pulmonar crônica: não descrevê-lo como só crônico. Hipertensão, como diagnóstico principal, não está entre os grupos
+de maior volume."""))
 
 # ---------- Consulta 3 ----------
-C.append(md("""## Consulta 3 – O que a rede ambulatorial de São Carlos produz (drill-down)
+C.append(md("""## Consulta 3 – O SIA não vê a produção do posto (drill-down)
+**Limite, antes do gráfico:** desde o e-SUS, a produção da atenção primária vai para o SISAB. No SIA, as UBS e USF
+de São Carlos têm produção zero. Esta consulta existe para descer a hierarquia de procedimento e para documentar
+esse limite. Ela não descreve o trabalho do posto.
 **Pergunta:** que tipos de procedimento ambulatorial os estabelecimentos de São Carlos mais realizaram em 2023–2024
 (quantidade e valor aprovados), do grupo até o procedimento?
 **Tipo:** drill-down na hierarquia de `dim_procedimento` (grupo → subgrupo → forma de organização → procedimento),
@@ -176,6 +189,8 @@ for i, (df, col, nome_nivel) in enumerate(niveis, 1):
     ax.set_xlabel("procedimentos aprovados em 2023–2024 (estabelecimentos de São Carlos)")
     ax.set_title(f"{i}. {nome_nivel}")
     salvar(fig, f"c3_nivel{i}", "Fonte: SIA-SUS/DATASUS; elaboração própria.")'''))
+C.append(md("""**Leitura.** O ramo de maior quantidade é exame diagnóstico, não consulta de atenção primária.
+O drill-down segue sempre o item de maior volume, então não desce para a barra pequena de promoção e prevenção."""))
 
 # ---------- Consulta 4 ----------
 C.append(md("""## Consulta 4 – Idosos em 2024: causas, sexo e tempo de internação (slice and dice)
@@ -186,7 +201,10 @@ que recortam um subcubo de `fato_internacao`. **Medidas:** nº de internações 
 (soma dos dias ÷ nº de internações; não aditiva)."""))
 C.append(code('''c4 = consulta("c4_slice_dice_idosos_2024.sql")
 c4'''))
-C.append(code('''t = c4.pivot(index=["categoria_cod", "categoria"], columns="sexo", values="internacoes").fillna(0)
+C.append(code('''curto4 = {"I64": "AVC (tipo não especificado)", "I50": "Insuficiência cardíaca", "I20": "Angina",
+          "N39": "Infecção urinária", "J44": "DPOC", "K92": "Hemorragia digestiva",
+          "J15": "Pneumonia bacteriana", "A46": "Erisipela", "J40": "Bronquite", "A09": "Gastroenterite"}
+t = c4.pivot(index=["categoria_cod", "categoria"], columns="sexo", values="internacoes").fillna(0)
 t = t.loc[c4.drop_duplicates("categoria_cod").set_index(["categoria_cod", "categoria"]).index][::-1]
 y = range(len(t))
 fig, ax = plt.subplots(figsize=(9.5, 6))
@@ -195,7 +213,7 @@ for k, (sexo, cor) in enumerate([("Feminino", LARANJA), ("Masculino", AZUL)]):  
     ax.barh(pos, t[sexo], height=0.36, color=cor, label="Mulheres" if sexo == "Feminino" else "Homens")
     for p_, v in zip(pos, t[sexo]):
         ax.text(v, p_, " " + br(v), va="center", fontsize=8, color=TEXTO)
-ax.set_yticks(list(y), [quebra(f"{c} {n}", 40) for c, n in t.index], fontsize=9)
+ax.set_yticks(list(y), [curto4.get(c, quebra(n, 32)) for c, n in t.index], fontsize=9)
 ax.grid(axis="y", visible=False)
 h, l = ax.get_legend_handles_labels()
 ax.legend(h[::-1], l[::-1], loc="lower right")
@@ -207,6 +225,9 @@ salvar(fig, "c4_idosos_2024_sexo", topo=0.9)
 m = c4.pivot(index="categoria_cod", columns="sexo", values="media_dias_permanencia")
 print("Média de dias de permanência (mulheres | homens):")
 print(m.loc[t.index.get_level_values(0)[::-1]].to_string())'''))
+C.append(md("""**Leitura.** Nos dois sexos, AVC sem tipo e insuficiência cardíaca lideram a contagem de idosos em 2024.
+A diferença de média de permanência na insuficiência cardíaca vem de poucas internações longas: a mediana é o resumo
+mais estável. Este recorte repete, em 2024 e por sexo, o que o mapa de idade mostra para os dois anos."""))
 
 # ---------- Consulta 5 ----------
 C.append(md("""## Consulta 5 – Doenças × idade (pivot)
@@ -231,20 +252,31 @@ C.append(code('''def calor(df, titulo, nome, rot_x=0):
     ax.set_title(titulo, pad=10)
     salvar(fig, nome, topo=1)
 
-a = c5a.set_index("doenca"); a.index = [d[:48] for d in a.index]
+curto5 = {"G40": "Epilepsia", "I20": "Angina", "I50": "Insuficiência cardíaca", "I64": "AVC (não especificado)",
+          "J15": "Pneumonia bacteriana", "J21": "Bronquiolite", "J44": "DPOC", "J45": "Asma",
+          "K92": "Hemorragia digestiva", "N39": "Infecção urinária"}
+a = c5a.set_index("doenca")
+a.index = [curto5.get(d[:3], d[4:40]) for d in a.index]
+a = a.loc[a.sum(axis=1).sort_values(ascending=False).index]
 calor(a, "Internações evitáveis por doença e faixa etária – São Carlos, 2023–2024", "c5a_heatmap_doenca_faixa")
-b = c5b.set_index("faixa_etaria"); b.columns = [quebra(c, 14) for c in b.columns]
+b = c5b.set_index("faixa_etaria")
+b.columns = [curto5.get(str(c)[:3], quebra(str(c), 14)) for c in b.columns]
 calor(b, "Mesma tabela, eixos trocados: faixa etária × doença", "c5b_heatmap_faixa_doenca")'''))
+C.append(md("""**Leitura.** A célula é contagem, não taxa por habitante: uma faixa etária maior fica mais escura
+mesmo com o mesmo risco. Dois desenhos aparecem: bronquiolite (e asma) nas crianças de 0 a 4 anos, e AVC,
+insuficiência cardíaca e angina a partir dos 40."""))
 
 # ---------- Consulta 6 ----------
 C.append(md("""## Consulta 6 – Oferta de equipes × internações evitáveis (drill-across)
 **Pergunta:** mês a mês em 2023–2024, quantas equipes de Saúde da Família (eSF) e de Atenção Primária (eAP) estavam
-ativas em São Carlos, qual a cobertura estimada (equipes × 3.450 pessoas ÷ população do Censo 2022) e qual a taxa de
+ativas em São Carlos, qual a cobertura estimada (equipes × 3.500 pessoas ÷ população do Censo 2022) e qual a taxa de
 ICSAP de residentes por 10 mil habitantes?
 **Tipo:** drill-across entre `fato_equipe_ativa_mensal` (estrela das equipes) e `fato_internacao` (estrela das
 internações): cada fato é agregado separadamente por (ano, mês), atributos conformes de `dim_mes` e `dim_data`, e só
 depois os resultados são juntados. A produção ambulatorial não entra: a produção da APS vai para o SISAB, não para o SIA.
-**Atenção:** a cobertura é uma estimativa pelo parâmetro de 3.450 pessoas por equipe, não a população cadastrada."""))
+**Atenção:** 3.500 pessoas por equipe de Saúde da Família é o parâmetro da Nota Técnica nº 2/2025-SAPS/MS.
+O teto com eAP conta cada equipe tipo 76 como uma eSF. A nota reduz a eAP de 20 h para 1.750 pessoas e a de 30 h
+para 2.625, e este CNES não traz a carga horária."""))
 C.append(code('''c6 = consulta("c6_drill_across_equipes_icsap.sql")
 c6'''))
 C.append(code('''x = range(len(c6))
@@ -252,7 +284,7 @@ rot = rotulos_mes(c6.ano, c6.mes)
 fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 6.6), sharex=True)
 a1.plot(x, c6.cobertura_esf_eap_pct, color=LARANJA, label="eSF + eAP (teto)")
 a1.plot(x, c6.cobertura_esf_pct, color=AZUL, label="Só Saúde da Família (eSF)")
-a1.set_ylim(0, 100); a1.set_ylabel("% da população")
+a1.set_ylim(0, 70); a1.set_ylabel("% da população")
 a1.legend(loc="upper right", ncols=2)
 a1.set_title("Cobertura estimada da atenção primária")
 a1.annotate(f"{c6.equipes_esf.iloc[-1]} eSF o período todo", (len(c6) - 1, c6.cobertura_esf_pct.iloc[-1]),
@@ -262,8 +294,13 @@ a2.set_ylim(0, c6.icsap_por_10mil.max() * 1.25); a2.set_ylabel("por 10 mil hab."
 a2.set_title("Internações evitáveis de residentes por 10 mil habitantes, no mês")
 a2.set_xticks(list(x), rot, fontsize=8.5)
 titulo(fig, "São Carlos, 2023–2024: oferta de equipes e internações evitáveis",
-       "Cobertura = equipes × 3.450 pessoas ÷ 254.857 habitantes (estimativa, não é a população cadastrada)")
-salvar(fig, "c6_equipes_icsap", "Fontes: CNES e SIH-SUS/DATASUS; IBGE, Censo 2022; elaboração própria.", topo=0.9)'''))
+       "Cobertura = equipes × 3.500 pessoas ÷ 254.857 habitantes. Parâmetro da Nota Técnica 2/2025-SAPS/MS.")
+salvar(fig, "c6_equipes_icsap", "Fontes: CNES e SIH-SUS/DATASUS; IBGE, Censo 2022; Nota Técnica 2/2025-SAPS/MS.", topo=0.9)'''))
+C.append(md("""**Leitura.** Houve 23 equipes de Saúde da Família em todos os meses. Com 3.500 pessoas por equipe
+(Nota Técnica nº 2/2025-SAPS/MS) e o Censo de 2022, a cobertura estimada fica em 31,6%. O teto que soma as equipes
+de atenção primária conta cada tipo 76 como uma equipe de Saúde da Família; a nota oficial reduz essa equipe pela
+carga horária, que este CNES não distingue. A oscilação mensal das internações ocorreu com a equipe parada: não dá
+para ligar uma coisa à outra."""))
 
 # ---------- Consulta 7 ----------
 C.append(md("""## Consulta 7 – Bairros de residência (consulta extra)
@@ -294,6 +331,36 @@ a2.set_title("Que parte era evitável")
 titulo(fig, "Bairros de residência com mais internações evitáveis – São Carlos, 2023–2024",
        "Contagem, não taxa: não há população oficial por bairro. A % ao lado não depende do tamanho do bairro.")
 salvar(fig, "c7_bairros", "Fontes: SIH-SUS/DATASUS; ViaCEP (CEP → bairro); elaboração própria.", topo=0.88)'''))
+C.append(md("""**Leitura.** É contagem, não taxa. O bairro nomeado não cobre todas as internações, e outra parte
+foi agrupada em “Outros bairros” para não expor pacientes. A ViaCEP parou antes do fim da lista de CEPs. Este
+ranking não serve para escolher território."""))
+
+C.append(md("""## Consulta 8 – Gravidade e custo (slice)
+**Pergunta:** entre as internações de residentes em 2023–2024, as sensíveis à atenção primária custaram quanto,
+com que frequência foram à UTI ou terminaram em óbito, e qual a mediana de permanência, em comparação com as demais?
+**Tipo:** slice em ICSAP = Sim ou Não, no recorte de residentes e do período. **Medidas:** `valor_total` (aditiva),
+contagem de óbito e de UTI (a partir de `dim_junk_internacao`) e mediana de `dias_permanencia` (não aditiva).
+**Limite:** descreve gravidade e custo. Não identifica a equipe."""))
+C.append(code('''c8 = consulta("c8_gravidade_custo_icsap.sql")
+c8'''))
+C.append(code('''t = c8.set_index("icsap")
+fig, ax = plt.subplots(figsize=(9, 4.8))
+rot = ["óbito", "UTI"]
+sim = [t.loc["Sim", "pct_obito"], t.loc["Sim", "pct_uti"]]
+nao = [t.loc["Não", "pct_obito"], t.loc["Não", "pct_uti"]]
+y = [0, 1]
+ax.barh([v + 0.18 for v in y], sim, height=0.34, color=AZUL, label="Sensíveis à APS")
+ax.barh([v - 0.18 for v in y], nao, height=0.34, color=LARANJA, label="Demais internações")
+ax.set_yticks(y, rot)
+ax.set_xlabel("% das internações de residentes, 2023–2024")
+ax.legend(loc="lower right")
+titulo(fig, "Internações sensíveis são mais graves do que as demais",
+       f"Custo total das sensíveis: R$ {br(t.loc['Sim', 'valor_total_reais'] / 1e6, 1)} milhões. "
+       f"Mediana de permanência: {br(t.loc['Sim', 'mediana_dias'], 0)} dias, contra {br(t.loc['Não', 'mediana_dias'], 0)}.")
+salvar(fig, "c8_gravidade_custo", topo=0.86)'''))
+C.append(md("""**Leitura.** Entre os residentes, a internação sensível vai mais à UTI, dura mais e termina em óbito
+com mais frequência do que as demais. O custo total é a unidade em que a secretaria compara essa conta com uma equipe.
+O custo médio por internação é próximo do das demais. Nada disso aponta qual equipe falhou."""))
 
 nb = nbf.v4.new_notebook(cells=C, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3",
                                                             "language": "python"}, "language_info": {"name": "python"}})

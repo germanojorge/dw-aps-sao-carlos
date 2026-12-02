@@ -74,8 +74,8 @@ Disciplina SCC0245 – Processamento Analítico de Dados\\[10pt]
 Docente Responsável: Profa. Cristina Dutra de Aguiar\par}
 \vspace{60pt}
 {\bfseries\fontsize{13}{16}\selectfont Trabalho Prático 2 – Relatório\par}\vspace{10pt}
-{\color{azul}\bfseries\fontsize{18}{22}\selectfont Data Warehouse para Análise da Cobertura da\\ Atenção Primária à Saúde em São Carlos\par}\vspace{8pt}
-{\itshape Implementação, consultas analíticas e correções do Trabalho Prático 1\par}
+{\color{azul}\bfseries\fontsize{18}{22}\selectfont Internações sensíveis à atenção primária\\ em São Carlos\par}\vspace{8pt}
+{\itshape Volume, gravidade e custo em 2023 e 2024, com a implementação do data warehouse\par}
 \vspace{60pt}
 {\arrayrulecolor{gray}\renewcommand{\arraystretch}{1.5}
 \begin{tabular}{|p{0.62\linewidth}|p{0.22\linewidth}|}\hline

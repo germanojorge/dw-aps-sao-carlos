@@ -31,7 +31,7 @@ import graficos_tp2  # noqa: E402
 from numeros_dw import calcular  # noqa: E402
 
 PARTES = [("Contexto", "Ivan Sardon"), ("Dados", "Vinícius Morotti"), ("Resultados", "Germano Jorge"),
-          ("Resultados e recomendações", "Matheus Rodrigues"), ("Material de apoio", "")]
+          ("Decisão", "Matheus Rodrigues")]
 
 # ---------------------------------------------------------------- números
 N = calcular(DB)

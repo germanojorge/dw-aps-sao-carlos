@@ -140,8 +140,6 @@ def g_idade(con):
         for j in range(c.shape[1]):
             v = c.values[i, j]
             ax.text(j, i, br(v), ha="center", va="center", fontsize=15, color=BG if v > lim else INK)
-    ax.set_xlabel("faixa etária (anos)", fontsize=16)
-    ax.xaxis.set_label_position("top")
     ax.xaxis.tick_top()
     return svg(fig, "g-idade")
 
@@ -151,11 +149,14 @@ def g_equipes(con):
     x = range(len(c))
     rot = [f"{MESES[m - 1]}\n{a}" if m == 1 else MESES[m - 1] for a, m in zip(c.ano, c.mes)]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(17, 7.2), sharex=True, gridspec_kw={"hspace": 0.35})
-    a1.plot(x, c.cobertura_esf_eap_pct, color=MUTE, linestyle=(0, (5, 4)), label="Saúde da Família + Atenção Primária (teto)")
-    a1.plot(x, c.cobertura_esf_pct, color=INK, label="só Saúde da Família")
-    a1.set_ylim(0, 60)
+    a1.plot(x, c.cobertura_esf_eap_pct, color=MUTE, linestyle=(0, (5, 4)))
+    a1.plot(x, c.cobertura_esf_pct, color=INK)
+    a1.set_ylim(0, 70)
     a1.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
-    a1.legend(loc="lower left", ncols=1, fontsize=17, borderaxespad=0.2)
+    y_esf = c.cobertura_esf_pct.iloc[0]
+    teto_min, teto_max = c.cobertura_esf_eap_pct.min(), c.cobertura_esf_eap_pct.max()
+    a1.text(0.4, y_esf - 8, f"{br(y_esf, 1)}% Saúde da Família", color=INK, fontsize=16, va="top")
+    a1.text(0.4, 63, f"teto com eAP, {br(teto_min, 1)}–{br(teto_max, 1)}%", color=MUTE, fontsize=16, va="center")
     a1.set_title("cobertura estimada da APS", loc="left", fontsize=18, color=INK)
     a2.plot(x, c.icsap_por_10mil, color=INK, marker="o", markersize=7)
     a2.set_ylim(0, c.icsap_por_10mil.max() * 1.3)
@@ -172,7 +173,31 @@ def g_bairros(con):
     return svg(fig, "g-bairros")
 
 
+def g_gravidade(con):
+    c = consulta(con, "c8_gravidade_custo_icsap.sql").set_index("icsap")
+    fig, ax = plt.subplots(figsize=(11, 5.8))
+    rotulos = ["óbito", "UTI"]
+    sim = [c.loc["Sim", "pct_obito"], c.loc["Sim", "pct_uti"]]
+    nao = [c.loc["Não", "pct_obito"], c.loc["Não", "pct_uti"]]
+    y = [0, 1]
+    ax.barh([v + 0.18 for v in y], sim, height=0.34, color=INK, label="sensíveis à APS")
+    ax.barh([v - 0.18 for v in y], nao, height=0.34, color="none", edgecolor=INK, hatch="///",
+            linewidth=2, label="demais internações")
+    for yi, v in zip(y, sim):
+        ax.text(v, yi + 0.18, "  " + br(v, 1) + "%", va="center", fontsize=16, color=INK)
+    for yi, v in zip(y, nao):
+        ax.text(v, yi - 0.18, "  " + br(v, 1) + "%", va="center", fontsize=16, color=INK)
+    ax.set_yticks(y, rotulos)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(0, max(sim + nao) * 1.35)
+    ax.legend(loc="lower right", fontsize=16)
+    ax.set_xlabel("% das internações de residentes, 2023 e 2024", fontsize=16)
+    return svg(fig, "g-gravidade")
+
+
 def todos(db):
     con = duckdb.connect(str(db), read_only=True)
     return {n: f(con) for n, f in [("TEMPO", g_tempo), ("CAUSAS", g_causas), ("IDOSOS", g_idosos),
-                                    ("IDADE", g_idade), ("EQUIPES", g_equipes), ("BAIRROS", g_bairros)]}
+                                    ("IDADE", g_idade), ("EQUIPES", g_equipes), ("BAIRROS", g_bairros),
+                                    ("GRAVIDADE", g_gravidade)]}

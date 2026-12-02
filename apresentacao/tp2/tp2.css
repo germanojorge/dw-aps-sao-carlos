@@ -43,7 +43,9 @@
 .graf { display: block; width: 100%; height: 100%; overflow: visible; }
 .graf-full { left: 120px; right: 120px; top: 300px; height: 620px; }
 .graf-esq { left: 120px; top: 300px; width: 1140px; height: 620px; }
-.r-fonte { left: 120px; right: 120px; top: 945px; font: 400 19px var(--fm); color: var(--mute); }
+.r-fonte { left: 120px; right: 120px; top: 945px; font: 400 19px var(--fm); color: var(--mute); line-height: 1.35; }
+.s-tempo .graf-full { top: 280px; height: 560px; }
+.s-tempo .r-fonte { top: 870px; }
 .alerta { left: 1330px; top: 330px; width: 470px; padding: 40px 38px; background: var(--hit-bg); color: var(--hit-fg);
   display: flex; flex-direction: column; gap: 14px; }
 .alerta .al-num { font: var(--fdw) 132px/0.9 var(--fd); letter-spacing: var(--fdls); white-space: nowrap; }
@@ -89,4 +91,4 @@
 /* capa do TP2: título mais longo que o do TP1 */
 .s-capa .capa-txt .h-xl { font-size: 104px; }
 .s-capa .capa-txt .lede { font-size: 30px; }
-.perg { gap: 26px; top: 250px; }
+.perg { gap: 16px; top: 240px; }

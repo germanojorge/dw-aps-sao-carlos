@@ -171,6 +171,7 @@ TIT = {
     "c3d": "Consulta 3, nível 4: drill-down nos procedimentos (procedimento)", "c4": "Consulta 4: slice and dice",
     "c5a": "Consulta 5, visão 1: pivot (doença × faixa etária)", "c5b": "Consulta 5, visão 2: pivot (faixa etária × doença)",
     "c6": "Consulta 6: drill-across", "c7": "Consulta 7: bairros de residência (extra)",
+    "c8": "Consulta 8: slice de gravidade e custo",
 }
 partes.append(r"\section*{3. Scripts das consultas}\addcontentsline{toc}{section}{3. Scripts das consultas}" "\n"
               r"Cada arquivo de \texttt{sql/consultas} é uma consulta (ou um nível do drill-down). Os resultados em tabela "

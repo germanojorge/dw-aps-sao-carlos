@@ -16,6 +16,8 @@ distribui as ICSAP por bairro de residência. Em todas as consultas, a populaç�
 janeiro de 2023 a dezembro de 2024, contado pela data da internação; idosas são as pessoas com 60 anos ou mais
 (Estatuto da Pessoa Idosa); e a causa da internação é o diagnóstico principal registrado na AIH (CID-10).
 
+A lista indica condições em que o cuidado no posto pode reduzir a internação. Ela não registra a consulta que faltou nem a equipe responsável: o SIH não traz esse vínculo. O trabalho mede o volume, a gravidade e o custo. Não nomeia a unidade que falhou.
+
 \section*{2. Esquemas estrela e constelação de fatos}\addcontentsline{toc}{section}{2. Esquemas estrela e constelação de fatos}
 
 O DW modela três processos de negócio, cada um em um esquema estrela, e as três estrelas formam uma constelação. Os
@@ -162,7 +164,7 @@ ICSAP em 2023 e \NicsapVinteQuatro{} em 2024 (variação de \NicsapVariacaoAnual
 \NicsapPctTotal\% de todas as internações de residentes no período, incluindo partos (\NicsapPctSemPartos\% quando se
 excluem as internações do capítulo XV da CID-10, gravidez, parto e puerpério). O total mensal variou entre \NicsapMesMin{} e
 \NicsapMesMax{}, e a média mensal de cada trimestre ficou entre \NicsapTriMediaMin{} e \NicsapTriMediaMax{}, sem
-aumento ou redução contínuos ao longo dos oito trimestres.
+aumento ou redução contínuos ao longo dos oito trimestres. A taxa anual, com a população do Censo, é de \NtaxaAnoVinteTres{} por 100 mil habitantes em 2023 e de \NtaxaAnoVinteQuatro{} em 2024. A RIPSA (indicador MRB.4.02, AIH tipo 1 e população estimada do indicador; arquivo MGDI.MS.QU3 dos dados abertos do SUS, extraído em abril de 2026) registra \NripsaScNVinteTres{} e \NripsaScNVinteQuatro{} internações no município, \NripsaDifVinteTres{} e \NripsaDifVinteQuatro{} acima da contagem pela data da internação. A taxa oficial do município, \NripsaScVinteTres{} e \NripsaScVinteQuatro{} por 100 mil, fica próxima da do Brasil (\NripsaBrVinteTres{} e \NripsaBrVinteQuatro{}) e acima da do estado de São Paulo (\NripsaSpVinteTres{} e \NripsaSpVinteQuatro{}).
 
 \textbf{Consulta 2: drill-down no diagnóstico} (\fig{fig:c2a_icsap_grupos} e \fig{fig:c2b_icsap_categorias}).
 \emph{Motivação:} identificar as condições que mais geram essas internações, para orientar as ações da APS.
@@ -175,7 +177,8 @@ hemorrágico ou isquêmico''. Considerando todos os AVCs de residentes (I60 a I6
 \NpctAVCnaoEspTodos\%. Como I64 não tem subcategorias, o drill-down termina no segundo nível.
 
 \textbf{Consulta 3: drill-down nos procedimentos} (\fig{fig:c3_nivel1} a \fig{fig:c3_nivel4}). \emph{Motivação:}
-descrever a produção da rede ambulatorial do município. \emph{Operação:} drill-down na \texttt{dim\_procedimento}
+documentar que o SIA não contém a produção da atenção primária, hoje registrada no SISAB, e ainda assim
+cumprir o drill-down na hierarquia de procedimento. \emph{Operação:} drill-down na \texttt{dim\_procedimento}
 (grupo, subgrupo, forma de organização e procedimento), detalhando em cada nível o item de maior quantidade.
 \emph{Resultado:} dos \NprocAprovados{} procedimentos aprovados nos estabelecimentos do município, \NpctDiagnostico\%
 são diagnósticos, principalmente exames bioquímicos (creatinina, glicose e ureia). A produção da APS não aparece
@@ -202,7 +205,7 @@ urinária aparece entre as três primeiras, no lugar da angina.
 equipes da APS acompanha a variação mensal das ICSAP, que é a questão central do trabalho.
 \emph{Operação:} drill-across entre \texttt{fato\_equipe\_ativa\_mensal} e \texttt{fato\_internacao}. Cada fato é
 agregado separadamente por ano e mês (atributos conformes) e os resultados são combinados depois. Cobertura estimada:
-equipes × 3.450 pessoas ÷ \Npopulacao{} habitantes. \emph{Resultado:} houve
+equipes × \NparametroEquipe{} pessoas ÷ \Npopulacao{} habitantes. O parâmetro de \NparametroEquipe{} pessoas por equipe de Saúde da Família é o da Nota Técnica nº 2/2025-SAPS/MS. O teto que soma as equipes de atenção primária (tipo 76) conta cada uma como uma equipe de Saúde da Família. A mesma nota reduz a equipe de 20 horas para 1.750 pessoas e a de 30 horas para 2.625, e o CNES usado aqui não distingue essa carga horária: o teto não é a cobertura do e-Gestor. \emph{Resultado:} houve
 \NeSF{} equipes de Saúde da Família em todos os 24 meses (cobertura estimada de \NcoberturaESF\%), e o número de
 equipes de Atenção Primária passou de \NeAPini{} para \NeAPfim{}. No mesmo período, a taxa mensal de ICSAP variou
 entre \NtaxaMesMin{} e \NtaxaMesMax{} por 10 mil habitantes. Como o número de equipes de Saúde da Família não variou,
@@ -213,10 +216,6 @@ que a oferta tenha variado.
 território. \emph{Operação:} slice em município = São Carlos, com agregação no nível bairro da
 \texttt{dim\_localidade}. \emph{Resultado:} para cada bairro, a consulta mostra o número de ICSAP e a proporção de ICSAP no
 total de internações dos residentes do bairro, comparada com a mesma proporção no município. As limitações estão na \tab{tab:naofeitas}: não há
-população por bairro, e apenas \NpctBairro\% das internações têm bairro identificado.
+população por bairro. O bairro está nomeado em \NpctBairroNomeado\% das internações; outros \NpctBairroOutros\% foram agrupados em ``Outros bairros''. O ranking não serve para escolher território.
 
-\section*{6. Documentos do trabalho}\addcontentsline{toc}{section}{6. Documentos do trabalho}
-
-Os slides, os scripts de criação e povoamento, os scripts das consultas, o notebook executado, os diagramas e este
-relatório estão em \url{https://github.com/germanojorge/dw-aps-sao-carlos} (branch \texttt{tp2}). O PDF único da
-entrega reúne os slides e os scripts SQL.
+\textbf{Consulta 8: gravidade e custo} (\fig{fig:c8_gravidade_custo}). \emph{Motivação:} a internação já é o desfecho grave; óbito, UTI, permanência e valor dizem o quanto e a que custo. \emph{Operação:} slice de \texttt{fato\_internacao} em ICSAP = Sim ou Não, no recorte de residentes em 2023 e 2024. \emph{Resultado:} as \NicsapVinteTres{} + \NicsapVinteQuatro{} internações sensíveis somam R\$~\NvalorIcsapMilhoes{} milhões (média de R\$~\NvalorMedioIcsap{}). Foram à UTI em \NpctUtiIcsap\% dos casos, contra \NpctUtiNao\% das demais, e terminaram em óbito em \NpctObitoIcsap\%, contra \NpctObitoNao\%. A mediana de permanência foi de \NmedianaIcsap{} dias, contra \NmedianaNao{}.
