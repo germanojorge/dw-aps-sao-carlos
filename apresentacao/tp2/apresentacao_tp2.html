@@ -693,6 +693,53 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
 .s-capa .capa-txt .lede { font-size: 30px; }
 .perg { gap: 16px; top: 240px; }
 
+/* === 05 ESCOPO (três cartões) === */
+.escopo { left: 120px; right: 120px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.ec { padding: 40px 38px; border-top: 6px solid var(--acc); background: var(--panel); display: flex; flex-direction: column; gap: 16px; min-height: 440px; }
+.ec .ic { width: 64px; height: 64px; color: var(--acc); }
+.ec .kicker { position: static; }
+.ec b { font: var(--fdw2) 48px/1.08 var(--fd); letter-spacing: var(--fdls2); }
+.ec span:last-child { font-size: 28px; color: var(--mute); line-height: 1.35; }
+
+/* === RESPOSTAS: pergunta em destaque, resposta menor embaixo === */
+.r-n { font-size: 20px; }
+.r-perg { font: var(--fdw2) 56px/1.08 var(--fd); letter-spacing: var(--fdls2); color: var(--ink); }
+.r-resp { font: 500 30px/1.25 var(--fb); color: var(--acc); }
+.r-head { top: 100px; gap: 12px; }
+.s-resp .graf-full { top: 340px; height: 580px; }
+.s-resp .graf-esq { top: 340px; height: 580px; }
+.s-resp .alerta { top: 360px; }
+.s-tempo .graf-full { top: 330px; height: 520px; }
+
+/* === 10 COMPARAÇÃO (tabela) === */
+.comp { left: 120px; right: 120px; top: 360px; border-collapse: collapse; font: 400 34px var(--fb); }
+.comp th { font: 600 22px var(--lbl-f); letter-spacing: var(--lbl-ls); text-transform: uppercase; color: var(--mute);
+  text-align: right; padding: 0 28px 18px; border-bottom: 2px solid var(--ink); }
+.comp th:first-child, .comp td:first-child { text-align: left; padding-left: 0; }
+.comp td { text-align: right; padding: 26px 28px; border-bottom: 1.5px solid var(--faint); }
+.comp td:first-child { font: var(--fdw2) 40px/1.1 var(--fd); }
+.comp td.c-sim { font: var(--fdw) 56px/1 var(--fd); color: var(--acc); }
+.comp th.c-sim { color: var(--acc); }
+.comp td.c-dif { font: 500 32px var(--fb); color: var(--ink); }
+.comp-total { left: 120px; right: 120px; top: 830px; font: 400 30px var(--fb); color: var(--mute); }
+.comp-total b { color: var(--acc); font-weight: 600; }
+
+/* === 11 RESUMO === */
+.resumo { left: 120px; right: 120px; top: 270px; list-style: none; counter-reset: r; display: flex; flex-direction: column; gap: 22px; }
+.resumo li { counter-increment: r; display: grid; grid-template-columns: 70px 430px 1fr; column-gap: 24px; align-items: baseline;
+  padding-bottom: 20px; border-bottom: 1.5px solid var(--faint); }
+.resumo li::before { content: counter(r, decimal-leading-zero); font: 400 28px var(--fm); color: var(--mute); }
+.resumo li span { font: 400 30px/1.25 var(--fb); color: var(--mute); }
+.resumo li b { font: var(--fdw2) 36px/1.18 var(--fd); letter-spacing: var(--fdls2); }
+.comp td { padding: 20px 28px; }
+.comp-total { top: 875px; }
+.resumo { top: 290px; gap: 26px; }
+.fim-txt { top: 230px; }
+.fim-txt .lede { font-size: 46px; }
+.fim-acoes { list-style: none; display: flex; flex-direction: column; gap: 14px; width: 1000px; }
+.fim-acoes li { font: 400 30px/1.3 var(--fb); padding-left: 34px; position: relative; }
+.fim-acoes li::before { content: "→"; position: absolute; left: 0; color: var(--acc); }
+
 </style>
 </head>
 <body data-tema="cobalto">
@@ -928,36 +975,75 @@ body.editing [contenteditable] { outline: 2px dashed var(--acc); outline-offset:
   </div>
 </section>
 
-<section class="slide s-recom" data-part="2" data-notes="O que a conta aguenta e o que ela não aguenta. Entra: morador de São Carlos, dia em que internou, diagnóstico principal. Não entra: a produção do posto, que está no SISAB; o vínculo da pessoa com a equipe; taxa por bairro, porque não há população oficial por bairro e o bairro nomeado cobre 62,4% das internações, com mais 1,2% agrupados em Outros bairros.">
+<section class="slide s-escopo" data-part="2" data-notes="Três escolhas definem o que contamos. Quem: morador de São Carlos, mesmo que tenha sido internado em outra cidade. Quando: o dia em que a pessoa foi internada, de janeiro de 2023 a dezembro de 2024. Qual doença: o diagnóstico principal que o hospital registrou, comparado com a lista oficial. Se perguntarem sobre limites: a produção do posto está no SISAB, sem microdado público por unidade, e a internação não diz qual equipe acompanhava a pessoa.">
   <div class="rv" style="--d:1;left:120px;top:112px;width:1680px;display:flex;flex-direction:column;gap:10px">
     <h2 class="h-m" style="position:static;font-size:64px;line-height:1.05">Escopo da análise</h2>
-    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">Recorte e limites</p>
+    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">Quem, quando e qual doença</p>
   </div>
-  <div class="recom">
-    <div class="rc-col">
-      <span class="kicker rv" style="--d:2">Entra</span>
-      <div class="rc rv" style="--d:3"><b>Morador de São Carlos</b><span>A internação pode ter ocorrido em outro município.</span></div>
-      <div class="rc rv" style="--d:4"><b>Dia da internação</b><span>Não o mês em que o hospital enviou a cobrança.</span></div>
-      <div class="rc rv" style="--d:5"><b>Diagnóstico principal</b><span>O código que o hospital registrou na conta.</span></div>
-    </div>
-    <div class="rc-col limites">
-      <span class="kicker rv" style="--d:6">Fica de fora</span>
-      <div class="rc rv" style="--d:7"><b>Produção do posto</b><span>Desde o e-SUS ela vai para o SISAB, sem microdado público por unidade.</span></div>
-      <div class="rc rv" style="--d:8"><b>Vínculo com a equipe</b><span>A internação não diz qual equipe acompanhava a pessoa.</span></div>
-      <div class="rc rv" style="--d:9"><b>Taxa por bairro</b><span>Bairro nomeado em 62,4%. Mais 1,2% em “Outros bairros”. Sem população por bairro.</span></div>
-    </div>
+  <div class="escopo">
+    <div class="ec rv" style="--d:2"><svg class="ic ic-user-round"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><span class="kicker">Quem</span><b>Moradores de São Carlos</b><span>Mesmo quando a internação aconteceu em outro município.</span></div>
+    <div class="ec rv" style="--d:3"><svg class="ic ic-calendar"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+</svg><span class="kicker">Quando</span><b>Dia da internação</b><span>De janeiro de 2023 a dezembro de 2024.</span></div>
+    <div class="ec rv" style="--d:4"><svg class="ic ic-clipboard-list"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+</svg><span class="kicker">Qual doença</span><b>Diagnóstico principal</b><span>O código que o hospital registrou, comparado com a lista oficial do Ministério.</span></div>
   </div>
 </section>
 
 
 <section class="slide s-resp s-tempo" data-part="3" data-notes="2.629 em 2023 e 2.676 em 2024, cerca de 7 por dia. O mês variou entre o mínimo e o máximo citados no gráfico, sem tendência contínua. A taxa oficial da RIPSA, indicador MRB.4.02, é 1.000,7 por 100 mil em 2023 e 1.010,6 em 2024. Brasil: 1.006,4 e 1.026. Estado de São Paulo: 833,7 e 851,6. A contagem oficial do município é 4 e 5 internações acima da nossa, porque a RIPSA usa AIH tipo 1 e a população estimada, e nós usamos a data da internação e o Censo. Não dizer que é alto nem baixo sem apontar esses dois números. Fonte: dados abertos do SUS, arquivo MGDI.MS.QU3, extração de abril de 2026.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 1. Quantas dessas internações ocorreram em 2023 e 2024, e o número mensal mudou?</span><h2 class="h-m">O volume mensal ficou estável: cerca de 7 por dia</h2></div>
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="r-perg">Quantas dessas internações ocorreram em 2023 e 2024, e o número mensal mudou?</h2><p class="r-resp">O volume mensal ficou estável: cerca de 7 por dia.</p></div>
   <div class="graf-full rv" style="--d:2"><svg class="graf g-tempo" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1000.975 405.937375" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T18:09:55.084222</dc:date>
+    <dc:date>2026-12-04T14:23:40.514850</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1647,14 +1733,14 @@ L 812.5975 323.48425
   <div class="r-fonte rv" style="--d:4">Taxa oficial por 100 mil habitantes, RIPSA MRB.4.02: São Carlos 1.000,7 (2023) e 1.010,6 (2024). Brasil 1.006,4 e 1.026. São Paulo 833,7 e 851,6. A contagem oficial do município supera a nossa em 4 e 5 internações.</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="Uma mensagem: o maior grupo é o AVC, e 91% desses registros da lista não dizem se foi hemorrágico ou isquêmico. Entre todos os AVC, de I60 a I64, a proporção de I64 é 85,8%. O grupo pulmonar da portaria não é só doença crônica: das 653 internações, 280 são bronquiolite, quase todas em crianças pequenas. Insuficiência cardíaca é o segundo grupo. Hipertensão, como diagnóstico principal, são 42 internações: não está neste gráfico.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 2. Quais doenças concentram esse volume?</span><h2 class="h-m">O maior grupo é o AVC, e 91% está sem o tipo</h2></div>
-  <div class="graf-esq rv" style="--d:2"><svg class="graf g-causas" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 999.228125 420.74525" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<section class="slide s-resp" data-part="3" data-notes="Os grupos são os da lista oficial (Portaria 221/2008), e cada grupo junta várias doenças. Três grupos somam 41,6%: doenças cerebrovasculares (AVC), insuficiência cardíaca e doenças pulmonares. O grupo pulmonar não é só doença crônica de adulto: das 653 internações, 280 são bronquiolite, quase todas em crianças pequenas. Por isso o próximo slide, que mostra cada doença separada, traz bronquiolite e DPOC em linhas diferentes. Hipertensão, como diagnóstico principal, são 42 internações e não está neste gráfico.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="r-perg">Quais doenças concentram esse volume?</h2><p class="r-resp">AVC, insuficiência cardíaca e doenças pulmonares somam 41,6% das internações sensíveis.</p></div>
+  <div class="graf-full rv" style="--d:2"><svg class="graf g-causas" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 999.228125 420.74525" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T18:09:55.160336</dc:date>
+    <dc:date>2026-12-04T14:23:40.643453</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1761,7 +1847,7 @@ L 856.640923 3.6
     <g id="g-causas-ytick_1">
      <g id="g-causas-line2d_9"/>
      <g id="g-causas-text_6">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="378.328125" y="42.556688" transform="rotate(-0 378.328125 42.556688)">Doenças cerebrovasculares</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="378.328125" y="42.556688" transform="rotate(-0 378.328125 42.556688)">AVC (cerebrovasculares)</text>
      </g>
     </g>
     <g id="g-causas-ytick_2">
@@ -1773,7 +1859,7 @@ L 856.640923 3.6
     <g id="g-causas-ytick_3">
      <g id="g-causas-line2d_11"/>
      <g id="g-causas-text_8">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="378.328125" y="129.181688" transform="rotate(-0 378.328125 129.181688)">Doenças pulmonares</text>
+      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="378.328125" y="129.181688" transform="rotate(-0 378.328125 129.181688)">Pulmonares (DPOC, bronquiolite)</text>
      </g>
     </g>
     <g id="g-causas-ytick_4">
@@ -1914,18 +2000,17 @@ L 995.628125 369.504
  </defs>
 </svg>
 </div>
-  <div class="alerta rv" style="--d:4"><span class="al-num">91%</span><b>dos AVC desta lista não dizem se foram hemorrágicos ou isquêmicos</b><span>Entre todos os AVC (I60 a I64), a proporção é de 85,8%.</span></div>
-  <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da Portaria 221/2008 · diagnóstico principal</div>
+  <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da lista oficial (Portaria 221/2008), cada um com várias doenças · diagnóstico principal</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="A cor é contagem, não risco por habitante: uma faixa com mais gente fica mais escura mesmo com o mesmo risco. Crianças de 0 a 4 anos: bronquiolite, 277 internações, 39,7% das sensíveis nessa faixa; asma, 78; gastroenterite, 61. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Aos 80 ou mais, a infecção urinária entra no lugar da angina. São duas linhas de cuidado diferentes.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 2. Quais idades concentram esse volume?</span><h2 class="h-m">Crianças até 4 anos e adultos a partir dos 40 têm causas diferentes</h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Aqui cada linha é uma doença, não um grupo da portaria: bronquiolite e DPOC eram o grupo doenças pulmonares no slide anterior. A cor é contagem, não risco por habitante: uma faixa com mais gente fica mais escura mesmo com o mesmo risco. Crianças de 0 a 4 anos: bronquiolite, 277 internações, 39,7% das sensíveis nessa faixa; asma, 78; gastroenterite, 61. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Aos 80 ou mais, a infecção urinária entra no lugar da angina. São duas linhas de cuidado diferentes.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="r-perg">Quais idades concentram esse volume?</h2><p class="r-resp">Crianças até 4 anos e adultos a partir dos 40 internam por causas diferentes.</p></div>
   <div class="graf-full rv" style="--d:2"><svg class="graf g-idade" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1106.203125 407.692" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T18:09:55.369047</dc:date>
+    <dc:date>2026-12-04T14:23:40.931161</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1960,7 +2045,7 @@ z
    </g>
    <g clip-path="url(#g-idade-pb789edbc88)">
     <image xlink:href="data:image/png;base64,
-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" id="g-idade-image46d7500e90" transform="scale(1 -1) translate(0 -377.28)" x="237.6" y="-26.812" width="864.72" height="377.28"/>
+iVBORw0KGgoAAAANSUhEUgAABLEAAAIMCAYAAAAKOz7FAAAQKElEQVR4nO3aPYtcZRyHYc/uzGzMQmICNjYWFiKCnYUWfmoLGyGFWIkgaCMYTQiEvGx2jTHKvszYCbuxFP53wnV9gl9xeM45N89y/9f7u7fgimsHF9MTiNk5KfgPe3vTC6h58XI1PYGgp8eb6QnE3LpxNj2BmM16Oz2BoP19PyFc5vcDAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAvNWjo4PpDQS99+7f0xOIOdhspycQtFrtpicQc7C5mJ5A0O2bp9MTiFl7f3DF+cUyPYGgZyeb6QnEuIkFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQJ6IBQAAAECeiAUAAABAnogFAAAAQN7q6HgzvYGgk+fr6QnEfPLh8+kJBO3vdtMTgNfAwWY7PYGY9cozwWXX931T8KrbN8+mJxDjJhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5y/Hju7vpEfQsy/QCAOBN8fDxwfQEYh4+uTY9gZjTc/creNWNw/PpCcQ4KQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMhb3v/4t930CHp+uLOdngAAAADwLzexAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMhbjh7d3U2PoGdvmV4AvA4WZwVXPH+xmp5A0Hc/3pqeQMze4heEyw6vn09PIGiz3k5PIMZNLAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJELAAAAADyRCwAAAAA8kQsAAAAAPJW+zIWAPA/OdhspycQdPTsYnoCMT//cjo9gZjPPr02PYGgjz74Y3oCMRIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHkiFgAAAAB5IhYAAAAAeSIWAAAAAHnLg3v3dtMj6FmvPBZctllvpycQdHq2TE8g5vufbk1PIGh/33cFl3kmuOr01P0KXnXvgbOCy5wUAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5IlYAAAAAOSJWAAAAADkiVgAAAAA5C0nT+7upkcAAG+GP//an55A0NffvjM9gZgvv3oxPYGYw8NlegJBZ2fTC6hxEwsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIA8EQsAAACAPBELAAAAgDwRCwAAAIC81W43PYGiZZleALwOvEO46vj39fQEgu5883J6AjGPn26nJxCzPpleQNEXn789PYEYN7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyBOxAAAAAMgTsQAAAADIE7EAAAAAyPsHQItzjMjwCuYAAAAASUVORK5CYII=" id="g-idade-imagee555d0b577" transform="scale(1 -1) translate(0 -377.28)" x="237.6" y="-26.812" width="864.72" height="377.28"/>
    </g>
    <g id="g-idade-matplotlib.axis_1">
     <g id="g-idade-xtick_1">
@@ -2359,18 +2444,18 @@ iVBORw0KGgoAAAANSUhEUgAABLEAAAIMCAYAAAAKOz7FAAAQG0lEQVR4nO3aPYtcdRyG4Zydl41ZSEzA
  </defs>
 </svg>
 </div>
-  <div class="r-fonte rv" style="--d:4">A cor é contagem, não risco por habitante · 10 doenças com mais internações sensíveis · residentes · 2023 e 2024</div>
+  <div class="r-fonte rv" style="--d:4">Cada linha é uma doença (CID-10): bronquiolite e DPOC formam o grupo “pulmonares” do slide anterior · cor = contagem</div>
 </section>
 
 
 <section class="slide s-resp" data-part="4" data-notes="23 equipes de Saúde da Família nos 24 meses. Cobertura estimada de 31,6% com o parâmetro oficial de 3.500 pessoas por equipe, Nota Técnica 2/2025-SAPS/MS, e a população do Censo 2022, 254.857. O teto que soma as equipes de atenção primária das unidades tradicionais fica entre cerca de 47% e 49%, contando cada uma como se fosse uma equipe de Saúde da Família. A nota oficial reduz essa equipe conforme a carga horária, 20 ou 30 horas, e o cadastro que usamos não traz essa hora. A oscilação mensal das internações aconteceu com a equipe de Saúde da Família parada. Não dá para atribuir o mês a mês à abertura de equipe.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 3. A variação mensal acompanhou o número de equipes do posto?</span><h2 class="h-m">Cobertura de Saúde da Família: 31,6% nos 24 meses</h2></div>
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="r-perg">A variação mensal acompanhou o número de equipes do posto?</h2><p class="r-resp">As equipes não mudaram: cobertura de Saúde da Família de 31,6% nos 24 meses.</p></div>
   <div class="graf-full rv" style="--d:2"><svg class="graf g-equipes" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 1007.253125 481.054562" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T18:09:55.529220</dc:date>
+    <dc:date>2026-12-04T14:23:41.154786</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -3354,348 +3439,45 @@ L 1003.653125 422.445187
   <div class="r-fonte rv" style="--d:4">Nota Técnica nº 2/2025-SAPS/MS: 3.500 pessoas por equipe · Censo 2022, 254.857 habitantes · o teto com eAP não é o do e-Gestor</div>
 </section>
 
-<section class="slide s-resp" data-part="4" data-notes="Pergunta 4. R$ 10,2 milhões em dois anos, custo médio de cerca de R$ 1.926. UTI em 26,9% das sensíveis, contra 14,4% das demais. Óbito em 7,4%, contra 5,0%. Mediana de 4 dias, contra 2. São mais graves do que as outras internações de residentes. O custo médio é parecido. Isto continua sem dizer qual equipe falhou.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 4. Essas internações são mais graves e mais caras do que as outras?</span><h2 class="h-m">R$ 10,2 milhões em dois anos, com mais UTI e mais óbito</h2></div>
-  <div class="graf-esq rv" style="--d:2"><svg class="graf g-gravidade" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 675.06875 376.02575" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T18:09:55.679596</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="g-gravidade-figure_1">
-  <g id="g-gravidade-patch_1">
-   <path d="M 0 376.02575 
-L 675.06875 376.02575 
-L 675.06875 0 
-L 0 0 
-L 0 376.02575 
-z
-" style="fill: none"/>
-  </g>
-  <g id="g-gravidade-axes_1">
-   <g id="g-gravidade-patch_2">
-    <path d="M 57.66875 325.152 
-L 671.46875 325.152 
-L 671.46875 3.6 
-L 57.66875 3.6 
-L 57.66875 325.152 
-z
-" style="fill: none"/>
-   </g>
-   <g id="g-gravidade-matplotlib.axis_1">
-    <g id="g-gravidade-xtick_1">
-     <g id="g-gravidade-line2d_1">
-      <path d="M 57.66875 325.152 
-L 57.66875 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_2">
-      <defs>
-       <path id="g-gravidade-m2c8a83a63a" d="M 0 0 
-L 0 3.5 
-" style="stroke: #1f2be0; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="57.66875" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_1">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="57.66875" y="347.347313" transform="rotate(-0 57.66875 347.347313)">0</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_2">
-     <g id="g-gravidade-line2d_3">
-      <path d="M 142.179283 325.152 
-L 142.179283 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_4">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="142.179283" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_2">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="142.179283" y="347.347313" transform="rotate(-0 142.179283 347.347313)">5</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_3">
-     <g id="g-gravidade-line2d_5">
-      <path d="M 226.689816 325.152 
-L 226.689816 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_6">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="226.689816" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_3">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="226.689816" y="347.347313" transform="rotate(-0 226.689816 347.347313)">10</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_4">
-     <g id="g-gravidade-line2d_7">
-      <path d="M 311.200349 325.152 
-L 311.200349 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_8">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="311.200349" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_4">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="311.200349" y="347.347313" transform="rotate(-0 311.200349 347.347313)">15</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_5">
-     <g id="g-gravidade-line2d_9">
-      <path d="M 395.710881 325.152 
-L 395.710881 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_10">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="395.710881" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_5">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="395.710881" y="347.347313" transform="rotate(-0 395.710881 347.347313)">20</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_6">
-     <g id="g-gravidade-line2d_11">
-      <path d="M 480.221414 325.152 
-L 480.221414 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_12">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="480.221414" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_6">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="480.221414" y="347.347313" transform="rotate(-0 480.221414 347.347313)">25</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_7">
-     <g id="g-gravidade-line2d_13">
-      <path d="M 564.731947 325.152 
-L 564.731947 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_14">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="564.731947" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_7">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="564.731947" y="347.347313" transform="rotate(-0 564.731947 347.347313)">30</text>
-     </g>
-    </g>
-    <g id="g-gravidade-xtick_8">
-     <g id="g-gravidade-line2d_15">
-      <path d="M 649.24248 325.152 
-L 649.24248 3.6 
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="g-gravidade-line2d_16">
-      <g>
-       <use xlink:href="#g-gravidade-m2c8a83a63a" x="649.24248" y="325.152" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="g-gravidade-text_8">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="649.24248" y="347.347313" transform="rotate(-0 649.24248 347.347313)">35</text>
-     </g>
-    </g>
-    <g id="g-gravidade-text_9">
-     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: middle; fill: #1f2be0" x="364.56875" y="368.582" transform="rotate(-0 364.56875 368.582)">% das internações de residentes, 2023 e 2024</text>
-    </g>
-   </g>
-   <g id="g-gravidade-matplotlib.axis_2">
-    <g id="g-gravidade-ytick_1">
-     <g id="g-gravidade-line2d_17"/>
-     <g id="g-gravidade-text_10">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="54.16875" y="258.350908" transform="rotate(-0 54.16875 258.350908)">óbito</text>
-     </g>
-    </g>
-    <g id="g-gravidade-ytick_2">
-     <g id="g-gravidade-line2d_18"/>
-     <g id="g-gravidade-text_11">
-      <text style="font-size: 20px; font-family:'Hanken Grotesk', sans-serif; text-anchor: end; fill: #1f2be0" x="54.16875" y="85.997186" transform="rotate(-0 54.16875 85.997186)">UTI</text>
-     </g>
-    </g>
-   </g>
-   <g id="g-gravidade-patch_3">
-    <path d="M 57.66875 248.632941 
-L 182.744339 248.632941 
-L 182.744339 190.168941 
-L 57.66875 190.168941 
-z
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: #1f2be0"/>
-   </g>
-   <g id="g-gravidade-patch_4">
-    <path d="M 57.66875 76.68 
-L 512.335417 76.68 
-L 512.335417 18.216 
-L 57.66875 18.216 
-z
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: #1f2be0"/>
-   </g>
-   <g id="g-gravidade-patch_5">
-    <path d="M 57.66875 310.536 
-L 142.179283 310.536 
-L 142.179283 252.072 
-L 57.66875 252.072 
-z
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: url(#g-gravidade-h316447a890); stroke: #1f2be0; stroke-width: 2; stroke-linejoin: miter"/>
-   </g>
-   <g id="g-gravidade-patch_6">
-    <path d="M 57.66875 138.583059 
-L 301.059085 138.583059 
-L 301.059085 80.119059 
-L 57.66875 80.119059 
-z
-" clip-path="url(#g-gravidade-pb1d9719d64)" style="fill: url(#g-gravidade-h316447a890); stroke: #1f2be0; stroke-width: 2; stroke-linejoin: miter"/>
-   </g>
-   <g id="g-gravidade-patch_7">
-    <path d="M 57.66875 325.152 
-L 57.66875 3.6 
-" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="g-gravidade-patch_8">
-    <path d="M 57.66875 325.152 
-L 671.46875 325.152 
-" style="fill: none; stroke: #c9ccf6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="g-gravidade-text_12">
-    <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="182.744339" y="223.557191" transform="rotate(-0 182.744339 223.557191)">  7,4%</text>
-   </g>
-   <g id="g-gravidade-text_13">
-    <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="512.335417" y="51.60425" transform="rotate(-0 512.335417 51.60425)">  26,9%</text>
-   </g>
-   <g id="g-gravidade-text_14">
-    <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="142.179283" y="285.46025" transform="rotate(-0 142.179283 285.46025)">  5,0%</text>
-   </g>
-   <g id="g-gravidade-text_15">
-    <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="301.059085" y="113.507309" transform="rotate(-0 301.059085 113.507309)">  14,4%</text>
-   </g>
-   <g id="g-gravidade-legend_1">
-    <g id="g-gravidade-patch_9">
-     <path d="M 455.29875 282.6345 
-L 487.29875 282.6345 
-L 487.29875 271.4345 
-L 455.29875 271.4345 
-z
-" style="fill: #1f2be0"/>
-    </g>
-    <g id="g-gravidade-text_16">
-     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="500.09875" y="282.6345" transform="rotate(-0 500.09875 282.6345)">sensíveis à APS</text>
-    </g>
-    <g id="g-gravidade-patch_10">
-     <path d="M 455.29875 306.90825 
-L 487.29875 306.90825 
-L 487.29875 295.70825 
-L 455.29875 295.70825 
-z
-" style="fill: url(#g-gravidade-h316447a890); stroke: #1f2be0; stroke-width: 2; stroke-linejoin: miter"/>
-    </g>
-    <g id="g-gravidade-text_17">
-     <text style="font-size: 16px; font-family:'Hanken Grotesk', sans-serif; text-anchor: start; fill: #1f2be0" x="500.09875" y="306.90825" transform="rotate(-0 500.09875 306.90825)">demais internações</text>
-    </g>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="g-gravidade-pb1d9719d64">
-   <rect x="57.66875" y="3.6" width="613.8" height="321.552"/>
-  </clipPath>
- </defs>
- <defs>
-  <pattern id="g-gravidade-h316447a890" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
-   <rect x="0" y="0" width="73" height="73" fill="none"/>
-   <path d="M -36 36 
-L 36 -36 
-M -32 40 
-L 40 -32 
-M -28 44 
-L 44 -28 
-M -24 48 
-L 48 -24 
-M -20 52 
-L 52 -20 
-M -16 56 
-L 56 -16 
-M -12 60 
-L 60 -12 
-M -8 64 
-L 64 -8 
-M -4 68 
-L 68 -4 
-M 0 72 
-L 72 0 
-M 4 76 
-L 76 4 
-M 8 80 
-L 80 8 
-M 12 84 
-L 84 12 
-M 16 88 
-L 88 16 
-M 20 92 
-L 92 20 
-M 24 96 
-L 96 24 
-M 28 100 
-L 100 28 
-M 32 104 
-L 104 32 
-M 36 108 
-L 108 36 
-" style="fill: #1f2be0; stroke: #1f2be0; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
-  </pattern>
- </defs>
-</svg>
-</div>
-  <div class="alerta leve rv" style="--d:4"><span class="al-num">4 dias</span><b>mediana de permanência nas internações sensíveis</b><span>Nas demais, 2 dias. Custo médio de R$ 1.926,3. O total não aponta a equipe.</span></div>
+<section class="slide s-resp" data-part="4" data-notes="Ler a tabela por linha, comparando as duas colunas. Mais graves: sim. Quase o dobro de UTI, 26,9% contra 14,4%; mais óbito, 7,4% contra 5,0%; o dobro de dias internado pela mediana, 4 contra 2. Mais caras: por internação, quase igual, R$ 1.926 contra R$ 1.826, cerca de 6% a mais. O peso está no total: R$ 10,2 milhões em dois anos. Isto continua sem dizer qual equipe falhou.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="r-perg">Essas internações são mais graves e mais caras do que as outras?</h2><p class="r-resp">Mais graves, sim. Por internação, o custo é quase o mesmo: o peso está no total.</p></div>
+  <table class="comp rv" style="--d:2">
+    <thead><tr><th></th><th class="c-sim">Sensíveis à atenção primária</th><th>Demais internações</th><th>Comparação</th></tr></thead>
+    <tbody>
+      <tr><td>Foram para a UTI</td><td class="c-sim">26,9%</td><td>14,4%</td><td class="c-dif">1,9 vezes</td></tr>
+      <tr><td>Terminaram em óbito</td><td class="c-sim">7,4%</td><td>5,0%</td><td class="c-dif">1,5 vezes</td></tr>
+      <tr><td>Dias internado (mediana)</td><td class="c-sim">4</td><td>2</td><td class="c-dif">2 vezes</td></tr>
+      <tr><td>Custo médio por internação</td><td class="c-sim">R$ 1.926</td><td>R$ 1.826</td><td class="c-dif">+6%</td></tr>
+    </tbody>
+  </table>
+  <div class="comp-total rv" style="--d:4"><b>R$ 10,2 milhões</b> em dois anos com as 5.305 internações sensíveis</div>
   <div class="r-fonte rv" style="--d:5">residentes de São Carlos · 2023 e 2024 · SIH-SUS · valor total da AIH</div>
 </section>
 
-<section class="slide s-recom" data-part="4" data-notes="Separar fato e hipótese. Fato: pedir ao hospital o tipo do AVC; tratar criança pequena e adulto a partir dos 40 como duas linhas de cuidado, em contagem e não em taxa; a oscilação mensal não vem da equipe, que ficou em 23. Hipótese: parte do AVC e da insuficiência cardíaca pode refletir hipertensão mal acompanhada. O diagnóstico hipertensão são 42 internações. Testar isso exige o SISAB. Bairro nomeado em 62,4%, mais 1,2% em Outros bairros: não serve para escolher território.">
-  <h2 class="h-m rv" style="--d:1">Implicações para a gestão municipal</h2>
-  <div class="recom">
-    <div class="rc-col">
-      <span class="kicker rv" style="--d:2">O que o resultado sustenta</span>
-      <div class="rc rv" style="--d:3"><b>Registrar o tipo de AVC nos hospitais</b><span>Em 91% dos AVC desta lista, o código não distingue hemorrágico de isquêmico.</span></div>
-      <div class="rc rv" style="--d:4"><b>Organizar duas linhas de cuidado pelo volume</b><span>Bronquiolite e asma até 4 anos. AVC, insuficiência cardíaca e angina a partir dos 40 anos. Contagem, não taxa por idade.</span></div>
-      <div class="rc rv" style="--d:5"><b>Comparar a cobertura de 31,6% com a meta municipal</b><span>23 equipes de Saúde da Família em todos os meses. A oscilação mensal das internações não acompanhou a abertura de equipes.</span></div>
-    </div>
-    <div class="rc-col limites">
-      <span class="kicker rv" style="--d:6">Ainda sem prova</span>
-      <div class="rc rv" style="--d:7"><b>Hipertensão como hipótese clínica</b><span>O diagnóstico hipertensão corresponde a 42 internações. A ligação com AVC e insuficiência cardíaca não está medida e depende do SISAB.</span></div>
-      <div class="rc rv" style="--d:8"><b>Bairro não orienta o território</b><span>Nomeado em 62,4%. Mais 1,2% em “Outros bairros”. Não há população por bairro.</span></div>
-    </div>
+<section class="slide s-resumo" data-part="4" data-notes="Recapitular as quatro perguntas, uma frase cada. Se houver tempo, a hipótese que ainda não dá para testar: parte do AVC e da insuficiência cardíaca pode refletir hipertensão mal acompanhada; o diagnóstico hipertensão são 42 internações. Testar exige os dados do posto, no SISAB.">
+  <div class="rv" style="--d:1;left:120px;top:112px;width:1680px;display:flex;flex-direction:column;gap:10px">
+    <h2 class="h-m" style="position:static;font-size:64px;line-height:1.05">Resumo das respostas</h2>
+    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">As quatro perguntas</p>
   </div>
+  <ol class="resumo">
+    <li class="rv" style="--d:2"><span>Quantas, e o número mudou?</span><b>5.305 em dois anos, cerca de 7 por dia, sem tendência de alta ou de queda.</b></li>
+    <li class="rv" style="--d:3"><span>Quais doenças e idades?</span><b>AVC, insuficiência cardíaca e doenças pulmonares somam 41,6%. Até 4 anos, bronquiolite e asma; a partir dos 40, AVC, insuficiência cardíaca e angina.</b></li>
+    <li class="rv" style="--d:4"><span>Acompanhou as equipes?</span><b>Não dá para ligar: as 23 equipes de Saúde da Família ficaram iguais nos 24 meses (31,6% de cobertura).</b></li>
+    <li class="rv" style="--d:5"><span>Mais graves e mais caras?</span><b>Mais graves: quase o dobro de UTI e o dobro de dias internado. Custo por internação parecido; R$ 10,2 milhões no total.</b></li>
+  </ol>
 </section>
 
 <section class="slide s-fim" data-part="4" data-notes="Repetir a frase da capa e abrir para perguntas. Esquemas, pipeline e os gráficos de detalhe estão no apêndice do relatório.">
   <svg class="glitch" viewBox="0 0 120 840"><rect x="60" y="0" width="60" height="12"/><rect x="24" y="20" width="96" height="6"/><rect x="48" y="40" width="72" height="6"/><rect x="72" y="60" width="48" height="12"/><rect x="96" y="80" width="24" height="6"/><rect x="66" y="100" width="54" height="6"/><rect x="60" y="120" width="60" height="12"/><rect x="0" y="140" width="120" height="6"/><rect x="24" y="160" width="96" height="6"/><rect x="48" y="180" width="72" height="12"/><rect x="96" y="200" width="24" height="6"/><rect x="96" y="220" width="24" height="6"/><rect x="12" y="240" width="108" height="12"/><rect x="60" y="260" width="60" height="6"/><rect x="0" y="280" width="120" height="6"/><rect x="72" y="300" width="48" height="12"/><rect x="48" y="320" width="72" height="6"/><rect x="72" y="340" width="48" height="6"/><rect x="96" y="360" width="24" height="12"/><rect x="12" y="380" width="108" height="6"/><rect x="90" y="400" width="30" height="6"/><rect x="0" y="420" width="120" height="12"/><rect x="24" y="440" width="96" height="6"/><rect x="48" y="460" width="72" height="6"/><rect x="72" y="480" width="48" height="12"/><rect x="108" y="500" width="12" height="6"/><rect x="12" y="520" width="108" height="6"/><rect x="60" y="540" width="60" height="12"/><rect x="0" y="560" width="120" height="6"/><rect x="24" y="580" width="96" height="6"/><rect x="84" y="600" width="36" height="12"/><rect x="72" y="620" width="48" height="6"/><rect x="96" y="640" width="24" height="6"/><rect x="12" y="660" width="108" height="12"/><rect x="60" y="680" width="60" height="6"/><rect x="60" y="700" width="60" height="6"/><rect x="24" y="720" width="96" height="12"/><rect x="48" y="740" width="72" height="6"/><rect x="72" y="760" width="48" height="6"/><rect x="96" y="780" width="24" height="12"/><rect x="66" y="800" width="54" height="6"/><rect x="60" y="820" width="60" height="6"/></svg>
   <div class="fim-txt">
     <h2 class="h-l rv" style="--d:1">Conclusões<em>.</em></h2>
-    <p class="lede rv" style="--d:2">Cerca de 7 internações por dia em 2023 e 2024, sem tendência mensal. O uso imediato é registrar o tipo de AVC, organizar duas linhas de cuidado pelo volume e comparar a cobertura de 31,6% com a meta do município.</p>
-    <p class="byline rv" style="--d:3">Perguntas</p>
+    <p class="lede rv" style="--d:2">Cerca de 7 internações por dia que o posto pode reduzir, e mais graves que as demais.</p>
+    <ul class="fim-acoes rv" style="--d:3">
+      <li>Duas linhas de cuidado: crianças até 4 anos e adultos a partir dos 40</li>
+      <li>Comparar a cobertura de 31,6% com a meta do município</li>
+      <li>Usar os dados do SISAB para ligar cada internação à equipe</li>
+    </ul>
+    <p class="byline rv" style="--d:4">Perguntas</p>
   </div>
   <div class="capa-mapa rv" style="--d:2"><svg class="mapa" viewBox="0 0 1000 1632"><path class="mun" d="M124.9,1384.0 L148.4,1398.3 L174.3,1394.8 L208.0,1438.7 L249.3,1474.2 L264.6,1508.6 L298.1,1498.4 L323.2,1515.0 L386.6,1494.3 L414.6,1519.0 L441.6,1552.5 L436.7,1569.7 L460.7,1606.0 L477.2,1606.6 L516.1,1629.6 L551.4,1614.5 L587.0,1631.6 L612.6,1611.5 L631.5,1625.8 L664.1,1623.5 L691.9,1602.8 L726.7,1614.7 L760.7,1602.8 L755.1,1582.7 L762.1,1558.0 L786.1,1544.0 L820.6,1498.7 L813.9,1455.0 L843.8,1438.7 L861.9,1441.1 L884.5,1426.2 L914.2,1431.2 L917.7,1401.2 L931.2,1375.6 L925.3,1356.7 L936.6,1329.6 L984.1,1291.8 L974.9,1266.5 L1000.0,1237.7 L974.4,1223.1 L964.1,1197.8 L939.3,1177.2 L929.1,1154.2 L910.2,1143.7 L909.9,1115.2 L924.5,1093.1 L929.3,1033.4 L912.3,994.7 L904.8,936.3 L881.8,926.1 L871.9,893.8 L834.4,861.5 L834.1,843.7 L807.4,816.7 L827.1,780.0 L818.2,731.4 L844.6,695.7 L864.9,680.8 L869.7,652.0 L853.5,596.4 L873.2,540.9 L871.6,510.6 L880.2,488.2 L909.6,464.9 L945.5,373.9 L942.0,355.2 L956.0,332.8 L929.9,322.9 L918.0,301.1 L872.7,274.1 L840.0,272.0 L823.6,297.3 L797.1,282.5 L753.4,295.6 L753.7,240.3 L704.3,206.6 L730.5,179.2 L718.6,159.1 L755.3,146.1 L756.7,99.2 L737.5,80.0 L737.0,52.7 L713.0,43.4 L697.1,23.6 L643.6,0.0 L629.1,33.2 L615.3,41.0 L621.8,60.8 L595.1,90.2 L588.6,121.0 L562.7,161.8 L536.0,188.8 L511.2,230.1 L489.3,234.8 L470.2,259.2 L465.9,307.5 L454.3,357.3 L407.6,369.2 L362.8,388.7 L333.2,419.3 L355.0,432.9 L387.6,484.1 L388.5,540.3 L324.8,611.3 L329.9,647.4 L349.1,651.1 L438.1,721.3 L447.0,805.3 L459.7,828.9 L450.2,870.2 L388.2,905.4 L402.5,927.2 L407.9,962.4 L380.1,1006.4 L370.1,1053.2 L343.1,1071.8 L336.9,1124.5 L309.7,1157.7 L301.3,1191.7 L265.2,1224.3 L257.4,1258.0 L227.7,1261.8 L197.7,1277.8 L142.2,1246.1 L118.7,1243.2 L65.3,1273.8 L49.1,1287.7 L37.8,1330.2 L17.0,1328.5 L0.0,1345.6 L11.9,1376.2 L58.3,1395.7 L84.7,1378.2 L124.9,1384.0Z"/></svg></div>
 </section>

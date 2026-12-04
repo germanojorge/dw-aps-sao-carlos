@@ -90,7 +90,9 @@ def g_tempo(con):
 def g_causas(con):
     c = consulta(con, "c2a_drilldown_diagnostico_grupo.sql").head(8)
     fig, ax = plt.subplots(figsize=(11, 6.6))
-    barras_h(ax, [g[3:] for g in c.grupo_icsap], c.internacoes, destaque=3)
+    curto = {"Doenças cerebrovasculares": "AVC (cerebrovasculares)",
+             "Doenças pulmonares": "Pulmonares (DPOC, bronquiolite)"}
+    barras_h(ax, [curto.get(g[3:], g[3:]) for g in c.grupo_icsap], c.internacoes, destaque=3)
     ax.set_xlabel("internações sensíveis à APS, 2023 e 2024", fontsize=16)
     return svg(fig, "g-causas")
 

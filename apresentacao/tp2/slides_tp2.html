@@ -73,86 +73,85 @@
   </div>
 </section>
 
-<section class="slide s-recom" data-part="2" data-notes="O que a conta aguenta e o que ela não aguenta. Entra: morador de São Carlos, dia em que internou, diagnóstico principal. Não entra: a produção do posto, que está no SISAB; o vínculo da pessoa com a equipe; taxa por bairro, porque não há população oficial por bairro e o bairro nomeado cobre 62,4% das internações, com mais 1,2% agrupados em Outros bairros.">
+<section class="slide s-escopo" data-part="2" data-notes="Três escolhas definem o que contamos. Quem: morador de São Carlos, mesmo que tenha sido internado em outra cidade. Quando: o dia em que a pessoa foi internada, de janeiro de 2023 a dezembro de 2024. Qual doença: o diagnóstico principal que o hospital registrou, comparado com a lista oficial. Se perguntarem sobre limites: a produção do posto está no SISAB, sem microdado público por unidade, e a internação não diz qual equipe acompanhava a pessoa.">
   <div class="rv" style="--d:1;left:120px;top:112px;width:1680px;display:flex;flex-direction:column;gap:10px">
     <h2 class="h-m" style="position:static;font-size:64px;line-height:1.05">Escopo da análise</h2>
-    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">Recorte e limites</p>
+    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">Quem, quando e qual doença</p>
   </div>
-  <div class="recom">
-    <div class="rc-col">
-      <span class="kicker rv" style="--d:2">Entra</span>
-      <div class="rc rv" style="--d:3"><b>Morador de São Carlos</b><span>A internação pode ter ocorrido em outro município.</span></div>
-      <div class="rc rv" style="--d:4"><b>Dia da internação</b><span>Não o mês em que o hospital enviou a cobrança.</span></div>
-      <div class="rc rv" style="--d:5"><b>Diagnóstico principal</b><span>O código que o hospital registrou na conta.</span></div>
-    </div>
-    <div class="rc-col limites">
-      <span class="kicker rv" style="--d:6">Fica de fora</span>
-      <div class="rc rv" style="--d:7"><b>Produção do posto</b><span>Desde o e-SUS ela vai para o SISAB, sem microdado público por unidade.</span></div>
-      <div class="rc rv" style="--d:8"><b>Vínculo com a equipe</b><span>A internação não diz qual equipe acompanhava a pessoa.</span></div>
-      <div class="rc rv" style="--d:9"><b>Taxa por bairro</b><span>Bairro nomeado em {{N:pctBairroNomeado}}%. Mais {{N:pctBairroOutros}}% em “Outros bairros”. Sem população por bairro.</span></div>
-    </div>
+  <div class="escopo">
+    <div class="ec rv" style="--d:2">{{ICON:user-round}}<span class="kicker">Quem</span><b>Moradores de São Carlos</b><span>Mesmo quando a internação aconteceu em outro município.</span></div>
+    <div class="ec rv" style="--d:3">{{ICON:calendar}}<span class="kicker">Quando</span><b>Dia da internação</b><span>De janeiro de 2023 a dezembro de 2024.</span></div>
+    <div class="ec rv" style="--d:4">{{ICON:clipboard-list}}<span class="kicker">Qual doença</span><b>Diagnóstico principal</b><span>O código que o hospital registrou, comparado com a lista oficial do Ministério.</span></div>
   </div>
 </section>
 
 <!-- ============================ PARTE 3 · RESULTADOS (Germano) ============================ -->
 
 <section class="slide s-resp s-tempo" data-part="3" data-notes="2.629 em 2023 e 2.676 em 2024, cerca de 7 por dia. O mês variou entre o mínimo e o máximo citados no gráfico, sem tendência contínua. A taxa oficial da RIPSA, indicador MRB.4.02, é 1.000,7 por 100 mil em 2023 e 1.010,6 em 2024. Brasil: 1.006,4 e 1.026. Estado de São Paulo: 833,7 e 851,6. A contagem oficial do município é 4 e 5 internações acima da nossa, porque a RIPSA usa AIH tipo 1 e a população estimada, e nós usamos a data da internação e o Censo. Não dizer que é alto nem baixo sem apontar esses dois números. Fonte: dados abertos do SUS, arquivo MGDI.MS.QU3, extração de abril de 2026.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 1. Quantas dessas internações ocorreram em 2023 e 2024, e o número mensal mudou?</span><h2 class="h-m">O volume mensal ficou estável: cerca de {{N:icsapPorDia}} por dia</h2></div>
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 1</span><h2 class="r-perg">Quantas dessas internações ocorreram em 2023 e 2024, e o número mensal mudou?</h2><p class="r-resp">O volume mensal ficou estável: cerca de {{N:icsapPorDia}} por dia.</p></div>
   <div class="graf-full rv" style="--d:2">{{G:TEMPO}}</div>
   <div class="r-fonte rv" style="--d:4">Taxa oficial por 100 mil habitantes, RIPSA MRB.4.02: São Carlos {{N:ripsaScVinteTres}} (2023) e {{N:ripsaScVinteQuatro}} (2024). Brasil {{N:ripsaBrVinteTres}} e {{N:ripsaBrVinteQuatro}}. São Paulo {{N:ripsaSpVinteTres}} e {{N:ripsaSpVinteQuatro}}. A contagem oficial do município supera a nossa em {{N:ripsaDifVinteTres}} e {{N:ripsaDifVinteQuatro}} internações.</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="Uma mensagem: o maior grupo é o AVC, e 91% desses registros da lista não dizem se foi hemorrágico ou isquêmico. Entre todos os AVC, de I60 a I64, a proporção de I64 é 85,8%. O grupo pulmonar da portaria não é só doença crônica: das 653 internações, 280 são bronquiolite, quase todas em crianças pequenas. Insuficiência cardíaca é o segundo grupo. Hipertensão, como diagnóstico principal, são 42 internações: não está neste gráfico.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 2. Quais doenças concentram esse volume?</span><h2 class="h-m">O maior grupo é o AVC, e 91% está sem o tipo</h2></div>
-  <div class="graf-esq rv" style="--d:2">{{G:CAUSAS}}</div>
-  <div class="alerta rv" style="--d:4"><span class="al-num">{{N:pctAVCnaoEsp0}}%</span><b>dos AVC desta lista não dizem se foram hemorrágicos ou isquêmicos</b><span>Entre todos os AVC (I60 a I64), a proporção é de {{N:pctAVCnaoEspTodos}}%.</span></div>
-  <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da Portaria 221/2008 · diagnóstico principal</div>
+<section class="slide s-resp" data-part="3" data-notes="Os grupos são os da lista oficial (Portaria 221/2008), e cada grupo junta várias doenças. Três grupos somam 41,6%: doenças cerebrovasculares (AVC), insuficiência cardíaca e doenças pulmonares. O grupo pulmonar não é só doença crônica de adulto: das 653 internações, 280 são bronquiolite, quase todas em crianças pequenas. Por isso o próximo slide, que mostra cada doença separada, traz bronquiolite e DPOC em linhas diferentes. Hipertensão, como diagnóstico principal, são 42 internações e não está neste gráfico.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="r-perg">Quais doenças concentram esse volume?</h2><p class="r-resp">AVC, insuficiência cardíaca e doenças pulmonares somam {{N:pctTresGrupos}}% das internações sensíveis.</p></div>
+  <div class="graf-full rv" style="--d:2">{{G:CAUSAS}}</div>
+  <div class="r-fonte rv" style="--d:5">residentes · 2023 e 2024 · grupos da lista oficial (Portaria 221/2008), cada um com várias doenças · diagnóstico principal</div>
 </section>
 
-<section class="slide s-resp" data-part="3" data-notes="A cor é contagem, não risco por habitante: uma faixa com mais gente fica mais escura mesmo com o mesmo risco. Crianças de 0 a 4 anos: bronquiolite, 277 internações, 39,7% das sensíveis nessa faixa; asma, 78; gastroenterite, 61. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Aos 80 ou mais, a infecção urinária entra no lugar da angina. São duas linhas de cuidado diferentes.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 2. Quais idades concentram esse volume?</span><h2 class="h-m">Crianças até 4 anos e adultos a partir dos 40 têm causas diferentes</h2></div>
+<section class="slide s-resp" data-part="3" data-notes="Aqui cada linha é uma doença, não um grupo da portaria: bronquiolite e DPOC eram o grupo doenças pulmonares no slide anterior. A cor é contagem, não risco por habitante: uma faixa com mais gente fica mais escura mesmo com o mesmo risco. Crianças de 0 a 4 anos: bronquiolite, 277 internações, 39,7% das sensíveis nessa faixa; asma, 78; gastroenterite, 61. A partir dos 40 anos: AVC, insuficiência cardíaca e angina. Aos 80 ou mais, a infecção urinária entra no lugar da angina. São duas linhas de cuidado diferentes.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 2</span><h2 class="r-perg">Quais idades concentram esse volume?</h2><p class="r-resp">Crianças até 4 anos e adultos a partir dos 40 internam por causas diferentes.</p></div>
   <div class="graf-full rv" style="--d:2">{{G:IDADE}}</div>
-  <div class="r-fonte rv" style="--d:4">A cor é contagem, não risco por habitante · 10 doenças com mais internações sensíveis · residentes · 2023 e 2024</div>
+  <div class="r-fonte rv" style="--d:4">Cada linha é uma doença (CID-10): bronquiolite e DPOC formam o grupo “pulmonares” do slide anterior · cor = contagem</div>
 </section>
 
 <!-- ============================ PARTE 4 · DECISÃO (Matheus) ============================ -->
 
 <section class="slide s-resp" data-part="4" data-notes="23 equipes de Saúde da Família nos 24 meses. Cobertura estimada de 31,6% com o parâmetro oficial de 3.500 pessoas por equipe, Nota Técnica 2/2025-SAPS/MS, e a população do Censo 2022, 254.857. O teto que soma as equipes de atenção primária das unidades tradicionais fica entre cerca de 47% e 49%, contando cada uma como se fosse uma equipe de Saúde da Família. A nota oficial reduz essa equipe conforme a carga horária, 20 ou 30 horas, e o cadastro que usamos não traz essa hora. A oscilação mensal das internações aconteceu com a equipe de Saúde da Família parada. Não dá para atribuir o mês a mês à abertura de equipe.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 3. A variação mensal acompanhou o número de equipes do posto?</span><h2 class="h-m">Cobertura de Saúde da Família: {{N:coberturaESF}}% nos 24 meses</h2></div>
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 3</span><h2 class="r-perg">A variação mensal acompanhou o número de equipes do posto?</h2><p class="r-resp">As equipes não mudaram: cobertura de Saúde da Família de {{N:coberturaESF}}% nos 24 meses.</p></div>
   <div class="graf-full rv" style="--d:2">{{G:EQUIPES}}</div>
   <div class="r-fonte rv" style="--d:4">Nota Técnica nº 2/2025-SAPS/MS: {{N:parametroEquipe}} pessoas por equipe · Censo 2022, {{N:populacao}} habitantes · o teto com eAP não é o do e-Gestor</div>
 </section>
 
-<section class="slide s-resp" data-part="4" data-notes="Pergunta 4. R$ 10,2 milhões em dois anos, custo médio de cerca de R$ 1.926. UTI em 26,9% das sensíveis, contra 14,4% das demais. Óbito em 7,4%, contra 5,0%. Mediana de 4 dias, contra 2. São mais graves do que as outras internações de residentes. O custo médio é parecido. Isto continua sem dizer qual equipe falhou.">
-  <div class="r-head rv" style="--d:1"><span class="r-n" style="text-transform:none;font-weight:400;letter-spacing:0">Pergunta 4. Essas internações são mais graves e mais caras do que as outras?</span><h2 class="h-m">R$ {{N:valorIcsapMilhoes}} milhões em dois anos, com mais UTI e mais óbito</h2></div>
-  <div class="graf-esq rv" style="--d:2">{{G:GRAVIDADE}}</div>
-  <div class="alerta leve rv" style="--d:4"><span class="al-num">{{N:medianaIcsap}} dias</span><b>mediana de permanência nas internações sensíveis</b><span>Nas demais, {{N:medianaNao}} dias. Custo médio de R$ {{N:valorMedioIcsap}}. O total não aponta a equipe.</span></div>
+<section class="slide s-resp" data-part="4" data-notes="Ler a tabela por linha, comparando as duas colunas. Mais graves: sim. Quase o dobro de UTI, 26,9% contra 14,4%; mais óbito, 7,4% contra 5,0%; o dobro de dias internado pela mediana, 4 contra 2. Mais caras: por internação, quase igual, R$ 1.926 contra R$ 1.826, cerca de 6% a mais. O peso está no total: R$ 10,2 milhões em dois anos. Isto continua sem dizer qual equipe falhou.">
+  <div class="r-head rv" style="--d:1"><span class="r-n">Pergunta 4</span><h2 class="r-perg">Essas internações são mais graves e mais caras do que as outras?</h2><p class="r-resp">Mais graves, sim. Por internação, o custo é quase o mesmo: o peso está no total.</p></div>
+  <table class="comp rv" style="--d:2">
+    <thead><tr><th></th><th class="c-sim">Sensíveis à atenção primária</th><th>Demais internações</th><th>Comparação</th></tr></thead>
+    <tbody>
+      <tr><td>Foram para a UTI</td><td class="c-sim">{{N:pctUtiIcsap}}%</td><td>{{N:pctUtiNao}}%</td><td class="c-dif">{{N:razaoUti}} vezes</td></tr>
+      <tr><td>Terminaram em óbito</td><td class="c-sim">{{N:pctObitoIcsap}}%</td><td>{{N:pctObitoNao}}%</td><td class="c-dif">{{N:razaoObito}} vezes</td></tr>
+      <tr><td>Dias internado (mediana)</td><td class="c-sim">{{N:medianaIcsap}}</td><td>{{N:medianaNao}}</td><td class="c-dif">{{N:razaoDias}} vezes</td></tr>
+      <tr><td>Custo médio por internação</td><td class="c-sim">R$ {{N:valorMedioIcsap0}}</td><td>R$ {{N:valorMedioNao0}}</td><td class="c-dif">+{{N:difCustoPct}}%</td></tr>
+    </tbody>
+  </table>
+  <div class="comp-total rv" style="--d:4"><b>R$ {{N:valorIcsapMilhoes}} milhões</b> em dois anos com as {{N:icsapTotal}} internações sensíveis</div>
   <div class="r-fonte rv" style="--d:5">residentes de São Carlos · 2023 e 2024 · SIH-SUS · valor total da AIH</div>
 </section>
 
-<section class="slide s-recom" data-part="4" data-notes="Separar fato e hipótese. Fato: pedir ao hospital o tipo do AVC; tratar criança pequena e adulto a partir dos 40 como duas linhas de cuidado, em contagem e não em taxa; a oscilação mensal não vem da equipe, que ficou em 23. Hipótese: parte do AVC e da insuficiência cardíaca pode refletir hipertensão mal acompanhada. O diagnóstico hipertensão são 42 internações. Testar isso exige o SISAB. Bairro nomeado em 62,4%, mais 1,2% em Outros bairros: não serve para escolher território.">
-  <h2 class="h-m rv" style="--d:1">Implicações para a gestão municipal</h2>
-  <div class="recom">
-    <div class="rc-col">
-      <span class="kicker rv" style="--d:2">O que o resultado sustenta</span>
-      <div class="rc rv" style="--d:3"><b>Registrar o tipo de AVC nos hospitais</b><span>Em {{N:pctAVCnaoEsp0}}% dos AVC desta lista, o código não distingue hemorrágico de isquêmico.</span></div>
-      <div class="rc rv" style="--d:4"><b>Organizar duas linhas de cuidado pelo volume</b><span>Bronquiolite e asma até 4 anos. AVC, insuficiência cardíaca e angina a partir dos 40 anos. Contagem, não taxa por idade.</span></div>
-      <div class="rc rv" style="--d:5"><b>Comparar a cobertura de {{N:coberturaESF}}% com a meta municipal</b><span>{{N:eSF}} equipes de Saúde da Família em todos os meses. A oscilação mensal das internações não acompanhou a abertura de equipes.</span></div>
-    </div>
-    <div class="rc-col limites">
-      <span class="kicker rv" style="--d:6">Ainda sem prova</span>
-      <div class="rc rv" style="--d:7"><b>Hipertensão como hipótese clínica</b><span>O diagnóstico hipertensão corresponde a {{N:hipertensao}} internações. A ligação com AVC e insuficiência cardíaca não está medida e depende do SISAB.</span></div>
-      <div class="rc rv" style="--d:8"><b>Bairro não orienta o território</b><span>Nomeado em {{N:pctBairroNomeado}}%. Mais {{N:pctBairroOutros}}% em “Outros bairros”. Não há população por bairro.</span></div>
-    </div>
+<section class="slide s-resumo" data-part="4" data-notes="Recapitular as quatro perguntas, uma frase cada. Se houver tempo, a hipótese que ainda não dá para testar: parte do AVC e da insuficiência cardíaca pode refletir hipertensão mal acompanhada; o diagnóstico hipertensão são 42 internações. Testar exige os dados do posto, no SISAB.">
+  <div class="rv" style="--d:1;left:120px;top:112px;width:1680px;display:flex;flex-direction:column;gap:10px">
+    <h2 class="h-m" style="position:static;font-size:64px;line-height:1.05">Resumo das respostas</h2>
+    <p style="position:static;font:400 28px var(--fb);color:var(--mute)">As quatro perguntas</p>
   </div>
+  <ol class="resumo">
+    <li class="rv" style="--d:2"><span>Quantas, e o número mudou?</span><b>{{N:icsapTotal}} em dois anos, cerca de {{N:icsapPorDia}} por dia, sem tendência de alta ou de queda.</b></li>
+    <li class="rv" style="--d:3"><span>Quais doenças e idades?</span><b>AVC, insuficiência cardíaca e doenças pulmonares somam {{N:pctTresGrupos}}%. Até 4 anos, bronquiolite e asma; a partir dos 40, AVC, insuficiência cardíaca e angina.</b></li>
+    <li class="rv" style="--d:4"><span>Acompanhou as equipes?</span><b>Não dá para ligar: as {{N:eSF}} equipes de Saúde da Família ficaram iguais nos 24 meses ({{N:coberturaESF}}% de cobertura).</b></li>
+    <li class="rv" style="--d:5"><span>Mais graves e mais caras?</span><b>Mais graves: quase o dobro de UTI e o dobro de dias internado. Custo por internação parecido; R$ {{N:valorIcsapMilhoes}} milhões no total.</b></li>
+  </ol>
 </section>
 
 <section class="slide s-fim" data-part="4" data-notes="Repetir a frase da capa e abrir para perguntas. Esquemas, pipeline e os gráficos de detalhe estão no apêndice do relatório.">
   {{GLITCH}}
   <div class="fim-txt">
     <h2 class="h-l rv" style="--d:1">Conclusões<em>.</em></h2>
-    <p class="lede rv" style="--d:2">Cerca de {{N:icsapPorDia}} internações por dia em 2023 e 2024, sem tendência mensal. O uso imediato é registrar o tipo de AVC, organizar duas linhas de cuidado pelo volume e comparar a cobertura de {{N:coberturaESF}}% com a meta do município.</p>
-    <p class="byline rv" style="--d:3">Perguntas</p>
+    <p class="lede rv" style="--d:2">Cerca de {{N:icsapPorDia}} internações por dia que o posto pode reduzir, e mais graves que as demais.</p>
+    <ul class="fim-acoes rv" style="--d:3">
+      <li>Duas linhas de cuidado: crianças até 4 anos e adultos a partir dos 40</li>
+      <li>Comparar a cobertura de {{N:coberturaESF}}% com a meta do município</li>
+      <li>Usar os dados do SISAB para ligar cada internação à equipe</li>
+    </ul>
+    <p class="byline rv" style="--d:4">Perguntas</p>
   </div>
   <div class="capa-mapa rv" style="--d:2">{{MAPA}}</div>
 </section>

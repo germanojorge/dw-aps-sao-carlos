@@ -92,3 +92,50 @@
 .s-capa .capa-txt .h-xl { font-size: 104px; }
 .s-capa .capa-txt .lede { font-size: 30px; }
 .perg { gap: 16px; top: 240px; }
+
+/* === 05 ESCOPO (três cartões) === */
+.escopo { left: 120px; right: 120px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.ec { padding: 40px 38px; border-top: 6px solid var(--acc); background: var(--panel); display: flex; flex-direction: column; gap: 16px; min-height: 440px; }
+.ec .ic { width: 64px; height: 64px; color: var(--acc); }
+.ec .kicker { position: static; }
+.ec b { font: var(--fdw2) 48px/1.08 var(--fd); letter-spacing: var(--fdls2); }
+.ec span:last-child { font-size: 28px; color: var(--mute); line-height: 1.35; }
+
+/* === RESPOSTAS: pergunta em destaque, resposta menor embaixo === */
+.r-n { font-size: 20px; }
+.r-perg { font: var(--fdw2) 56px/1.08 var(--fd); letter-spacing: var(--fdls2); color: var(--ink); }
+.r-resp { font: 500 30px/1.25 var(--fb); color: var(--acc); }
+.r-head { top: 100px; gap: 12px; }
+.s-resp .graf-full { top: 340px; height: 580px; }
+.s-resp .graf-esq { top: 340px; height: 580px; }
+.s-resp .alerta { top: 360px; }
+.s-tempo .graf-full { top: 330px; height: 520px; }
+
+/* === 10 COMPARAÇÃO (tabela) === */
+.comp { left: 120px; right: 120px; top: 360px; border-collapse: collapse; font: 400 34px var(--fb); }
+.comp th { font: 600 22px var(--lbl-f); letter-spacing: var(--lbl-ls); text-transform: uppercase; color: var(--mute);
+  text-align: right; padding: 0 28px 18px; border-bottom: 2px solid var(--ink); }
+.comp th:first-child, .comp td:first-child { text-align: left; padding-left: 0; }
+.comp td { text-align: right; padding: 26px 28px; border-bottom: 1.5px solid var(--faint); }
+.comp td:first-child { font: var(--fdw2) 40px/1.1 var(--fd); }
+.comp td.c-sim { font: var(--fdw) 56px/1 var(--fd); color: var(--acc); }
+.comp th.c-sim { color: var(--acc); }
+.comp td.c-dif { font: 500 32px var(--fb); color: var(--ink); }
+.comp-total { left: 120px; right: 120px; top: 830px; font: 400 30px var(--fb); color: var(--mute); }
+.comp-total b { color: var(--acc); font-weight: 600; }
+
+/* === 11 RESUMO === */
+.resumo { left: 120px; right: 120px; top: 270px; list-style: none; counter-reset: r; display: flex; flex-direction: column; gap: 22px; }
+.resumo li { counter-increment: r; display: grid; grid-template-columns: 70px 430px 1fr; column-gap: 24px; align-items: baseline;
+  padding-bottom: 20px; border-bottom: 1.5px solid var(--faint); }
+.resumo li::before { content: counter(r, decimal-leading-zero); font: 400 28px var(--fm); color: var(--mute); }
+.resumo li span { font: 400 30px/1.25 var(--fb); color: var(--mute); }
+.resumo li b { font: var(--fdw2) 36px/1.18 var(--fd); letter-spacing: var(--fdls2); }
+.comp td { padding: 20px 28px; }
+.comp-total { top: 875px; }
+.resumo { top: 290px; gap: 26px; }
+.fim-txt { top: 230px; }
+.fim-txt .lede { font-size: 46px; }
+.fim-acoes { list-style: none; display: flex; flex-direction: column; gap: 14px; width: 1000px; }
+.fim-acoes li { font: 400 30px/1.3 var(--fb); padding-left: 34px; position: relative; }
+.fim-acoes li::before { content: "→"; position: absolute; left: 0; color: var(--acc); }

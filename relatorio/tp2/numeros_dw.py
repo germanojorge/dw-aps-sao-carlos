@@ -96,6 +96,7 @@ def calcular(DB):
     N["valorIcsap"] = float(um(f"SELECT sum(f.valor_total) {GRAU} AND g.icsap = 'Sim'"))
     N["valorIcsapMilhoes"] = N["valorIcsap"] / 1e6
     N["valorMedioIcsap"] = um(f"SELECT sum(f.valor_total) / count(*) {GRAU} AND g.icsap = 'Sim'")
+    N["valorMedioNao"] = um(f"SELECT sum(f.valor_total) / count(*) {GRAU} AND g.icsap = 'Não'")
     N["obitosIcsap"] = um(f"SELECT count(*) {GRAU} AND g.icsap = 'Sim' AND j.obito = 'Sim'")
     N["utiIcsap"] = um(f"SELECT count(*) {GRAU} AND g.icsap = 'Sim' AND j.uti = 'Sim'")
     N["medianaIcsap"] = um(f"SELECT median(f.dias_permanencia) {GRAU} AND g.icsap = 'Sim'")

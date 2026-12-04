@@ -40,6 +40,13 @@ if N["checagensFalha"]:
 N["icsapPorDia"] = round((N["icsapVinteTres"] + N["icsapVinteQuatro"]) / 731)
 N["pctAVCnaoEsp0"] = round(N["pctAVCnaoEsp"])
 N["pctBairro0"] = round(N["pctBairro"])
+N["icsapTotal"] = N["icsapVinteTres"] + N["icsapVinteQuatro"]
+N["razaoUti"] = round(N["pctUtiIcsap"] / N["pctUtiNao"], 1)
+N["razaoObito"] = round(N["pctObitoIcsap"] / N["pctObitoNao"], 1)
+N["razaoDias"] = round(N["medianaIcsap"] / N["medianaNao"], 1)
+N["valorMedioIcsap0"] = round(N["valorMedioIcsap"])
+N["valorMedioNao0"] = round(N["valorMedioNao"])
+N["difCustoPct"] = round(100 * (N["valorMedioIcsap"] / N["valorMedioNao"] - 1))
 
 
 def br(v):
